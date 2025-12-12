@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BookingZone - Discover & Book Experiences</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .search-bar {
+            flex: 1;
+            margin: 0 16px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px 40px 10px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .mic-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #667eea;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 8px;
+        }
+
+        .toggle-btn {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            color: #fff;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .toggle-btn.active {
+            background: #667eea;
+            border-color: #667eea;
+        }
+
+        /* Category Pills */
+        .categories {
+            position: fixed;
+            top: 60px;
+            left: 0;
+            right: 0;
+            height: 50px;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            gap: 8px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .categories::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-pill {
+            flex-shrink: 0;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .category-pill.active {
+            background: #667eea;
+            border-color: #667eea;
+        }
+
+        /* Desktop View */
+        .desktop-view {
+            display: none;
+            margin-top: 110px;
+            padding: 16px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .desktop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 16px;
+        }
+
+        /* Mobile View (Default) */
+        .mobile-view {
+            display: block;
+            margin-top: 110px;
+            padding-bottom: 80px;
+        }
+
+        .video-card {
+            position: relative;
+            width: 100%;
+            height: calc(100vh - 190px);
+            margin-bottom: 16px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #1a1a1a;
+        }
+
+        .desktop-view .video-card {
+            height: 500px;
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+        }
+
+        .brand-logo {
+            display: inline-block;
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 12px;
+        }
+
+        .experience-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .experience-location {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 12px;
+        }
+
+        .experience-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+        }
+
+        .price {
+            font-size: 24px;
+            font-weight: 700;
+            color: #4ade80;
+        }
+
+        .price-per {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .fomo-badges {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .fomo-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .fomo-badge.trending {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .fomo-badge.limited {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .fomo-badge.hot {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .book-btn {
+            flex: 1;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .book-btn:active {
+            transform: scale(0.98);
+        }
+
+        .share-btn {
+            padding: 14px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* Side Actions (Mobile) */
+        .side-actions {
+            position: absolute;
+            right: 16px;
+            bottom: 120px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .side-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            background: none;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .side-btn .icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .side-btn .label {
+            font-size: 12px;
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-item.active {
+            color: #667eea;
+        }
+
+        .nav-item .icon {
+            font-size: 24px;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top-color: #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Desktop Layout */
+        @media (min-width: 768px) {
+            .side-actions {
+                display: none;
+            }
+            
+            .desktop-view .video-overlay {
+                padding: 16px;
+            }
+            
+            .desktop-view .experience-title {
+                font-size: 18px;
+            }
+            
+            .desktop-view .price {
+                font-size: 20px;
+            }
+        }
+
+        /* Play Button Overlay */
+        .play-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .play-overlay:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .play-icon {
+            width: 0;
+            height: 0;
+            border-left: 24px solid #fff;
+            border-top: 16px solid transparent;
+            border-bottom: 16px solid transparent;
+            margin-left: 6px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="logo">BookingZone</div>
+        <div class="search-bar">
+            <input type="text" class="search-input" placeholder="Search movies, activities, parks..." id="searchInput">
+            <button class="mic-btn" id="voiceBtn">🎤</button>
+        </div>
+        <div class="view-toggle">
+            <button class="toggle-btn active" id="mobileViewBtn">📱 Mobile</button>
+            <button class="toggle-btn" id="desktopViewBtn">💻 Grid</button>
+        </div>
+    </div>
+
+    <!-- Categories -->
+    <div class="categories" id="categories">
+        <div class="category-pill active" data-category="all">🔥 All</div>
+        <div class="category-pill" data-category="movies">🎬 Movies</div>
+        <div class="category-pill" data-category="theme-parks">🎢 Theme Parks</div>
+        <div class="category-pill" data-category="activities">🎯 Activities</div>
+        <div class="category-pill" data-category="dining">🍽️ Dining</div>
+        <div class="category-pill" data-category="escape-rooms">🔐 Escape Rooms</div>
+        <div class="category-pill" data-category="resorts">🏨 Resorts</div>
+        <div class="category-pill" data-category="sports">⚡ Sports</div>
+    </div>
+
+    <!-- Mobile View (Default) -->
+    <div class="mobile-view" id="mobileView">
+        <!-- Videos will be loaded here -->
+    </div>
+
+    <!-- Desktop View -->
+    <div class="desktop-view" id="desktopView">
+        <div class="desktop-grid" id="desktopGrid">
+            <!-- Videos will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <div class="bottom-nav">
+        <div class="nav-item active">
+            <div class="icon">🏠</div>
+            <div>Home</div>
+        </div>
+        <div class="nav-item">
+            <div class="icon">🔍</div>
+            <div>Explore</div>
+        </div>
+        <div class="nav-item">
+            <div class="icon">🎫</div>
+            <div>Bookings</div>
+        </div>
+        <div class="nav-item">
+            <div class="icon">❤️</div>
+            <div>Saved</div>
+        </div>
+        <div class="nav-item">
+            <div class="icon">👤</div>
+            <div>Profile</div>
+        </div>
+    </div>
+
+    <script>
+        // TOP 20 ENTERTAINMENT & HOSPITALITY BRANDS
+        const experiences = [
+            // Movies
+            {
+                id: 1,
+                brand: 'AMC Theatres',
+                title: 'Marvel Studios: Captain America - Brave New World',
+                category: 'movies',
+                location: 'AMC Empire 25, Times Square',
+                price: 18,
+                priceUnit: 'ticket',
+                rating: 4.8,
+                views: '2.4M',
+                video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4',
+                thumbnail: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800',
+                description: 'Experience the latest Marvel blockbuster in IMAX with Dolby Atmos',
+                badges: ['trending', 'limited'],
+                distance: '0.3 mi'
+            },
+            {
+                id: 2,
+                brand: 'Regal Cinemas',
+                title: 'Dune: Part Three - IMAX Experience',
+                category: 'movies',
+                location: 'Regal LA Live, Los Angeles',
+                price: 22,
+                priceUnit: 'ticket',
+                rating: 4.9,
+                views: '3.1M',
+                video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
+                thumbnail: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800',
+                description: 'Epic sci-fi adventure in stunning IMAX',
+                badges: ['hot', 'trending'],
+                distance: '1.2 mi'
+            },
+
+            // Theme Parks
+            {
+                id: 3,
+                brand: 'Disney World',
+                title: 'Magic Kingdom - Fast Pass Experience',
+                category: 'theme-parks',
+                location: 'Orlando, FL',
+                price: 159,
+                priceUnit: 'day pass',
+                rating: 4.9,
+                views: '8.5M',
+                video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
+                thumbnail: 'https://images.unsplash.com/photo-1566258434905-e26dcbb9bb2a?w=800',
+                description: 'Skip the lines at all major attractions including Space Mountain',
+                badges: ['trending', 'hot'],
+                distance: '245 mi'
+            },
+            {
+                id: 4,
+                brand: 'Universal Studios',
+                title: 'Harry Potter World - Express Pass',
+                category: 'theme-parks',
+                location: 'Orlando, FL',
+                price: 185,
+                priceUnit: 'day pass',
+                rating: 4.8,
+                views: '6.2M',
+                video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4',
+                thumbnail: 'https://images.unsplash.com/photo-1624714904638-5b4d39c161c3?w=800',
+                description: 'Unlimited express access to Wizarding World attractions',
+                badges: ['limited', 'hot'],
+                distance: '248 mi'
+            },
+            {
+                id: 5,
+                brand: 'Six Flags',
+                title: 'Magic Mountain - Flash Pass Gold',
+                category: 'theme-parks',
+                location: 'Valencia, CA',
+                price: 95,
+                priceUnit: 'day pass',
+                rating: 4.6,
+                views: '3.8M',
+                video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
+                thumbnail: 'https://images.unsplash.com/photo-1594666417082-351552f26d3a?w=800',
+                description: 'Skip lines on all thrilling roller coasters',
+                badges: ['trending'],
+                distance: '42 mi'
+            },
+
+            // Activities
+            {
+                id: 6,
+                brand: 'TopGolf',
+                title: 'Premium Bay Experience',
+                category: 'activities',
+                location: 'Las Vegas, NV',
+                price: 65,
+                priceUnit: 'hour',
+                rating: 4.7,
+                views: '4.2M',
+                video: 'https://www.topgolf.com/content/dam/topgolf/en-us/videos/homepage-hero.mp4',
+                thumbnail: 'https://images.unsplash.com/photo-1535131749006-b7f58c99034b?w=800',
+                description: 'Climate-controlled bay with food & drink service',
+                badges: ['hot'],
+                distance: '2.1 mi'
+            },
+            {
+                id: 7,
+                brand: 'Dave & Busters',
+                title: 'Ultimate Game Night Pass',
+                category: 'activities',
+                location: 'Times Square, NYC',
+                price: 45,
+                priceUnit: 'person',
+                rating: 4.5,
+                views: '2.9M',
+                video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+                thumbnail: 'https://images.unsplash.com/photo-1511882150382-421056c89033?w=800',
+                description: '200+ games, unlimited play for 2 hours',
+                badges: ['trending', 'limited'],
+                distance: '0.8 mi'
+            },
+            {
+                id: 8,
+                brand: 'Sky Zone',
+                title: 'Ultimate Jump Pass',
+                category: 'activities',
+                location: 'Multiple Locations',
+                price: 32,
+                priceUnit: 'person',
+                rating: 4.6,
+                views: '1.8M',
+                video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+                thumbnail: 'https://images.unsplash.com/photo-1587280501635-68a0e82cd5ff?w=800',
+                description: '2 hours of trampoline park fun',
+                badges: ['hot'],
+                distance: '5.2 mi'
+            },
+
+            // Dining
+            {
+                id: 9,
+                brand: 'The Cheesecake Factory',
+                title: 'Priority Seating Reservation',
+                category: 'dining',
+                location: 'Beverly Hills, CA',
+                price: 0,
+                priceUnit: 'reservation',
+                rating: 4.7,
+                views: '3.5M',
+                video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
+                thumbnail: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800',
+                description: 'Skip the wait - guaranteed seating in 15 minutes',
+                badges: ['trending'],
+                distance: '3.4 mi'
+            },
+            {
+                id: 10,
+                brand: 'Hard Rock Cafe',
+                title: 'Rock Star Dinner Experience',
+                category: 'dining',
+                location: 'Hollywood, CA',
+                price: 85,
+                priceUnit: 'person',
+                rating: 4.6,
+                views: '2.1M',
+                thumbnail: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800',
+                description: 'VIP dining with live music performance',
+                badges: ['hot'],
+                distance: '4.8 mi'
+            },
+
+            // Escape Rooms
+            {
+                id: 11,
+                brand: 'The Escape Game',
+                title: 'Prison Break - Expert Level',
+                category: 'escape-rooms',
+                location: 'Nashville, TN',
+                price: 38,
+                priceUnit: 'person',
+                rating: 4.9,
+                views: '1.6M',
+                video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+                thumbnail: 'https://images.unsplash.com/photo-1585699324551-f6c309eedeca?w=800',
+                description: '60-minute immersive escape experience',
+                badges: ['trending', 'limited'],
+                distance: '0.5 mi'
+            },
+            {
+                id: 12,
+                brand: '60Out Escape Rooms',
+                title: 'The Titanic - Premium Room',
+                category: 'escape-rooms',
+                location: 'Los Angeles, CA',
+                price: 42,
+                priceUnit: 'person',
+                rating: 4.8,
+                views: '1.3M',
+                video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',
+                thumbnail: 'https://images.unsplash.com/photo-1568495248636-6432b97bd949?w=800',
+                description: 'Award-winning immersive escape room',
+                badges: ['hot'],
+                distance: '1.9 mi'
+            },
+
+            // Resorts
+            {
+                id: 13,
+                brand: 'Four Seasons',
+                title: 'Luxury Weekend Getaway Package',
+                category: 'resorts',
+                location: 'Maui, HI',
+                price: 899,
+                priceUnit: 'night',
+                rating: 5.0,
+                views: '5.2M',
+                thumbnail: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800',
+                description: 'Ocean view suite with spa & dining credits',
+                badges: ['hot', 'limited'],
+                distance: '2834 mi'
+            },
+            {
+                id: 14,
+                brand: 'Aman Resorts',
+                title: 'Desert Sanctuary Experience',
+                category: 'resorts',
+                location: 'Canyon Point, UT',
+                price: 1250,
+                priceUnit: 'night',
+                rating: 5.0,
+                views: '4.8M',
+                thumbnail: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800',
+                description: 'Ultra-luxury resort in stunning desert landscape',
+                badges: ['trending', 'hot'],
+                distance: '442 mi'
+            },
+            {
+                id: 15,
+                brand: 'Great Wolf Lodge',
+                title: 'Family Water Park Package',
+                category: 'resorts',
+                location: 'Garden Grove, CA',
+                price: 349,
+                priceUnit: 'night',
+                rating: 4.7,
+                views: '6.1M',
+                thumbnail: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800',
+                description: 'Indoor water park access + suite for 6',
+                badges: ['trending', 'limited'],
+                distance: '28 mi'
+            },
+
+            // Sports & Activities
+            {
+                id: 16,
+                brand: 'Main Event',
+                title: 'All-You-Can-Play Gaming',
+                category: 'sports',
+                location: 'Dallas, TX',
+                price: 29,
+                priceUnit: 'person',
+                rating: 4.5,
+                views: '2.7M',
+                video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/VolkswagenGTIReview.mp4',
+                thumbnail: 'https://images.unsplash.com/photo-1556056504-5c7696c4c28d?w=800',
+                description: 'Bowling, laser tag, arcade games unlimited',
+                badges: ['hot'],
+                distance: '12.3 mi'
+            },
+            {
+                id: 17,
+                brand: 'iFLY Indoor Skydiving',
+                title: 'First Time Flyer Experience',
+                category: 'activities',
+                location: 'Multiple Locations',
+                price: 79,
+                priceUnit: 'person',
+                rating: 4.8,
+                views: '3.2M',
+                video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4',
+                thumbnail: 'https://images.unsplash.com/photo-1522163723043-478ef79a5bb4?w=800',
+                description: '2 flights with expert instructor',
+                badges: ['trending', 'hot'],
+                distance: '8.7 mi'
+            },
+            {
+                id: 18,
+                brand: 'K1 Speed',
+                title: 'Electric Kart Racing',
+                category: 'sports',
+                location: 'Nationwide',
+                price: 25,
+                priceUnit: 'race',
+                rating: 4.7,
+                views: '2.4M',
+                video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WhatCarCanYouGetForAGrand.mp4',
+                thumbnail: 'https://images.unsplash.com/photo-1541069967381-d0e989df8ca1?w=800',
+                description: 'Professional indoor go-kart racing',
+                badges: ['trending'],
+                distance: '6.5 mi'
+            },
+
+            // More Dining
+            {
+                id: 19,
+                brand: 'Medieval Times',
+                title: 'Dinner & Tournament Show',
+                category: 'dining',
+                location: 'Buena Park, CA',
+                price: 69,
+                priceUnit: 'person',
+                rating: 4.6,
+                views: '3.9M',
+                thumbnail: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800',
+                description: 'Live jousting, sword fighting & 4-course feast',
+                badges: ['hot', 'limited'],
+                distance: '15.2 mi'
+            },
+
+            // Theme Parks
+            {
+                id: 20,
+                brand: 'Legoland',
+                title: 'Reserve & Ride Pass',
+                category: 'theme-parks',
+                location: 'Carlsbad, CA',
+                price: 115,
+                priceUnit: 'day pass',
+                rating: 4.6,
+                views: '4.3M',
+                thumbnail: 'https://images.unsplash.com/photo-1513415564515-763d91423bdd?w=800',
+                description: 'Skip lines at all Lego-themed attractions',
+                badges: ['trending'],
+                distance: '89 mi'
+            }
+        ];
+
+        let currentCategory = 'all';
+        let currentView = 'mobile';
+
+        // Initialize
+        function init() {
+            renderExperiences();
+            setupEventListeners();
+        }
+
+        // Render experiences
+        function renderExperiences() {
+            const filtered = currentCategory === 'all' 
+                ? experiences 
+                : experiences.filter(exp => exp.category === currentCategory);
+
+            const mobileView = document.getElementById('mobileView');
+            const desktopGrid = document.getElementById('desktopGrid');
+
+            mobileView.innerHTML = '';
+            desktopGrid.innerHTML = '';
+
+            filtered.forEach(exp => {
+                const card = createVideoCard(exp);
+                if (currentView === 'mobile') {
+                    mobileView.appendChild(card.cloneNode(true));
+                } else {
+                    desktopGrid.appendChild(card.cloneNode(true));
+                }
+            });
+        }
+
+        // Create video card
+        function createVideoCard(exp) {
+            const card = document.createElement('div');
+            card.className = 'video-card';
+            
+            // Use video if available, otherwise use thumbnail
+            const mediaElement = exp.video ? `
+                <video class="video-thumbnail" autoplay muted loop playsinline>
+                    <source src="${exp.video}" type="video/mp4">
+                    <img src="${exp.thumbnail}" alt="${exp.title}">
+                </video>
+            ` : `
+                <img src="${exp.thumbnail}" alt="${exp.title}" class="video-thumbnail">
+            `;
+            
+            card.innerHTML = `
+                ${mediaElement}
+                ${!exp.video ? `
+                <div class="play-overlay">
+                    <div class="play-icon"></div>
+                </div>
+                ` : ''}
+                
+                ${currentView === 'mobile' ? `
+                <div class="side-actions">
+                    <button class="side-btn">
+                        <div class="icon">❤️</div>
+                        <div class="label">Like</div>
+                    </button>
+                    <button class="side-btn">
+                        <div class="icon">💬</div>
+                        <div class="label">${exp.views}</div>
+                    </button>
+                    <button class="side-btn">
+                        <div class="icon">📤</div>
+                        <div class="label">Share</div>
+                    </button>
+                </div>
+                ` : ''}
+                
+                <div class="video-overlay">
+                    <div class="brand-logo">${exp.brand}</div>
+                    <h3 class="experience-title">${exp.title}</h3>
+                    <div class="experience-location">📍 ${exp.location} · ${exp.distance}</div>
+                    
+                    <div class="experience-meta">
+                        <div class="meta-item">
+                            <span>⭐</span>
+                            <span>${exp.rating}</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>👁️</span>
+                            <span>${exp.views} views</span>
+                        </div>
+                    </div>
+                    
+                    <div class="fomo-badges">
+                        ${exp.badges.map(badge => `<div class="fomo-badge ${badge}">${getBadgeText(badge)}</div>`).join('')}
+                    </div>
+                    
+                    <div class="price">
+                        $${exp.price}
+                        <span class="price-per">/${exp.priceUnit}</span>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="book-btn" onclick="bookExperience(${exp.id})">
+                            Book Now - $${exp.price}
+                        </button>
+                        <button class="share-btn">📤</button>
+                    </div>
+                </div>
+            `;
+            return card;
+        }
+
+        // Get badge text
+        function getBadgeText(badge) {
+            const badges = {
+                'trending': '🔥 Trending',
+                'limited': '⚡ Limited Spots',
+                'hot': '🔥 Hot Deal'
+            };
+            return badges[badge] || badge;
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Category pills
+            document.querySelectorAll('.category-pill').forEach(pill => {
+                pill.addEventListener('click', () => {
+                    document.querySelectorAll('.category-pill').forEach(p => p.classList.remove('active'));
+                    pill.classList.add('active');
+                    currentCategory = pill.dataset.category;
+                    renderExperiences();
+                });
+            });
+
+            // View toggle
+            document.getElementById('mobileViewBtn').addEventListener('click', () => {
+                currentView = 'mobile';
+                document.getElementById('mobileView').style.display = 'block';
+                document.getElementById('desktopView').style.display = 'none';
+                document.getElementById('mobileViewBtn').classList.add('active');
+                document.getElementById('desktopViewBtn').classList.remove('active');
+                renderExperiences();
+            });
+
+            document.getElementById('desktopViewBtn').addEventListener('click', () => {
+                currentView = 'desktop';
+                document.getElementById('mobileView').style.display = 'none';
+                document.getElementById('desktopView').style.display = 'block';
+                document.getElementById('mobileViewBtn').classList.remove('active');
+                document.getElementById('desktopViewBtn').classList.add('active');
+                renderExperiences();
+            });
+
+            // Voice search
+            document.getElementById('voiceBtn').addEventListener('click', () => {
+                alert('🎤 Voice search activated! (Demo mode)');
+            });
+
+            // Search
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase();
+                const filtered = experiences.filter(exp => 
+                    exp.title.toLowerCase().includes(query) ||
+                    exp.brand.toLowerCase().includes(query) ||
+                    exp.location.toLowerCase().includes(query)
+                );
+                renderFilteredExperiences(filtered);
+            });
+        }
+
+        // Render filtered experiences
+        function renderFilteredExperiences(filtered) {
+            const mobileView = document.getElementById('mobileView');
+            const desktopGrid = document.getElementById('desktopGrid');
+
+            mobileView.innerHTML = '';
+            desktopGrid.innerHTML = '';
+
+            filtered.forEach(exp => {
+                const card = createVideoCard(exp);
+                if (currentView === 'mobile') {
+                    mobileView.appendChild(card.cloneNode(true));
+                } else {
+                    desktopGrid.appendChild(card.cloneNode(true));
+                }
+            });
+        }
+
+        // Book experience
+        function bookExperience(id) {
+            const exp = experiences.find(e => e.id === id);
+            alert(`🎉 Booking ${exp.brand} - ${exp.title}\n\nPrice: $${exp.price}/${exp.priceUnit}\nLocation: ${exp.location}\n\nRedirecting to checkout...`);
+        }
+
+        // Initialize on load
+        init();
+    </script>
+</body>
+</html>
+

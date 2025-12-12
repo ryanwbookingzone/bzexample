@@ -1,0 +1,95 @@
+table Entertainment_Demo_Data
+	lineageTag: 621b1631-4edc-4a7a-b986-1f0a030b6ed3
+
+	column BookingID
+		dataType: int64
+		formatString: 0
+		lineageTag: d660b14c-24eb-4d44-9186-860a06b8e23e
+		summarizeBy: count
+		sourceColumn: BookingID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BookingDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1cfc0e09-d824-4927-8532-39c8d1da9386
+		summarizeBy: none
+		sourceColumn: BookingDate
+
+		variation Variation
+			isDefault
+			relationship: ffd2351c-9e46-4580-875b-c11d500060a8
+			defaultHierarchy: LocalDateTable_a2f14c99-c2e9-4e4a-933b-6b4aa5bc21a8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column VenueType
+		dataType: string
+		lineageTag: 24a70d64-6359-4de9-ab48-3a20178e5424
+		summarizeBy: none
+		sourceColumn: VenueType
+
+		annotation SummarizationSetBy = Automatic
+
+	column PartySize
+		dataType: int64
+		formatString: 0
+		lineageTag: ba177a0f-4a41-4823-bdc5-7e09aa9127c4
+		summarizeBy: sum
+		sourceColumn: PartySize
+
+		annotation SummarizationSetBy = Automatic
+
+	column Revenue
+		dataType: int64
+		formatString: 0
+		lineageTag: 45b4a19d-84bd-4afd-a6de-4b5d167ec162
+		summarizeBy: sum
+		sourceColumn: Revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column Duration
+		dataType: double
+		lineageTag: aa4759bb-7738-4500-8f90-0f3d76270617
+		summarizeBy: sum
+		sourceColumn: Duration
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CheckInTime
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 1a0596d0-341c-477b-baec-e26e0ae92f61
+		summarizeBy: none
+		sourceColumn: CheckInTime
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column Status
+		dataType: string
+		lineageTag: fb845504-1ade-4af5-96ce-d93369dfb5d5
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Entertainment_Demo_Data = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\ryanw\Downloads\bookingzone\Entertainment_Demo_Data.csv"),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"BookingID", Int64.Type}, {"BookingDate", type date}, {"VenueType", type text}, {"PartySize", Int64.Type}, {"Revenue", Int64.Type}, {"Duration", type number}, {"CheckInTime", type time}, {"Status", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

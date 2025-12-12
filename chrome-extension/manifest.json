@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Power BI Dashboard Builder",
+  "version": "1.0.0",
+  "description": "Automate Power BI dashboard creation with iframe access",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://app.powerbi.com/*",
+    "https://*.powerbi.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://app.powerbi.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_end",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["injected.js"],
+      "matches": ["https://app.powerbi.com/*"]
+    }
+  ]
+}
+
+

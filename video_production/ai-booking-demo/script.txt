@@ -1,0 +1,51 @@
+# AI Booking Magic - 2 Minute Demo
+Duration: 2:00
+
+
+[00:00] Introduction
+Duration: 15 seconds
+Visual: Show BookingZone dashboard with AI button highlighted
+Narration: "Welcome to BookingZone AI Booking - the fastest way to create reservations"
+
+
+[00:15] AI Button Click
+Duration: 10 seconds
+Visual: User clicks purple AI assistant button, chat window opens
+Narration: "Simply click the AI assistant button to get started"
+
+
+[00:25] Natural Language Command
+Duration: 15 seconds
+Visual: User types "Book a party for 10 kids this Saturday at 2pm"
+Narration: "Tell the AI what you need in plain English, just like talking to a person"
+
+
+[00:40] AI Understanding
+Duration: 15 seconds
+Visual: AI processes request, shows understanding with checkmarks
+Narration: "The AI instantly understands your date, time, and guest count"
+
+
+[00:55] Availability Check
+Duration: 10 seconds
+Visual: System checks calendar, shows available slots
+Narration: "It automatically checks availability and prevents conflicts"
+
+
+[01:05] Booking Confirmation
+Duration: 15 seconds
+Visual: Booking created, confirmation shown with booking details
+Narration: "Your booking is created instantly with all details confirmed"
+
+
+[01:20] Calendar View
+Duration: 10 seconds
+Visual: Booking appears in calendar view, highlighted
+Narration: "See your new booking immediately in the calendar"
+
+
+[01:30] Call to Action
+Duration: 10 seconds
+Visual: Show "Try AI Booking Now" button with BookingZone logo
+Narration: "Start booking smarter with AI today"
+

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Report Generator - v27 Direct Patch</title>
+    <script>
+        // Storage Polyfill
+        (function() {
+            function getMemoryStorage() {
+                return {
+                    _data: {},
+                    setItem: function(k,v) { this._data[k] = String(v); },
+                    getItem: function(k) { return this._data.hasOwnProperty(k) ? this._data[k] : null; },
+                    removeItem: function(k) { delete this._data[k]; },
+                    clear: function() { this._data = {}; },
+                    key: function(i) { return Object.keys(this._data)[i] || null; },
+                    get length() { return Object.keys(this._data).length; }
+                };
+            }
+            try {
+                window.localStorage.setItem('test', 'test');
+                window.localStorage.removeItem('test');
+            } catch (e) {
+                Object.defineProperty(window, 'localStorage', { value: getMemoryStorage() });
+                Object.defineProperty(window, 'sessionStorage', { value: getMemoryStorage() });
+            }
+        })();
+    </script>
+
+    <!-- APPROACH 1: Directly patch the minified authoring library by intercepting its load -->
+    <script src="/tools/powerbi.min.js"></script>
+    <script src="/tools/powerbi-models.min.js"></script>
+    
+    <script>
+        console.log('[v27] DIRECT PATCH APPROACH - Intercept authoring lib loading');
+        
+        // Store the client reference
+        const CLIENT = window.powerbi;
+        
+        // Patch the script loading to inject our client BEFORE authoring executes
+        const originalCreateElement = document.createElement;
+        document.createElement = function(tagName) {
+            const element = originalCreateElement.call(document, tagName);
+            
+            if (tagName.toLowerCase() === 'script') {
+                const originalSetAttribute = element.setAttribute;
+                element.setAttribute = function(name, value) {
+                    if (name === 'src' && value.includes('powerbi-report-authoring')) {
+                        console.log('[v27] Intercepted authoring script load!');
+                        
+                        // FORCE inject client into ALL possible locations
+                        window.require = (name) => name.includes('powerbi-client') ? CLIENT : undefined;
+                        window['powerbi-client'] = CLIENT;
+                        window.module = { exports: {} };
+                        
+                        // Also patch the script's onload to verify
+                        element.onload = function() {
+                            console.log('[v27] Authoring loaded. Verifying...');
+                            console.log('[v27] Page.createVisual exists:', typeof CLIENT.Page?.prototype?.createVisual);
+                        };
+                    }
+                    return originalSetAttribute.call(element, name, value);
+                };
+            }
+            
+            return element;
+        };
+        
+        console.log('[v27] Script interception active');
+    </script>
+    
+    <script src="/tools/powerbi-report-authoring.min.js"></script>
+
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; padding: 20px; background: #f4f4f4; }
+        #status { background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        #report-container { height: 80vh; width: 100%; background: #fff; border: 1px solid #ccc; }
+        .log { font-family: monospace; color: #333; border-bottom: 1px solid #eee; padding: 2px 0; font-size: 12px; }
+        .success { color: green; font-weight: bold; }
+        .error { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div id="status">
+        <h2>🤖 v27 - Direct Patch Approach</h2>
+        <div id="logs">Initializing...</div>
+    </div>
+    <div id="report-container"></div>
+
+    <script>
+        const logsDiv = document.getElementById('logs');
+        function log(message, type = '') {
+            const p = document.createElement('p');
+            p.className = 'log ' + type;
+            p.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logsDiv.appendChild(p);
+            console.log(`[v27] ${message}`);
+        }
+
+        log('🚀 Starting v27 (Direct Patch)...');
+
+        async function init() {
+            if (!window.powerbi) {
+                log('❌ Power BI Client missing!', 'error');
+                return;
+            }
+            log('✅ Power BI Client loaded.');
+
+            const hasPageExt = typeof window.powerbi.Page?.prototype?.createVisual === 'function';
+            log(`📦 Page.createVisual exists: ${hasPageExt}`);
+
+            startEmbed();
+        }
+
+        async function startEmbed() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const token = urlParams.get('token');
+            const datasetId = urlParams.get('datasetId');
+            const workspaceId = urlParams.get('workspaceId');
+            const tokenType = urlParams.get('tokenType') ? parseInt(urlParams.get('tokenType')) : 0;
+
+            if (!token || !datasetId || !workspaceId) {
+                log('❌ Missing params.', 'error');
+                return;
+            }
+
+            log(`🔍 Creating Report...`);
+            const embedContainer = document.getElementById('report-container');
+
+            const config = {
+                type: 'report',
+                tokenType: tokenType,
+                accessToken: token,
+                embedUrl: `https://app.powerbi.com/reportEmbed?reportId=${powerbi.models.EmptyReportId}&groupId=${workspaceId}`,
+                datasetId: datasetId,
+                permissions: powerbi.models.Permissions.All,
+                viewMode: powerbi.models.ViewMode.Edit,
+                settings: { filterPaneEnabled: true, navContentPaneEnabled: true }
+            };
+
+            let report;
+            try {
+                report = powerbi.createReport(embedContainer, config);
+                log('✅ Embed triggered.');
+            } catch (e) {
+                log(`❌ Embed Error: ${e.message}`, 'error');
+                return;
+            }
+
+            report.on('loaded', async () => {
+                log('✅ Report Loaded.');
+                
+                try {
+                    const pages = await report.getPages();
+                    log(`✅ getPages() works! ${pages.length} pages.`, 'success');
+                    
+                    if (pages[0] && typeof pages[0].createVisual === 'function') {
+                        log('✅ SUCCESS! createVisual is available!', 'success');
+                    } else {
+                        log('❌ createVisual still missing', 'error');
+                    }
+                } catch (e) {
+                    log(`❌ Error: ${e.message}`, 'error');
+                }
+            });
+
+            report.on('error', (event) => {
+                log(`❌ Report Error: ${event.detail.message}`, 'error');
+            });
+        }
+
+        setTimeout(init, 1000);
+    </script>
+</body>
+</html>
+

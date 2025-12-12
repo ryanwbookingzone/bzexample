@@ -1,0 +1,128 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-01-27 14:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "lane_number",
+  "outlet",
+  "lane_type",
+  "section_break_1",
+  "status",
+  "current_booking",
+  "section_break_2",
+  "scoring_system",
+  "shoe_rack_capacity",
+  "available_shoe_sizes",
+  "section_break_3",
+  "maintenance_notes",
+  "last_maintenance_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "lane_number",
+   "fieldtype": "Int",
+   "label": "Lane Number",
+   "reqd": 1
+  },
+  {
+   "fieldname": "outlet",
+   "fieldtype": "Link",
+   "label": "Outlet",
+   "options": "Outlet",
+   "reqd": 1
+  },
+  {
+   "fieldname": "lane_type",
+   "fieldtype": "Select",
+   "label": "Lane Type",
+   "options": "Standard\nVIP\nLeague\nParty",
+   "default": "Standard"
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Status"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Available\nIn Use\nReserved\nMaintenance\nOut of Order",
+   "default": "Available"
+  },
+  {
+   "fieldname": "current_booking",
+   "fieldtype": "Link",
+   "label": "Current Booking",
+   "options": "Lane Booking",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Equipment"
+  },
+  {
+   "fieldname": "scoring_system",
+   "fieldtype": "Select",
+   "label": "Scoring System",
+   "options": "QubicaAMF\nBrunswick\nAMF\nOther"
+  },
+  {
+   "fieldname": "shoe_rack_capacity",
+   "fieldtype": "Int",
+   "label": "Shoe Rack Capacity",
+   "default": 50
+  },
+  {
+   "fieldname": "available_shoe_sizes",
+   "fieldtype": "Small Text",
+   "label": "Available Shoe Sizes",
+   "description": "Comma-separated list (e.g., 6,7,8,9,10,11,12)"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Maintenance"
+  },
+  {
+   "fieldname": "maintenance_notes",
+   "fieldtype": "Text",
+   "label": "Maintenance Notes"
+  },
+  {
+   "fieldname": "last_maintenance_date",
+   "fieldtype": "Date",
+   "label": "Last Maintenance Date"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-01-27 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Entertainment",
+ "name": "Bowling Lane",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
+

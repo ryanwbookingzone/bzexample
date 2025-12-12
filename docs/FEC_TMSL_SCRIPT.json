@@ -1,0 +1,59 @@
+{
+  "createOrReplace": {
+    "object": {
+      "database": "Business Intelligence Reporting 1.0",
+      "table": "Key Measures",
+      "description": "Centralized Table for C-Suite KPIs"
+    },
+    "measures": [
+      {
+        "name": "Total Revenue Unified",
+        "expression": "[Total Sales] + SUM(bookingitemdetail[allocation])",
+        "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00",
+        "description": "Combined revenue from Square (POS) and BookingZone (Parties)"
+      },
+      {
+        "name": "Total Guests Unified",
+        "expression": "[Total Guests] + SUM('square transaction'[guest_count])",
+        "formatString": "#,0",
+        "description": "Combined guest count from Parties and POS transactions"
+      },
+      {
+        "name": "PerCap",
+        "expression": "DIVIDE([Total Revenue Unified], [Total Guests Unified], 0)",
+        "formatString": "\\$#,0.00",
+        "description": "Average revenue per guest (Per Capita Spending)"
+      },
+      {
+        "name": "Labor Cost Total",
+        "expression": "SUM('square employee_wage'[hourly_rate] * 'square shift'[hours_worked])",
+        "formatString": "\\$#,0.00",
+        "description": "Total estimated labor cost from Square shifts"
+      },
+      {
+        "name": "Labor Percentage",
+        "expression": "DIVIDE([Labor Cost Total], [Total Revenue Unified], 0)",
+        "formatString": "0.00%",
+        "description": "Labor cost as percentage of revenue (Target: <25%)"
+      },
+      {
+        "name": "Sales Per Labor Hour (SPLH)",
+        "expression": "DIVIDE([Total Revenue Unified], SUM('square shift'[hours_worked]), 0)",
+        "formatString": "\\$#,0.00",
+        "description": "Revenue generated per hour of labor deployed"
+      },
+      {
+        "name": "Party Upsell Rate",
+        "expression": "DIVIDE(CALCULATE(DISTINCTCOUNT(bookings[id]), bookingaddons[price] > 0), DISTINCTCOUNT(bookings[id]), 0)",
+        "formatString": "0.00%",
+        "description": "Percentage of parties that purchased at least one add-on"
+      },
+      {
+        "name": "Arcade Revenue Mix",
+        "expression": "DIVIDE(CALCULATE([Total Revenue Unified], 'Dim_Product'[Category] = \"Arcade\"), [Total Revenue Unified], 0)",
+        "formatString": "0.00%",
+        "description": "Percentage of total revenue coming from Arcade (High Margin)"
+      }
+    ]
+  }
+}

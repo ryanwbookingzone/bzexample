@@ -1,0 +1,130 @@
+{
+ "actions": [],
+ "creation": "2025-01-30 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "payment_date",
+  "payment_method",
+  "payment_source",
+  "column_break_4",
+  "amount",
+  "payment_type",
+  "payment_status",
+  "section_break_8",
+  "transaction_id",
+  "customer_trans_id",
+  "column_break_11",
+  "is_deposit",
+  "deposit_percentage",
+  "section_break_14",
+  "notes"
+ ],
+ "fields": [
+  {
+   "default": "Now",
+   "fieldname": "payment_date",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Payment Date"
+  },
+  {
+   "fieldname": "payment_method",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Payment Method",
+   "options": "CARD\nCASH\nGIFT_CARD\nCHECK\nMOBILE_WALLET\nBANK_TRANSFER",
+   "reqd": 1
+  },
+  {
+   "fieldname": "payment_source",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Payment Gateway",
+   "options": "STRIPE\nSQUARE\nPAYPAL\nAUTHORIZE_NET\nBRAINTREE\nMANUAL"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount",
+   "reqd": 1
+  },
+  {
+   "default": "Full Payment",
+   "fieldname": "payment_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Payment Type",
+   "options": "Deposit\nFull Payment\nPartial Payment\nBalance\nRefund"
+  },
+  {
+   "default": "Pending",
+   "fieldname": "payment_status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Pending\nAuthorized\nCaptured\nFailed\nRefunded\nVoided"
+  },
+  {
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break",
+   "label": "Transaction Details"
+  },
+  {
+   "fieldname": "transaction_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Transaction ID"
+  },
+  {
+   "fieldname": "customer_trans_id",
+   "fieldtype": "Data",
+   "label": "Customer Transaction ID"
+  },
+  {
+   "fieldname": "column_break_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_deposit",
+   "fieldtype": "Check",
+   "label": "Is Deposit"
+  },
+  {
+   "depends_on": "eval:doc.is_deposit",
+   "fieldname": "deposit_percentage",
+   "fieldtype": "Percent",
+   "label": "Deposit Percentage"
+  },
+  {
+   "fieldname": "section_break_14",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-01-30 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hospitality Suite",
+ "name": "Booking Payment",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
+

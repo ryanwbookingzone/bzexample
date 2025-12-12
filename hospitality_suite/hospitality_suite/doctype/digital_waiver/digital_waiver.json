@@ -1,0 +1,288 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:WAIVER-{#####}",
+ "creation": "2025-01-17 10:00:00",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "booking_id",
+  "session_id",
+  "column_break_3",
+  "status",
+  "signed_date",
+  "expires_date",
+  "section_break_participant",
+  "adult_name",
+  "date_of_birth",
+  "column_break_9",
+  "phone",
+  "email",
+  "section_break_address",
+  "street_address",
+  "street_address_2",
+  "column_break_14",
+  "city",
+  "state",
+  "zip_code",
+  "section_break_minor",
+  "is_minor_release",
+  "column_break_19",
+  "child_name",
+  "child_date_of_birth",
+  "section_break_acknowledgments",
+  "ability_level",
+  "has_health_insurance",
+  "column_break_24",
+  "agreed_to_terms",
+  "agreed_to_privacy",
+  "section_break_signature",
+  "signature_data",
+  "ip_address",
+  "user_agent"
+ ],
+ "fields": [
+  {
+   "fieldname": "booking_id",
+   "fieldtype": "Link",
+   "label": "Booking ID",
+   "options": "Item Booking",
+   "reqd": 0
+  },
+  {
+   "fieldname": "session_id",
+   "fieldtype": "Data",
+   "label": "Session ID"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Pending",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Pending\nValid\nExpired\nRevoked",
+   "reqd": 1
+  },
+  {
+   "fieldname": "signed_date",
+   "fieldtype": "Date",
+   "label": "Signed Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "expires_date",
+   "fieldtype": "Date",
+   "label": "Expires Date"
+  },
+  {
+   "fieldname": "section_break_participant",
+   "fieldtype": "Section Break",
+   "label": "Participant Information"
+  },
+  {
+   "fieldname": "adult_name",
+   "fieldtype": "Data",
+   "label": "Adult/Parent Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "date_of_birth",
+   "fieldtype": "Date",
+   "label": "Date of Birth",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Phone",
+   "label": "Phone Number",
+   "reqd": 1
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_address",
+   "fieldtype": "Section Break",
+   "label": "Address"
+  },
+  {
+   "fieldname": "street_address",
+   "fieldtype": "Data",
+   "label": "Street Address",
+   "reqd": 1
+  },
+  {
+   "fieldname": "street_address_2",
+   "fieldtype": "Data",
+   "label": "Street Address Line 2"
+  },
+  {
+   "fieldname": "column_break_14",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City",
+   "reqd": 1
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Data",
+   "label": "State",
+   "reqd": 1
+  },
+  {
+   "fieldname": "zip_code",
+   "fieldtype": "Data",
+   "label": "Zip Code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_minor",
+   "fieldtype": "Section Break",
+   "label": "Minor Release"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_minor_release",
+   "fieldtype": "Check",
+   "label": "Is Minor Release"
+  },
+  {
+   "fieldname": "column_break_19",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.is_minor_release==1",
+   "fieldname": "child_name",
+   "fieldtype": "Data",
+   "label": "Child's Name"
+  },
+  {
+   "depends_on": "eval:doc.is_minor_release==1",
+   "fieldname": "child_date_of_birth",
+   "fieldtype": "Date",
+   "label": "Child's Date of Birth"
+  },
+  {
+   "fieldname": "section_break_acknowledgments",
+   "fieldtype": "Section Break",
+   "label": "Acknowledgments"
+  },
+  {
+   "fieldname": "ability_level",
+   "fieldtype": "Select",
+   "label": "Ability Level",
+   "options": "\nBeginner\nIntermediate\nAdvanced",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "has_health_insurance",
+   "fieldtype": "Check",
+   "label": "Has Health Insurance"
+  },
+  {
+   "fieldname": "column_break_24",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "agreed_to_terms",
+   "fieldtype": "Check",
+   "label": "Agreed to Terms",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "agreed_to_privacy",
+   "fieldtype": "Check",
+   "label": "Agreed to Privacy Policy",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_signature",
+   "fieldtype": "Section Break",
+   "label": "Signature"
+  },
+  {
+   "fieldname": "signature_data",
+   "fieldtype": "Long Text",
+   "label": "Signature (Base64)"
+  },
+  {
+   "fieldname": "ip_address",
+   "fieldtype": "Data",
+   "label": "IP Address"
+  },
+  {
+   "fieldname": "user_agent",
+   "fieldtype": "Text",
+   "label": "User Agent"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-01-17 10:00:00",
+ "modified_by": "Administrator",
+ "module": "Hospitality Suite",
+ "name": "Digital Waiver",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hospitality Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 0,
+   "role": "Guest",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
+

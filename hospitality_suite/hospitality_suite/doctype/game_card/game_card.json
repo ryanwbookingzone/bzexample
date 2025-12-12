@@ -1,0 +1,213 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-01-27 14:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "card_number",
+  "card_type",
+  "customer",
+  "section_break_1",
+  "credit_balance",
+  "ticket_balance",
+  "dollar_balance",
+  "loyalty_points",
+  "time_balance_minutes",
+  "section_break_2",
+  "linked_payment_method",
+  "auto_reload_enabled",
+  "auto_reload_threshold",
+  "auto_reload_amount",
+  "section_break_3",
+  "issue_date",
+  "expiration_date",
+  "status",
+  "last_used",
+  "section_break_4",
+  "outlet",
+  "issued_by",
+  "section_break_5",
+  "transaction_history"
+ ],
+ "fields": [
+  {
+   "fieldname": "card_number",
+   "fieldtype": "Data",
+   "label": "Card Number",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "card_type",
+   "fieldtype": "Select",
+   "label": "Card Type",
+   "options": "Game Card\nMembership Card\nGift Card\nVIP Card",
+   "default": "Game Card",
+   "reqd": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Balances"
+  },
+  {
+   "fieldname": "credit_balance",
+   "fieldtype": "Int",
+   "label": "Credit Balance",
+   "default": 0
+  },
+  {
+   "fieldname": "ticket_balance",
+   "fieldtype": "Int",
+   "label": "Ticket Balance",
+   "default": 0
+  },
+  {
+   "fieldname": "dollar_balance",
+   "fieldtype": "Currency",
+   "label": "Dollar Balance",
+   "default": 0,
+   "description": "Cash balance loaded on card - can be used for any purchase"
+  },
+  {
+   "fieldname": "loyalty_points",
+   "fieldtype": "Int",
+   "label": "Loyalty Points",
+   "default": 0,
+   "description": "Reward points earned from spending (1 point per $1 spent)"
+  },
+  {
+   "fieldname": "time_balance_minutes",
+   "fieldtype": "Int",
+   "label": "Time Balance (minutes)",
+   "default": 0,
+   "description": "Prepaid time for time-based activities (bowling, VR, etc.)"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Auto-Reload Settings"
+  },
+  {
+   "fieldname": "linked_payment_method",
+   "fieldtype": "Data",
+   "label": "Linked Payment Method",
+   "description": "Last 4 digits of linked credit card for auto-reload"
+  },
+  {
+   "fieldname": "auto_reload_enabled",
+   "fieldtype": "Check",
+   "label": "Auto-Reload Enabled",
+   "default": 0
+  },
+  {
+   "fieldname": "auto_reload_threshold",
+   "fieldtype": "Currency",
+   "label": "Auto-Reload Threshold",
+   "default": 10,
+   "depends_on": "eval:doc.auto_reload_enabled==1",
+   "description": "Reload when balance falls below this amount"
+  },
+  {
+   "fieldname": "auto_reload_amount",
+   "fieldtype": "Currency",
+   "label": "Auto-Reload Amount",
+   "default": 50,
+   "depends_on": "eval:doc.auto_reload_enabled==1",
+   "description": "Amount to reload when threshold is reached"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Card Information"
+  },
+  {
+   "fieldname": "issue_date",
+   "fieldtype": "Date",
+   "label": "Issue Date",
+   "default": "Today"
+  },
+  {
+   "fieldname": "expiration_date",
+   "fieldtype": "Date",
+   "label": "Expiration Date"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Active\nInactive\nExpired\nLost\nStolen",
+   "default": "Active"
+  },
+  {
+   "fieldname": "last_used",
+   "fieldtype": "Datetime",
+   "label": "Last Used",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Issuance"
+  },
+  {
+   "fieldname": "outlet",
+   "fieldtype": "Link",
+   "label": "Outlet",
+   "options": "Outlet",
+   "reqd": 1
+  },
+  {
+   "fieldname": "issued_by",
+   "fieldtype": "Link",
+   "label": "Issued By",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Transaction History"
+  },
+  {
+   "fieldname": "transaction_history",
+   "fieldtype": "Table",
+   "label": "Transaction History",
+   "options": "Game Card Transaction",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-01-27 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Entertainment",
+ "name": "Game Card",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
+

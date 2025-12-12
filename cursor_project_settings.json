@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "powerbi-modeling": {
+      "command": "cmd.exe",
+      "args": [
+        "/c",
+        "mcp-servers\\powerbi-modeling-server\\start.bat"
+      ],
+      "env": {},
+      "type": "stdio",
+      "disabled": false
+    }
+  }
+}
+
+

@@ -1,0 +1,164 @@
+[
+  {
+    "scene": 1,
+    "name": "Login Screen and Authentication",
+    "prompt": "Create a professional software tutorial video showing:\nBookingZone login screen with logo. Fields for username and password are visible.\nCursor hovers over the username field, then clicks in it. User types in the username. Cursor moves to password field and clicks. User types in password. Cursor moves to the \"Login\" button and clicks.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Login Screen and Authentication",
+    "narration": "\"Welcome to BookingZone! Let's start with logging in. You'll need your username and password, which were provided during setup. If you're a new user or have forgotten your credentials, please contact your system administrator.\""
+  },
+  {
+    "scene": 2,
+    "name": "Main Dashboard Overview with Widgets",
+    "prompt": "Create a professional software tutorial video showing:\nMain BookingZone dashboard. Widgets display metrics like Occupancy Rate, Today's Arrivals, Revenue, and Upcoming Events.\nCursor hovers over each widget, highlighting the information displayed. Cursor points to the \"Today's Arrivals\" widget.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Main Dashboard Overview with Widgets",
+    "narration": "\"Once logged in, you'll land on the main dashboard. This is your command center! Here you'll find key performance indicators and a quick overview of your business's current state. Notice the widgets, each displaying crucial information. For example, here we see the Occupancy Rate, letting you know how many of your rooms are currently occupied.\""
+  },
+  {
+    "scene": 3,
+    "name": "Sidebar Navigation Tour",
+    "prompt": "Create a professional software tutorial video showing:\nFocus on the left-hand sidebar, showcasing the different modules: Dashboard, AI Assistant, Front Desk, POS, Calendar, Guests, Reports, and Settings.\nCursor slowly moves down the sidebar, highlighting each module as it's mentioned. Each section highlights when the cursor hovers over it.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Sidebar Navigation Tour",
+    "narration": "\"Now, let's explore the sidebar. This is your main navigation tool. You can access all of BookingZone's features from here. At the top, we have the Dashboard, which we've already seen. Below that is the AI Assistant, which we'll look at shortly. Then we have Front Desk, POS, Calendar, Guests, Reports and Settings. Each menu directs you to the section listed.\""
+  },
+  {
+    "scene": 4,
+    "name": "AI Booking Assistant Demonstration",
+    "prompt": "Create a professional software tutorial video showing:\nThe AI Assistant interface. A chat window is displayed, with pre-populated questions and a text input field.\nCursor clicks on \"AI Assistant\" in the sidebar. Cursor highlights the chat window and the text input field. User types \"Check availability for next weekend\" and presses enter. AI response appears in the chat window.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with AI Booking Assistant Demonstration",
+    "narration": "\"Next up, let's explore the AI Booking Assistant. Click on 'AI Assistant' in the sidebar. This is a powerful tool that uses artificial intelligence to help you manage bookings, answer guest inquiries, and automate tasks. You can ask the AI questions, like 'What is the current occupancy rate?' or 'Check availability for next weekend'. You can also use this to generate booking descriptions!\""
+  },
+  {
+    "scene": 5,
+    "name": "Front Desk Check-in Process",
+    "prompt": "Create a professional software tutorial video showing:\nThe Front Desk module. Displays a list of arrivals and a check-in form.\nCursor clicks on \"Front Desk\" in the sidebar. Cursor scrolls through the \"Arrivals\" list and clicks on a guest's name. The reservation details pop up. Cursor clicks on the \"Check In\" button.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Front Desk Check-in Process",
+    "narration": "\"Let's move on to the Front Desk module. Click 'Front Desk' in the sidebar. This is where you manage guest arrivals, check-ins, check-outs, and room assignments. Let's simulate a check-in. Find a guest in the 'Arrivals' list. Click on their name to view their reservation details. Review their booking to ensure all the details are accurate. Click 'Check In'.\""
+  },
+  {
+    "scene": 6,
+    "name": "POS System Transaction Flow",
+    "prompt": "Create a professional software tutorial video showing:\nThe POS module. Displays a selection of products and services, and a checkout screen.\nCursor clicks on \"POS\" in the sidebar. Cursor clicks on several product images to add them to the cart. Cursor clicks on the \"Checkout\" button. Checkout screen appears. Select \"Charge to Room\" and then \"Complete Transaction.\"\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with POS System Transaction Flow",
+    "narration": "\"Now, let's take a look at the POS system, or Point of Sale. Click on 'POS' in the sidebar. This module allows you to easily process transactions for things like food, drinks, souvenirs, or services offered at your location. Start by selecting items to add to the cart, such as a drink, add the cost of the drink to the guest's room and checkout.\""
+  },
+  {
+    "scene": 7,
+    "name": "Calendar View and Scheduling",
+    "prompt": "Create a professional software tutorial video showing:\nThe Calendar module. Displays a calendar view of bookings and events.\nCursor clicks on \"Calendar\" in the sidebar. Cursor switches between day, week, and month views. Cursor clicks on an empty time slot to create a new booking. A booking form appears. Cursor drags and drops an existing booking to a different time slot.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Calendar View and Scheduling",
+    "narration": "\"Next, we have the Calendar. This gives you a visual representation of your bookings, events, and resource availability. Click on \"Calendar' in the sidebar. You can view the calendar by day, week, or month. You can create new bookings directly from the calendar, by clicking on an empty time slot. You can also drag and drop existing bookings to reschedule them.\""
+  },
+  {
+    "scene": 8,
+    "name": "Guest Folio Management",
+    "prompt": "Create a professional software tutorial video showing:\nThe Guests module. Displays a list of guests, and a guest folio with their details, bookings, and transactions.\nCursor clicks on \"Guests\" in the sidebar. Cursor clicks on a guest's name in the list. The guest's folio appears. Cursor highlights different sections of the folio (Personal Details, Bookings, Transactions).\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Guest Folio Management",
+    "narration": "\"Now let's explore the Guests module. Click 'Guests' in the sidebar. Here, you can manage all your guest information, including contact details, booking history, and payment information. Select a guest from the list to view their folio. In their folio, you can see their personal details, their past and future bookings, and all their transactions.\""
+  },
+  {
+    "scene": 9,
+    "name": "Reports and Analytics Dashboard",
+    "prompt": "Create a professional software tutorial video showing:\nThe Reports module. Displays a variety of reports, such as Revenue Report, Occupancy Report, and Guest Demographics.\nCursor clicks on \"Reports\" in the sidebar. Cursor hovers over different report options. Cursor clicks on the \"Revenue Report\" to generate a report. The report is displayed on the screen. The cursor shows how to set the date range.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Reports and Analytics Dashboard",
+    "narration": "\"The Reports module provides valuable insights into your business performance. Click on 'Reports' in the sidebar. Here, you'll find a range of reports, including Revenue Reports, which show your income over time. Occupancy Reports, which track your room occupancy rates. Guest Demographics, which give you insights into your customer base. You can customize these reports to filter by date range, room type, and other criteria.\""
+  },
+  {
+    "scene": 10,
+    "name": "Settings and Administration",
+    "prompt": "Create a professional software tutorial video showing:\nThe Settings module. Displays various settings options, such as user management, room types, pricing, and integrations.\nCursor clicks on \"Settings\" in the sidebar. Cursor navigates through different settings options, highlighting each one. Cursor shows options to create new users and manage room types.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Settings and Administration",
+    "narration": "\"Finally, we have the Settings module. Click on 'Settings' in the sidebar. This is where you configure BookingZone to meet your specific needs. Here, you can manage users, define room types, set pricing rules, and integrate with other systems like payment gateways or channel managers.\""
+  },
+  {
+    "scene": 11,
+    "name": "AI Booking Assistant Demonstration Continued",
+    "prompt": "Create a professional software tutorial video showing:\nAI Assistant Interface. The AI generated a booking description for a Suite room.\nCursor clicks on \"AI Assistant\" in the sidebar. Cursor highlights the chat window and the text input field. User types \"Generate a booking description for a Suite room with a balcony and ocean view\" and presses enter. AI response appears in the chat window: \"Indulge in luxury in our Suite room featuring a private balcony with breathtaking ocean views. This room offers the perfect blend of comfort and elegance for an unforgettable stay.\"\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with AI Booking Assistant Demonstration Continued",
+    "narration": "\"Going back to the AI Assistant, let's look at generating a booking description. I'll type in a request such as 'Generate a booking description for a Suite room with a balcony and ocean view' and the AI will generate a description.\""
+  },
+  {
+    "scene": 12,
+    "name": "Front Desk Check-in Process Continued",
+    "prompt": "Create a professional software tutorial video showing:\nThe Front Desk module. Checking in an additional guest and reviewing the reservation.\nCursor clicks on \"Front Desk\" in the sidebar. Cursor scrolls through the \"Arrivals\" list and clicks on a guest's name. The reservation details pop up. Cursor clicks on the \"Edit\" button. Add items such as 'Welcome drink' and confirm new price with guest. Click the \"Check In\" button.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Front Desk Check-in Process Continued",
+    "narration": "\"Let's check in another guest. This time, let's look at how to modify the booking at check in. Find the guest on the 'Arrivals' list. Click 'Edit' to change number of guests, special requests, or add items to the guest's booking.\""
+  },
+  {
+    "scene": 13,
+    "name": "POS System Transaction Flow Continued",
+    "prompt": "Create a professional software tutorial video showing:\nThe POS module. Making a refund to a guest account.\nCursor clicks on \"POS\" in the sidebar. Cursor clicks on \"Refund Transaction.\" Enters a Transaction ID. Verifies details. Clicks \"Process Refund.\"\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with POS System Transaction Flow Continued",
+    "narration": "\"Now, let's look at refunds in the POS system. Click on 'POS' in the sidebar. Select 'Refund Transaction'. You will need the original transaction ID. Enter the ID number, verify transaction and process the refund.\""
+  },
+  {
+    "scene": 14,
+    "name": "Calendar View and Scheduling Continued",
+    "prompt": "Create a professional software tutorial video showing:\nThe Calendar module. Updating a booking from the Calendar view.\nCursor clicks on \"Calendar\" in the sidebar. Cursor clicks an existing booking in the calendar. A window appears to edit the event. User changes the room assignment and clicks \"Save.\"\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Calendar View and Scheduling Continued",
+    "narration": "\"Now, let's look at updating an existing booking via the Calendar. Click on the calendar to view a week's schedule. Click on the event you would like to adjust. Modify the dates, room assignment, rate or guest information. Click 'Save.'\""
+  },
+  {
+    "scene": 15,
+    "name": "Guest Folio Management Continued",
+    "prompt": "Create a professional software tutorial video showing:\nThe Guests module. Adding a note to a guest's folio.\nCursor clicks on \"Guests\" in the sidebar. Cursor types a guest's name in the search bar. The cursor clicks the guest's name to open their folio. Clicks on the 'Notes' tab. User types in \"Requested extra pillows. Satisfied customer.\"\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Guest Folio Management Continued",
+    "narration": "\"Sometimes, you need to add a note to a guest's folio for future reference. Click 'Guests' in the sidebar. Search for the guest in the search bar, and open their folio. Click the 'Notes' tab, and add important information, such as a special request or feedback.\""
+  },
+  {
+    "scene": 16,
+    "name": "Reports and Analytics Dashboard Continued",
+    "prompt": "Create a professional software tutorial video showing:\nThe Reports module. Generating a custom report for a specific date range and room type.\nCursor clicks on \"Reports\" in the sidebar. Cursor clicks \"Custom Report.\" User enters July 1st - July 31st as the date range. User selects \"Suites\" from the Room Type dropdown. User clicks \"Generate Report.\" The report appears on screen.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Reports and Analytics Dashboard Continued",
+    "narration": "\"Let's create a custom report. Click on 'Reports' in the sidebar. Select 'Custom Report'. We will create a report for revenue for Suites in the month of July. Select the date range, select Room Type: Suites, and Generate Report.\""
+  },
+  {
+    "scene": 17,
+    "name": "Settings and Administration Continued - User Roles",
+    "prompt": "Create a professional software tutorial video showing:\nThe Settings module. Managing user roles and permissions.\nCursor clicks on \"Settings\" in the sidebar. Cursor clicks \"Users.\" The list of users appear. Select \"Front Desk Associate\" from the dropdown. Ensure only Front Desk and POS permissions are enabled.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Settings and Administration Continued - User Roles",
+    "narration": "\"Managing user roles and permissions is important. In settings click \"Users\" Here you can add new users, edit existing users, and define user permissions. For example, we can give the \"Front Desk Associate\" role access only to Front Desk and POS functionalities. Select Role from Dropdown.\""
+  },
+  {
+    "scene": 18,
+    "name": "AI Booking Assistant Demonstration Continued - Language Options",
+    "prompt": "Create a professional software tutorial video showing:\nAI Assistant Interface. Switching languages to display messages in Spanish.\nCursor clicks on \"AI Assistant\" in the sidebar. Cursor highlights the chat window and the text input field. User clicks the drop down language menu and selects \"Spanish\". User types \"What is today's occupancy rate?\" and presses enter. AI response appears in the chat window in Spanish: \"Cu\u00e1l es la tasa de ocupaci\u00f3n de hoy?\"\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with AI Booking Assistant Demonstration Continued - Language Options",
+    "narration": "\"Let's look at translation with the AI assistant. I'll start by selecting 'Spanish' from the language options drop down menu. I will then ask 'What is today's occupancy rate?' The AI Assistant will respond in Spanish.\""
+  },
+  {
+    "scene": 19,
+    "name": "Front Desk Check-in Process Continued - Group Bookings",
+    "prompt": "Create a professional software tutorial video showing:\nThe Front Desk module. Checking in a group booking.\nCursor clicks on \"Front Desk\" in the sidebar. Cursor scrolls through the \"Arrivals\" list and clicks on a Group Booking. A confirmation will appear to confirm all members have arrived, Select the \"Check In All\" button.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Front Desk Check-in Process Continued - Group Bookings",
+    "narration": "\"Let's check in a group booking. Find the group booking on the 'Arrivals' list. All of the group members are displayed. Select if all group members have arrived. Select the 'Check In All' button.\""
+  },
+  {
+    "scene": 20,
+    "name": "POS System Transaction Flow Continued - Split Bill",
+    "prompt": "Create a professional software tutorial video showing:\nThe POS module. Splitting a bill between multiple guests.\nCursor clicks on \"POS\" in the sidebar. Add items to the cart. Select \"Split Bill\". Enter the number of people to split the bill between. The system auto calculates the amount owed per guest. Proceed with payment per split.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with POS System Transaction Flow Continued - Split Bill",
+    "narration": "\"Now, let's look at splitting a bill in the POS system. Select the items purchased. Click on the \"Split Bill\" button. Select how many ways you would like to split the bill. The system will calculate the amount owed per guest.\""
+  },
+  {
+    "scene": 21,
+    "name": "Calendar View and Scheduling Continued - Recurring Events",
+    "prompt": "Create a professional software tutorial video showing:\nThe Calendar module. Scheduling a recurring weekly event.\nCursor clicks on \"Calendar\" in the sidebar. Clicks the date and time of the first yoga class. Enters 'Yoga Class'. Selects Recurrence \"Weekly\". Sets the parameters of the recurring event for 3 months.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Calendar View and Scheduling Continued - Recurring Events",
+    "narration": "\"Let's schedule a recurring event, such as a weekly yoga class. Click on the 'Calendar' Tab. Select the date and time of the first yoga class. Input information, such as 'Yoga Class'. Select that the event is recurring. Select the frequency such as 'Weekly'. Set the length of the recurring schedule.\""
+  },
+  {
+    "scene": 22,
+    "name": "Guest Folio Management Continued - Sending Email Communications",
+    "prompt": "Create a professional software tutorial video showing:\nThe Guests module. Sending an email confirmation to a guest.\nCursor clicks on \"Guests\" in the sidebar. Cursor types a guest's name in the search bar. The cursor clicks the guest's name to open their folio. Click 'Send Email'. Select Email Confirmation. Edit the messaging to suit the guest. Select 'Send Email'.\"\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Guest Folio Management Continued - Sending Email Communications",
+    "narration": "\"Click 'Guests' in the sidebar. Select the guest. Click 'Send Email'. You can send an email confirmation, a survey or custom messaging to the guest from their folio.\""
+  },
+  {
+    "scene": 23,
+    "name": "Reports and Analytics Dashboard Continued - Export Options",
+    "prompt": "Create a professional software tutorial video showing:\nThe Reports module. Exporting a report to a CSV file.\nCursor clicks on \"Reports\" in the sidebar. Cursor selects a report. Selects the \"Export\" drop down. Selects the \"CSV\" export option. The user's computer will ask to save the CSV file.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Reports and Analytics Dashboard Continued - Export Options",
+    "narration": "\"Click on 'Reports' in the sidebar. Select a report. Select the export option. You can export most reports to a CSV, PDF or Excel.\""
+  },
+  {
+    "scene": 24,
+    "name": "Settings and Administration Continued - Integrations",
+    "prompt": "Create a professional software tutorial video showing:\nThe Settings module. Exploring available integrations such as Channel Managers.\nCursor clicks on \"Settings\" in the sidebar. Cursor clicks \"Integrations.\" Selects \"Channel Manager\" tab. The list of supported Channel Managers appears.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Settings and Administration Continued - Integrations",
+    "narration": "\"Click on 'Settings' in the sidebar. Click 'Integrations'. Here you can see the integrations supported by BookingZone, such as Channel Managers, Payment Gateways and more. Select 'Channel Manager' to explore the list of channel managers that are supported.\""
+  },
+  {
+    "scene": 25,
+    "name": "Main Dashboard Overview with Widgets - Customization",
+    "prompt": "Create a professional software tutorial video showing:\nMain BookingZone dashboard. Displaying customization options for the widgets.\nCursor clicks on \"Dashboard\" in the sidebar. Right click the screen and select \"Customize dashboard\". Check and uncheck different widgets to display different information.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Main Dashboard Overview with Widgets - Customization",
+    "narration": "\"Click on the 'Dashboard' in the sidebar. You can customize your dashboard to fit your needs! Select and arrange different widgets. You can also change the colour scheme of your widgets\""
+  },
+  {
+    "scene": 26,
+    "name": "",
+    "prompt": "Create a professional software tutorial video showing:\nBookingZone logo with website address and contact information.\nNone.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+    "narration": "\"And that's a comprehensive tour of BookingZone! We hope this video has given you a solid understanding of the platform's key features. Remember to explore each module and customize BookingZone to fit your specific business needs. For more detailed information and support, please visit our website or contact our support team. Thank you for watching!\""
+  },
+  {
+    "scene": 27,
+    "name": "",
+    "prompt": "Create a professional software tutorial video showing:\nBookingZone logo with a call to action: \"Explore BookingZone Today!\" and social media links.\n\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+    "narration": "None."
+  }
+]

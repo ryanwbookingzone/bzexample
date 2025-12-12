@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>v36 - REST API Report Creation</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f0f0f0; }
+        .container { max-width: 1400px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; }
+        h1 { color: #333; border-bottom: 2px solid #0078d4; padding-bottom: 10px; }
+        .status { padding: 15px; margin: 10px 0; border-radius: 4px; }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        .warning { background: #fff3cd; color: #856404; border: 1px solid #ffeaa7; }
+        #reportContainer { width: 100%; height: 800px; border: 1px solid #ddd; margin-top: 20px; }
+        .step { margin: 10px 0; padding: 10px; background: #f8f9fa; border-left: 4px solid #0078d4; }
+        pre { background: #f4f4f4; padding: 10px; border-radius: 4px; overflow-x: auto; }
+        button { background: #0078d4; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; margin: 5px; }
+        button:hover { background: #005a9e; }
+        button:disabled { background: #ccc; cursor: not-allowed; }
+    </style>
+    <script>
+        // Storage Polyfill
+        (function() {
+            function getMemoryStorage() {
+                return {
+                    _data: {},
+                    setItem: function(k,v) { this._data[k] = String(v); },
+                    getItem: function(k) { return this._data.hasOwnProperty(k) ? this._data[k] : null; },
+                    removeItem: function(k) { delete this._data[k]; },
+                    clear: function() { this._data = {}; },
+                    key: function(i) { return Object.keys(this._data)[i] || null; },
+                    get length() { return Object.keys(this._data).length; }
+                };
+            }
+            try {
+                window.localStorage.setItem('test', 'test');
+                window.localStorage.removeItem('test');
+            } catch (e) {
+                window.localStorage = getMemoryStorage();
+            }
+        })();
+    </script>
+    <!-- Load Power BI Client from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/powerbi-client@2.23.1/dist/powerbi.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 v36 - REST API Report Creation</h1>
+        <div id="status"></div>
+        <div id="steps"></div>
+        <div id="reportContainer"></div>
+    </div>
+
+    <script>
+        console.log('[v36] 🚀 Starting REST API Report Creation...');
+        
+        const urlParams = new URLSearchParams(window.location.search);
+        const token = urlParams.get('token');
+        const datasetId = urlParams.get('datasetId');
+        const workspaceId = urlParams.get('workspaceId');
+        const tokenType = parseInt(urlParams.get('tokenType') || '0');
+
+        let createdReportId = null;
+        let embeddedReport = null;
+
+        function addStatus(message, type = 'info') {
+            const statusDiv = document.getElementById('status');
+            const div = document.createElement('div');
+            div.className = `status ${type}`;
+            div.textContent = message;
+            statusDiv.appendChild(div);
+            console.log(`[v36] ${type.toUpperCase()}: ${message}`);
+        }
+
+        function addStep(message, details = null) {
+            const stepsDiv = document.getElementById('steps');
+            const div = document.createElement('div');
+            div.className = 'step';
+            div.innerHTML = `<strong>${message}</strong>`;
+            if (details) {
+                const pre = document.createElement('pre');
+                pre.textContent = typeof details === 'object' ? JSON.stringify(details, null, 2) : details;
+                div.appendChild(pre);
+            }
+            stepsDiv.appendChild(div);
+        }
+
+        async function createReportViaRestAPI() {
+            try {
+                addStep('Step 1: Creating blank report via Power BI REST API');
+                
+                const createUrl = `https://api.powerbi.com/v1.0/myorg/groups/${workspaceId}/reports`;
+                const createBody = {
+                    name: `AI Generated Report ${new Date().toISOString()}`,
+                    datasetId: datasetId
+                };
+
+                addStep('POST Request', { url: createUrl, body: createBody });
+
+                const createResponse = await fetch(createUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(createBody)
+                });
+
+                if (!createResponse.ok) {
+                    const errorText = await createResponse.text();
+                    throw new Error(`Failed to create report: ${createResponse.status} ${createResponse.statusText} - ${errorText}`);
+                }
+
+                const reportData = await createResponse.json();
+                createdReportId = reportData.id;
+                
+                addStep('Report Created Successfully!', {
+                    reportId: createdReportId,
+                    reportName: reportData.name,
+                    embedUrl: reportData.embedUrl
+                });
+                addStatus(`✅ Report created with ID: ${createdReportId}`, 'success');
+
+                return reportData;
+            } catch (error) {
+                addStatus(`❌ Failed to create report: ${error.message}`, 'error');
+                throw error;
+            }
+        }
+
+        async function embedReport(reportData) {
+            try {
+                addStep('Step 2: Embedding report in page');
+
+                if (!window.powerbi) {
+                    throw new Error('Power BI client library not loaded');
+                }
+
+                const config = {
+                    type: 'report',
+                    tokenType: tokenType,
+                    accessToken: token,
+                    embedUrl: reportData.embedUrl,
+                    id: reportData.id,
+                    permissions: 7, // All permissions
+                    viewMode: 1, // Edit mode
+                    settings: {
+                        filterPaneEnabled: true,
+                        navContentPaneEnabled: true
+                    }
+                };
+
+                addStep('Embed Configuration', config);
+
+                const reportContainer = document.getElementById('reportContainer');
+                const powerbi = window.powerbi;
+                
+                embeddedReport = powerbi.embed(reportContainer, config);
+
+                embeddedReport.on('loaded', () => {
+                    addStatus('✅ Report embedded and loaded successfully!', 'success');
+                    addStep('Report is now interactive and ready for editing');
+                });
+
+                embeddedReport.on('error', (event) => {
+                    const error = event.detail;
+                    addStatus(`❌ Report error: ${error.message}`, 'error');
+                    addStep('Error Details', error);
+                });
+
+                embeddedReport.on('saved', (event) => {
+                    addStatus('✅ Report saved successfully!', 'success');
+                    addStep('Save Event', event.detail);
+                });
+
+            } catch (error) {
+                addStatus(`❌ Failed to embed report: ${error.message}`, 'error');
+                throw error;
+            }
+        }
+
+        async function addVisualToReport() {
+            try {
+                if (!embeddedReport) {
+                    throw new Error('Report not embedded yet');
+                }
+
+                addStep('Step 3: Adding visual to report');
+
+                const pages = await embeddedReport.getPages();
+                if (pages.length === 0) {
+                    throw new Error('No pages found in report');
+                }
+
+                const activePage = pages[0];
+                await activePage.setActive();
+
+                // Create a simple table visual
+                const visualConfig = {
+                    visualType: 'table',
+                    layout: {
+                        x: 10,
+                        y: 10,
+                        width: 300,
+                        height: 200
+                    }
+                };
+
+                addStep('Creating visual', visualConfig);
+
+                const visual = await activePage.createVisual(visualConfig.visualType, visualConfig.layout);
+                
+                addStatus('✅ Visual created successfully!', 'success');
+                addStep('Visual created - you can now manually add fields from the Fields pane');
+
+                return visual;
+
+            } catch (error) {
+                addStatus(`⚠️ Could not add visual: ${error.message}`, 'warning');
+                addStep('Note', 'You can manually add visuals using the Power BI interface');
+            }
+        }
+
+        async function saveReport() {
+            try {
+                if (!embeddedReport) {
+                    throw new Error('Report not embedded yet');
+                }
+
+                addStep('Step 4: Saving report');
+                
+                await embeddedReport.save();
+                addStatus('✅ Report saved!', 'success');
+
+            } catch (error) {
+                addStatus(`❌ Failed to save report: ${error.message}`, 'error');
+            }
+        }
+
+        // Main execution
+        (async () => {
+            try {
+                addStatus('🔧 Initializing v36 - REST API Report Creation', 'info');
+                
+                if (!token) {
+                    throw new Error('No access token provided');
+                }
+                if (!datasetId) {
+                    throw new Error('No dataset ID provided');
+                }
+                if (!workspaceId) {
+                    throw new Error('No workspace ID provided');
+                }
+
+                addStep('Configuration', { token: '***', datasetId, workspaceId, tokenType });
+
+                // Create report via REST API
+                const reportData = await createReportViaRestAPI();
+
+                // Embed the created report
+                await embedReport(reportData);
+
+                // Wait for report to load, then try to add a visual
+                setTimeout(async () => {
+                    try {
+                        await addVisualToReport();
+                    } catch (e) {
+                        console.error('Failed to add visual:', e);
+                    }
+                }, 3000);
+
+            } catch (error) {
+                addStatus(`❌ Fatal Error: ${error.message}`, 'error');
+                console.error('[v36] Fatal error:', error);
+            }
+        })();
+    </script>
+</body>
+</html>
+

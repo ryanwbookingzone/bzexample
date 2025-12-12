@@ -1,0 +1,161 @@
+{
+ "actions": [],
+ "autoname": "field:type_name",
+ "creation": "2025-01-17 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "type_name",
+  "type_code",
+  "description",
+  "column_break_4",
+  "color_hex",
+  "icon",
+  "section_break_7",
+  "discount_percentage",
+  "bonus_percentage",
+  "column_break_10",
+  "min_topup_amount",
+  "max_balance",
+  "section_break_13",
+  "requires_customer_binding",
+  "auto_reload_enabled",
+  "column_break_16",
+  "expiry_days",
+  "is_active"
+ ],
+ "fields": [
+  {
+   "fieldname": "type_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Card Type Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "type_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Type Code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "#3B82F6",
+   "fieldname": "color_hex",
+   "fieldtype": "Color",
+   "label": "Card Color"
+  },
+  {
+   "fieldname": "icon",
+   "fieldtype": "Data",
+   "label": "Icon"
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Pricing & Limits"
+  },
+  {
+   "default": "0",
+   "fieldname": "discount_percentage",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Discount Percentage"
+  },
+  {
+   "default": "0",
+   "fieldname": "bonus_percentage",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Bonus Percentage"
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "10",
+   "fieldname": "min_topup_amount",
+   "fieldtype": "Currency",
+   "label": "Min Topup Amount"
+  },
+  {
+   "default": "10000",
+   "fieldname": "max_balance",
+   "fieldtype": "Currency",
+   "label": "Max Balance"
+  },
+  {
+   "fieldname": "section_break_13",
+   "fieldtype": "Section Break",
+   "label": "Settings"
+  },
+  {
+   "default": "0",
+   "fieldname": "requires_customer_binding",
+   "fieldtype": "Check",
+   "label": "Requires Customer Binding"
+  },
+  {
+   "default": "0",
+   "fieldname": "auto_reload_enabled",
+   "fieldtype": "Check",
+   "label": "Auto Reload Enabled"
+  },
+  {
+   "fieldname": "column_break_16",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Number of days before card expires (blank = never expires)",
+   "fieldname": "expiry_days",
+   "fieldtype": "Int",
+   "label": "Expiry Days"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is Active"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-01-17 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GameCard",
+ "name": "Card Type",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
+

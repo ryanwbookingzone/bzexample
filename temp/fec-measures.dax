@@ -1,0 +1,66 @@
+// DAX Measures for FEC Dashboard
+// Generated: 11/27/2025, 8:14:09 PM
+
+// Total revenue across all transactions
+Total Revenue = SUM(Transactions[Amount])
+
+// Total count of transactions
+Total Transactions = COUNTROWS(Transactions)
+
+// Average transaction amount
+Average Transaction Value = AVERAGEX(Transactions, Transactions[Amount])
+
+// Hour component of transaction time
+Hour of Day = HOUR(Transactions[Date])
+
+// Revenue efficiency by space utilization
+Revenue per Square Foot = DIVIDE(SUM(Transactions[Amount]), SUM(Activities[SquareFootage]))
+
+// Year-over-year revenue growth percentage
+YoY Growth = VAR CurrentYearRevenue = CALCULATE([Total Revenue], YEAR(Calendar[Date]) = YEAR(TODAY())) VAR PreviousYearRevenue = CALCULATE([Total Revenue], YEAR(Calendar[Date]) = YEAR(TODAY()) - 1) RETURN DIVIDE(CurrentYearRevenue - PreviousYearRevenue, PreviousYearRevenue)
+
+// Count of unique customers
+Total Customers = DISTINCTCOUNT(Customers[CustomerID])
+
+// New customers acquired this month
+New Customers This Month = CALCULATE(DISTINCTCOUNT(Customers[CustomerID]), MONTH(Customers[JoinDate]) = MONTH(TODAY()) && YEAR(Customers[JoinDate]) = YEAR(TODAY()))
+
+// Average number of people per transaction
+Average Party Size = AVERAGEX(VALUES(Transactions[TransactionID]), COUNTROWS(RELATEDTABLE(Transactions)))
+
+// Average revenue per customer
+Customer Lifetime Value = DIVIDE([Total Revenue], [Total Customers])
+
+// New customers per day
+New Customers Daily = CALCULATE(DISTINCTCOUNT(Customers[CustomerID]), Customers[JoinDate] = MAX(Calendar[Date]))
+
+// Total amount spent per customer
+Total Spent = SUMX(RELATEDTABLE(Transactions), Transactions[Amount])
+
+// Number of visits per customer
+Visit Count = COUNTROWS(RELATEDTABLE(Transactions))
+
+// Most recent visit date
+Last Visit Date = MAX(RELATEDTABLE(Transactions)[Date])
+
+// Labor cost as percentage of revenue
+Labor Cost Percentage = DIVIDE([Daily Labor Cost], [Total Revenue]) * 100
+
+// Total hours worked
+Total Labor Hours = SUM(Labor[HoursWorked])
+
+// Revenue efficiency per labor hour
+Revenue per Labor Hour = DIVIDE([Total Revenue], [Total Labor Hours])
+
+// Total daily labor cost
+Daily Labor Cost = SUMX(Labor, Labor[HoursWorked] * Labor[HourlyCost])
+
+// Time period of day for transactions
+Day Part = VAR HourOfDay = HOUR(Transactions[Date]) RETURN SWITCH(TRUE(), HourOfDay < 12, "Morning", HourOfDay < 17, "Afternoon", HourOfDay < 21, "Evening", "Night")
+
+// Activity utilization as percentage of total
+Utilization Percentage = VAR ActivityTransactions = COUNTROWS(RELATEDTABLE(Transactions)) VAR TotalTransactions = COUNTROWS(ALL(Transactions)) RETURN DIVIDE(ActivityTransactions, TotalTransactions) * 100
+
+// Labor efficiency score based on optimal ratios
+Labor Efficiency Score = VAR OptimalRatio = 0.25 VAR CurrentRatio = [Labor Cost Percentage] / 100 RETURN (1 - ABS(CurrentRatio - OptimalRatio) / OptimalRatio) * 100
+

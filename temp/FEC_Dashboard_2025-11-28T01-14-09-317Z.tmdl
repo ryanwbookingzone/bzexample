@@ -1,0 +1,383 @@
+report "FEC Management Dashboard"
+  datasetReference = "Business Intelligence Reporting 1.0"
+
+page "ExecutiveOverview"
+  displayName = "Executive Overview"
+  width = 1280
+  height = 720
+
+  visual "card_0"
+    type = card
+    title = "Total Revenue"
+    description = "Total revenue across all transactions"
+    position
+      x = 0
+      y = 0
+      width = 200
+      height = 120
+    dataRoles
+      values
+        - field: [Transactions].[Total Revenue]
+
+  visual "card_1"
+    type = card
+    title = "Total Transactions"
+    description = "Count of all transactions"
+    position
+      x = 220
+      y = 0
+      width = 200
+      height = 120
+    dataRoles
+      values
+        - field: [Transactions].[Total Transactions]
+
+  visual "card_2"
+    type = card
+    title = "Average Transaction Value"
+    description = "Average transaction amount"
+    position
+      x = 440
+      y = 0
+      width = 200
+      height = 120
+    dataRoles
+      values
+        - field: [Transactions].[Average Transaction Value]
+
+  visual "columnChart_3"
+    type = columnChart
+    title = "Revenue by Day of Week"
+    description = "Revenue breakdown by day"
+    position
+      x = 660
+      y = 0
+      width = 620
+      height = 240
+    dataRoles
+      values
+        - field: [Transactions].[Total Revenue]
+
+  visual "lineChart_4"
+    type = lineChart
+    title = "Revenue Trend"
+    description = "Daily revenue trend over time"
+    position
+      x = 0
+      y = 140
+      width = 640
+      height = 280
+    dataRoles
+      values
+        - field: [Transactions].[Total Revenue]
+
+  visual "columnChart_5"
+    type = columnChart
+    title = "Top 5 Activities by Revenue"
+    description = "Highest revenue generating activities"
+    position
+      x = 0
+      y = 440
+      width = 1280
+      height = 280
+    dataRoles
+      values
+        - field: [Transactions].[Total Revenue]
+
+page "RevenueAnalysis"
+  displayName = "Revenue Analysis"
+  width = 1280
+  height = 720
+
+  visual "donutChart_0"
+    type = donutChart
+    title = "Revenue by Activity Category"
+    description = "Revenue distribution across categories"
+    position
+      x = 0
+      y = 0
+      width = 400
+      height = 300
+    dataRoles
+      values
+        - field: [Transactions].[Total Revenue]
+
+  visual "lineChart_1"
+    type = lineChart
+    title = "Revenue by Hour of Day"
+    description = "Revenue distribution throughout the day"
+    position
+      x = 420
+      y = 0
+      width = 860
+      height = 300
+    dataRoles
+      values
+        - field: [Transactions].[Total Revenue]
+
+  visual "card_2"
+    type = card
+    title = "Revenue per Square Foot"
+    description = "Revenue efficiency by space"
+    position
+      x = 0
+      y = 320
+      width = 200
+      height = 120
+    dataRoles
+      values
+        - field: [Activities].[Revenue per Square Foot]
+
+  visual "card_3"
+    type = card
+    title = "Year-over-Year Growth"
+    description = "YoY revenue growth percentage"
+    position
+      x = 220
+      y = 320
+      width = 200
+      height = 120
+    dataRoles
+      values
+        - field: [Transactions].[YoY Growth]
+
+  visual "lineChart_4"
+    type = lineChart
+    title = "Monthly Revenue Trend"
+    description = "Revenue trend by month with forecasting"
+    position
+      x = 440
+      y = 320
+      width = 840
+      height = 200
+    dataRoles
+      values
+        - field: [Transactions].[Total Revenue]
+
+  visual "table_5"
+    type = table
+    title = "Revenue by Activity Detail"
+    description = "Detailed activity performance table"
+    position
+      x = 0
+      y = 540
+      width = 1280
+      height = 180
+    dataRoles
+      values
+        - field: [Transactions].[ActivityType]
+        - field: [Transactions].[Total Revenue]
+        - field: [Transactions].[Total Transactions]
+        - field: [Transactions].[Average Transaction Value]
+
+page "CustomerAnalytics"
+  displayName = "Customer Analytics"
+  width = 1280
+  height = 720
+
+  visual "card_0"
+    type = card
+    title = "Total Customers"
+    description = "Total unique customers"
+    position
+      x = 0
+      y = 0
+      width = 200
+      height = 120
+    dataRoles
+      values
+        - field: [Customers].[Total Customers]
+
+  visual "card_1"
+    type = card
+    title = "New Customers This Month"
+    description = "New customer acquisitions this month"
+    position
+      x = 220
+      y = 0
+      width = 200
+      height = 120
+    dataRoles
+      values
+        - field: [Customers].[New Customers This Month]
+
+  visual "card_2"
+    type = card
+    title = "Average Party Size"
+    description = "Average number in party"
+    position
+      x = 440
+      y = 0
+      width = 200
+      height = 120
+    dataRoles
+      values
+        - field: [Transactions].[Average Party Size]
+
+  visual "card_3"
+    type = card
+    title = "Customer Lifetime Value"
+    description = "Average lifetime value per customer"
+    position
+      x = 660
+      y = 0
+      width = 200
+      height = 120
+    dataRoles
+      values
+        - field: [Customers].[Customer Lifetime Value]
+
+  visual "lineChart_4"
+    type = lineChart
+    title = "Customer Acquisition Trend"
+    description = "New customer acquisition over time"
+    position
+      x = 0
+      y = 140
+      width = 860
+      height = 300
+    dataRoles
+      values
+        - field: [Customers].[New Customers Daily]
+
+  visual "columnChart_5"
+    type = columnChart
+    title = "Birthday Month Distribution"
+    description = "Customer birthdays by month"
+    position
+      x = 880
+      y = 140
+      width = 400
+      height = 300
+    dataRoles
+      values
+        - field: [Customers].[Total Customers]
+
+  visual "table_6"
+    type = table
+    title = "Customer Insights"
+    description = "Detailed customer metrics"
+    position
+      x = 0
+      y = 460
+      width = 1280
+      height = 260
+    dataRoles
+      values
+        - field: [Customers].[Name]
+        - field: [Customers].[Total Spent]
+        - field: [Customers].[Visit Count]
+        - field: [Customers].[Last Visit Date]
+
+page "OperationsDashboard"
+  displayName = "Operations Dashboard"
+  width = 1280
+  height = 720
+
+  visual "gauge_0"
+    type = gauge
+    title = "Labor Cost % of Revenue"
+    description = "Labor cost as percentage of revenue"
+    position
+      x = 0
+      y = 0
+      width = 300
+      height = 240
+    dataRoles
+      values
+        - field: [Labor].[Labor Cost Percentage]
+
+  visual "card_1"
+    type = card
+    title = "Total Labor Hours"
+    description = "Total hours worked"
+    position
+      x = 320
+      y = 0
+      width = 200
+      height = 120
+    dataRoles
+      values
+        - field: [Labor].[Total Labor Hours]
+
+  visual "card_2"
+    type = card
+    title = "Revenue per Labor Hour"
+    description = "Revenue efficiency per hour"
+    position
+      x = 540
+      y = 0
+      width = 200
+      height = 120
+    dataRoles
+      values
+        - field: [Labor].[Revenue per Labor Hour]
+
+  visual "lineChart_3"
+    type = lineChart
+    title = "Labor Cost Trend"
+    description = "Labor cost over time"
+    position
+      x = 760
+      y = 0
+      width = 520
+      height = 240
+    dataRoles
+      values
+        - field: [Labor].[Daily Labor Cost]
+
+  visual "columnChart_4"
+    type = columnChart
+    title = "Transactions by Day Part"
+    description = "Transaction volume by time of day"
+    position
+      x = 0
+      y = 260
+      width = 640
+      height = 260
+    dataRoles
+      values
+        - field: [Transactions].[Total Transactions]
+
+  visual "table_5"
+    type = table
+    title = "Activity Utilization %"
+    description = "Activity performance and utilization"
+    position
+      x = 660
+      y = 260
+      width = 620
+      height = 260
+    dataRoles
+      values
+        - field: [Activities].[ActivityName]
+        - field: [Activities].[Utilization Percentage]
+        - field: [Activities].[Revenue per Sq Ft]
+        - field: [Activities].[Total Transactions]
+
+  visual "columnChart_6"
+    type = columnChart
+    title = "Labor Hours by Day"
+    description = "Staff scheduling analysis"
+    position
+      x = 0
+      y = 540
+      width = 640
+      height = 180
+    dataRoles
+      values
+        - field: [Labor].[Total Labor Hours]
+
+  visual "card_7"
+    type = card
+    title = "Labor Efficiency Score"
+    description = "Overall labor efficiency metric"
+    position
+      x = 660
+      y = 540
+      width = 200
+      height = 120
+    dataRoles
+      values
+        - field: [Labor].[Labor Efficiency Score]
+

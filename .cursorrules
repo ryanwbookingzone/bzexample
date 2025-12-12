@@ -1,0 +1,38 @@
+# Power BI Modeling MCP Server Configuration
+
+This project uses the Power BI Modeling MCP Server for creating and editing Power BI reports and semantic models.
+
+## MCP Server Configuration
+
+The Power BI Modeling MCP Server is configured in cursor_project_settings.json.
+
+## Available Operations
+
+- **Database Operations**: Create, update, list semantic models
+- **Measure Operations**: Create, update, delete DAX measures
+- **Table Operations**: Create, update, rename tables
+- **Column Operations**: Add, modify columns
+- **DAX Query Operations**: Execute and validate DAX queries
+- **Batch Operations**: Bulk updates for measures, tables, columns
+- **Export Operations**: Export to TMDL (YAML-like) or TMSL (JSON script) format
+
+## Power BI Project Structure (PBIP)
+
+```
+root/
+├── [Name].SemanticModel/
+│   ├── /definition # The semantic model definition using TMDL language
+│   ├──  definition.pbism # The semantic model definition file
+├── [Name].Report/        
+│   ├── /definition # The report definition using PBIR format
+│   ├──  definition.pbir # The report definition file
+└── [Name].pbip # A shortcut file to the report folder
+```
+
+## Usage Notes
+
+- The server runs with `--skipconfirmation` flag (actions execute immediately)
+- Always use the MCP tools instead of manually editing TMDL files
+- The server connects to Power BI Desktop or Fabric workspaces via XMLA endpoints
+
+

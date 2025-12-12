@@ -1,0 +1,151 @@
+{
+  "video_id": "pos-basics",
+  "title": "POS System Basics",
+  "description": "Master the point-of-sale system",
+  "target_duration": "7:15",
+  "script": "```\n[00:00] SCENE 1: POS Interface Overview\nVISUAL: Screen recording of the POS system interface. The interface should be clean and modern, showcasing the main sections like item categories, search bar, transaction area, and totals display.\nNARRATION: \"Welcome to the Point-of-Sale system tutorial! In this video, we'll cover the basics of using our POS system, from ringing up sales to generating daily reports. This system is designed to streamline transactions and improve efficiency for front desk staff, managers, and operations personnel.\"\nON-SCREEN TEXT: \"POS System Basics - Your Quick Start Guide\"\nACTIONS: Cursor highlights each section of the POS interface as it's mentioned in the narration (Item Categories, Search Bar, Transaction Area, Totals Display).\nBACKGROUND MUSIC: Upbeat, corporate music begins.\n\n[00:15] SCENE 2: Adding Items to Cart\nVISUAL: The screen shows items being selected from the item categories to add to the transaction. Example items could include \"Single Room Night,\" \"Cocktail,\" \"Popcorn,\" etc.\nNARRATION: \"Adding items to a transaction is simple. You can either browse by category, like 'Rooms,' 'Beverages,' or 'Concessions,' or use the search bar at the top to quickly find a specific item.\"\nON-SCREEN TEXT: \"Adding Items: Browse Categories or Use Search\"\nACTIONS: Cursor navigates to a category (e.g., \"Beverages\"), clicks on \"Cocktail,\" and then navigates to \"Concessions\" and clicks on \"Popcorn.\" The items appear in the transaction area. Cursor then moves to the search bar, types \"Single Room Night,\" and clicks the search result.\nBACKGROUND MUSIC: Continues, slightly softens.\n\n[00:45] SCENE 3: Adjusting Quantity and Item Details\nVISUAL: Focus on the transaction area showing the items added previously. The quantity of one item is being increased.\nNARRATION: \"Need more than one of something? Adjust the quantity directly in the transaction area. You can also modify item details, such as adding notes or selecting specific options, like room upgrades.\"\nON-SCREEN TEXT: \"Adjust Quantity & Add Notes\"\nACTIONS: Cursor clicks the \"+\" button next to \"Cocktail\" to increase the quantity to 2. Then, cursor clicks on \"Single Room Night,\" opening a pop-up window for adding notes (e.g., \"Ocean View Preferred\"). The note is typed in and the window is closed.\nBACKGROUND MUSIC: Remains soft and upbeat.\n\n[01:20] SCENE 4: Applying Discounts\nVISUAL: Screen shows a discount code being entered and applied to the transaction.\nNARRATION: \"Discounts can be easily applied to transactions. Click the 'Apply Discount' button and enter the discount code or select a predefined discount from the list. The discount will automatically be calculated and reflected in the total.\"\nON-SCREEN TEXT: \"Applying Discounts: Enter Code or Select from List\"\nACTIONS: Cursor clicks the \"Apply Discount\" button. A pop-up appears with a field to enter a discount code and a dropdown menu of predefined discounts. The cursor types in a discount code (\"STAFF10\") and clicks \"Apply.\" The discount is reflected in the transaction area.\nBACKGROUND MUSIC: Maintains a consistent level.\n\n[01:55] SCENE 5: Payment Processing - Cash\nVISUAL: Screen shows the cash payment screen. The amount tendered is entered, and the change due is displayed.\nNARRATION: \"Let's process a cash payment. Click the 'Cash' button. Enter the amount the customer tendered. The system will automatically calculate the change due. Once confirmed, click 'Complete Transaction'.\"\nON-SCREEN TEXT: \"Cash Payment: Enter Amount Tendered, Calculate Change\"\nACTIONS: Cursor clicks the \"Cash\" button. A new screen appears with fields for entering the cash amount. The cursor clicks on the number pad and enters \"100.00\". The change due is displayed. The cursor clicks \"Complete Transaction.\"\nBACKGROUND MUSIC: Continues to play.\nON-SCREEN TEXT: \"Transaction Complete!\"\n\n[02:40] SCENE 6: Payment Processing - Card\nVISUAL: The card payment screen. It shows a visual representation of swiping or inserting a card.\nNARRATION: \"For card payments, click the 'Card' button. Follow the on-screen prompts to swipe, insert, or tap the card. Once the payment is authorized, the transaction will complete automatically.\"\nON-SCREEN TEXT: \"Card Payment: Swipe, Insert, or Tap Card\"\nACTIONS: Cursor clicks the \"Card\" button. A graphic appears showing a card being swiped/inserted/tapped on a card reader (simulated for demo purposes). After a brief pause (simulating payment processing), the screen shows \"Payment Approved.\" The cursor clicks \"Complete Transaction.\"\nBACKGROUND MUSIC: Maintains a consistent level.\nON-SCREEN TEXT: \"Transaction Complete!\"\n\n[03:20] SCENE 7: Printing Receipts\nVISUAL: The screen shows the option to print a receipt after a transaction has been completed.\nNARRATION: \"After each transaction, you have the option to print a receipt. The system will automatically generate a receipt with all the transaction details. You can also choose to email the receipt to the customer.\"\nON-SCREEN TEXT: \"Printing Receipts: Print or Email Option\"\nACTIONS: After completing the previous transaction, the screen displays buttons for \"Print Receipt\" and \"Email Receipt.\" The cursor hovers over the \"Print Receipt\" button, then moves to the \"Email Receipt\" button and clicks it. A pop-up appears to enter the customer's email address. The cursor types in \"customer@example.com\" and clicks \"Send.\"\nBACKGROUND MUSIC: Continues to play.\n\n[04:00] SCENE 8: Handling Returns and Voids\nVISUAL: Shows the \"Returns/Voids\" section of the POS system. A search bar is used to find a previous transaction.\nNARRATION: \"Mistakes happen. To process a return or void a transaction, navigate to the 'Returns/Voids' section. You can search for the transaction by transaction ID or customer name.\"\nON-SCREEN TEXT: \"Returns & Voids: Search by Transaction ID or Customer\"\nACTIONS: Cursor navigates to the \"Returns/Voids\" section (usually a separate tab or button). The cursor clicks in the search bar and types in a sample transaction ID (\"12345\"). The transaction appears.\nBACKGROUND MUSIC: Music becomes slightly calmer and more focused.\n\n[04:35] SCENE 9: Processing a Return\nVISUAL: The previously found transaction is displayed, and an item is selected for return.\nNARRATION: \"Once you've found the transaction, select the item(s) the customer is returning. You can specify the return quantity. The system will calculate the refund amount.\"\nON-SCREEN TEXT: \"Processing a Return: Select Items and Specify Quantity\"\nACTIONS: Cursor clicks on the \"Return\" checkbox next to \"Cocktail (Quantity: 2)\". The return quantity defaults to 2. A field allows modifying the return quantity to 1. The cursor changes the return quantity to 1. The refund amount is displayed.\nBACKGROUND MUSIC: Continues playing.\n\n[05:10] SCENE 10: Completing a Return\nVISUAL: Shows the refund being processed \u2013 either back to the card or as cash.\nNARRATION: \"Choose the refund method \u2013 either back to the original card or as cash. Follow the on-screen prompts to complete the return. The system will generate a return receipt.\"\nON-SCREEN TEXT: \"Choose Refund Method: Card or Cash\"\nACTIONS: The screen displays options for \"Refund to Card\" and \"Refund as Cash.\" The cursor clicks \"Refund as Cash.\" A confirmation message appears. The cursor clicks \"Confirm.\" A return receipt is displayed.\nBACKGROUND MUSIC: Remains calm.\n\n[05:45] SCENE 11: Voiding a Transaction\nVISUAL: Returning to the initial transaction after exiting the Returns screen.\nNARRATION: \"To void a transaction entirely, select the 'Void Transaction' option. Keep in mind that voiding a transaction is typically only possible within a certain time frame, depending on your system's configuration.\"\nON-SCREEN TEXT: \"Voiding a Transaction: Available Within a Limited Timeframe\"\nACTIONS: The cursor clicks a back button to return to the initial transaction display. The cursor then selects the \"Void Transaction\" button. A confirmation message appears stating \"Are you sure you want to void transaction 12345?\" with \"Yes\" and \"No\" options.\nBACKGROUND MUSIC: Maintains a steady, calm pace.\n\n[06:15] SCENE 12: Daily Sales Reports\nVISUAL: Screen shows the \"Reports\" section, specifically the daily sales report.\nNARRATION: \"Finally, let's look at daily sales reports. This report provides a summary of all sales, returns, voids, and payment methods used during the day. This information is crucial for tracking revenue and managing inventory.\"\nON-SCREEN TEXT: \"Daily Sales Reports: Track Revenue & Manage Inventory\"\nACTIONS: Cursor navigates to the \"Reports\" section. The cursor clicks on \"Daily Sales Report.\" A detailed report is displayed, showing the breakdown of sales, returns, voids, and payment types. The cursor scrolls through the report to highlight different sections.\nBACKGROUND MUSIC: Begins to fade slightly.\n\n[06:45] SCENE 13: Review and Conclusion\nVISUAL: A static screen displaying the video title and a summary of the topics covered.\nNARRATION: \"And that's it! You've now mastered the basics of our POS system. We covered adding items to a cart, applying discounts, processing payments, handling returns and voids, and generating daily sales reports. If you have any questions, please refer to our comprehensive online help documentation or contact our support team. Thanks for watching!\"\nON-SCREEN TEXT: \"POS System Basics: Recap - Adding Items, Discounts, Payments, Returns/Voids, Daily Reports. For more help, visit [website address].\"\nACTIONS: No cursor movement.\nBACKGROUND MUSIC: Fades out completely.\n\n[07:15] END SCREEN\nVISUAL: Company logo, website address, and support contact information.\nNARRATION: (None)\nON-SCREEN TEXT: \"Thank You! [Company Name] - [Website Address] - Support: [Phone Number] / [Email Address]\"\n```",
+  "total_scenes": 14,
+  "scenes": [
+    {
+      "scene_number": 1,
+      "scene_name": "POS Interface Overview",
+      "timestamp": "00:00",
+      "veo_prompt": "Create a professional software tutorial video showing:\nScreen recording of the POS system interface. The interface should be clean and modern, showcasing the main sections like item categories, search bar, transaction area, and totals display.\nCursor highlights each section of the POS interface as it's mentioned in the narration (Item Categories, Search Bar, Transaction Area, Totals Display).\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with POS Interface Overview",
+      "narration": "\"Welcome to the Point-of-Sale system tutorial! In this video, we'll cover the basics of using our POS system, from ringing up sales to generating daily reports. This system is designed to streamline transactions and improve efficiency for front desk staff, managers, and operations personnel.\"",
+      "on_screen_text": "\"POS System Basics - Your Quick Start Guide\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 2,
+      "scene_name": "Adding Items to Cart",
+      "timestamp": "00:15",
+      "veo_prompt": "Create a professional software tutorial video showing:\nThe screen shows items being selected from the item categories to add to the transaction. Example items could include \"Single Room Night,\" \"Cocktail,\" \"Popcorn,\" etc.\nCursor navigates to a category (e.g., \"Beverages\"), clicks on \"Cocktail,\" and then navigates to \"Concessions\" and clicks on \"Popcorn.\" The items appear in the transaction area. Cursor then moves to the search bar, types \"Single Room Night,\" and clicks the search result.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Adding Items to Cart",
+      "narration": "\"Adding items to a transaction is simple. You can either browse by category, like 'Rooms,' 'Beverages,' or 'Concessions,' or use the search bar at the top to quickly find a specific item.\"",
+      "on_screen_text": "\"Adding Items: Browse Categories or Use Search\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 3,
+      "scene_name": "Adjusting Quantity and Item Details",
+      "timestamp": "00:45",
+      "veo_prompt": "Create a professional software tutorial video showing:\nFocus on the transaction area showing the items added previously. The quantity of one item is being increased.\nCursor clicks the \"+\" button next to \"Cocktail\" to increase the quantity to 2. Then, cursor clicks on \"Single Room Night,\" opening a pop-up window for adding notes (e.g., \"Ocean View Preferred\"). The note is typed in and the window is closed.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Adjusting Quantity and Item Details",
+      "narration": "\"Need more than one of something? Adjust the quantity directly in the transaction area. You can also modify item details, such as adding notes or selecting specific options, like room upgrades.\"",
+      "on_screen_text": "\"Adjust Quantity & Add Notes\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 4,
+      "scene_name": "Applying Discounts",
+      "timestamp": "01:20",
+      "veo_prompt": "Create a professional software tutorial video showing:\nScreen shows a discount code being entered and applied to the transaction.\nCursor clicks the \"Apply Discount\" button. A pop-up appears with a field to enter a discount code and a dropdown menu of predefined discounts. The cursor types in a discount code (\"STAFF10\") and clicks \"Apply.\" The discount is reflected in the transaction area.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Applying Discounts",
+      "narration": "\"Discounts can be easily applied to transactions. Click the 'Apply Discount' button and enter the discount code or select a predefined discount from the list. The discount will automatically be calculated and reflected in the total.\"",
+      "on_screen_text": "\"Applying Discounts: Enter Code or Select from List\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 5,
+      "scene_name": "Payment Processing - Cash",
+      "timestamp": "01:55",
+      "veo_prompt": "Create a professional software tutorial video showing:\nScreen shows the cash payment screen. The amount tendered is entered, and the change due is displayed.\nCursor clicks the \"Cash\" button. A new screen appears with fields for entering the cash amount. The cursor clicks on the number pad and enters \"100.00\". The change due is displayed. The cursor clicks \"Complete Transaction.\"\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Payment Processing - Cash",
+      "narration": "\"Let's process a cash payment. Click the 'Cash' button. Enter the amount the customer tendered. The system will automatically calculate the change due. Once confirmed, click 'Complete Transaction'.\"",
+      "on_screen_text": "\"Transaction Complete!\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 6,
+      "scene_name": "Payment Processing - Card",
+      "timestamp": "02:40",
+      "veo_prompt": "Create a professional software tutorial video showing:\nThe card payment screen. It shows a visual representation of swiping or inserting a card.\nCursor clicks the \"Card\" button. A graphic appears showing a card being swiped/inserted/tapped on a card reader (simulated for demo purposes). After a brief pause (simulating payment processing), the screen shows \"Payment Approved.\" The cursor clicks \"Complete Transaction.\"\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Payment Processing - Card",
+      "narration": "\"For card payments, click the 'Card' button. Follow the on-screen prompts to swipe, insert, or tap the card. Once the payment is authorized, the transaction will complete automatically.\"",
+      "on_screen_text": "\"Transaction Complete!\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 7,
+      "scene_name": "Printing Receipts",
+      "timestamp": "03:20",
+      "veo_prompt": "Create a professional software tutorial video showing:\nThe screen shows the option to print a receipt after a transaction has been completed.\nAfter completing the previous transaction, the screen displays buttons for \"Print Receipt\" and \"Email Receipt.\" The cursor hovers over the \"Print Receipt\" button, then moves to the \"Email Receipt\" button and clicks it. A pop-up appears to enter the customer's email address. The cursor types in \"customer@example.com\" and clicks \"Send.\"\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Printing Receipts",
+      "narration": "\"After each transaction, you have the option to print a receipt. The system will automatically generate a receipt with all the transaction details. You can also choose to email the receipt to the customer.\"",
+      "on_screen_text": "\"Printing Receipts: Print or Email Option\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 8,
+      "scene_name": "Handling Returns and Voids",
+      "timestamp": "04:00",
+      "veo_prompt": "Create a professional software tutorial video showing:\nShows the \"Returns/Voids\" section of the POS system. A search bar is used to find a previous transaction.\nCursor navigates to the \"Returns/Voids\" section (usually a separate tab or button). The cursor clicks in the search bar and types in a sample transaction ID (\"12345\"). The transaction appears.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Handling Returns and Voids",
+      "narration": "\"Mistakes happen. To process a return or void a transaction, navigate to the 'Returns/Voids' section. You can search for the transaction by transaction ID or customer name.\"",
+      "on_screen_text": "\"Returns & Voids: Search by Transaction ID or Customer\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 9,
+      "scene_name": "Processing a Return",
+      "timestamp": "04:35",
+      "veo_prompt": "Create a professional software tutorial video showing:\nThe previously found transaction is displayed, and an item is selected for return.\nCursor clicks on the \"Return\" checkbox next to \"Cocktail (Quantity: 2)\". The return quantity defaults to 2. A field allows modifying the return quantity to 1. The cursor changes the return quantity to 1. The refund amount is displayed.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Processing a Return",
+      "narration": "\"Once you've found the transaction, select the item(s) the customer is returning. You can specify the return quantity. The system will calculate the refund amount.\"",
+      "on_screen_text": "\"Processing a Return: Select Items and Specify Quantity\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 10,
+      "scene_name": "Completing a Return",
+      "timestamp": "05:10",
+      "veo_prompt": "Create a professional software tutorial video showing:\nShows the refund being processed \u2013 either back to the card or as cash.\nThe screen displays options for \"Refund to Card\" and \"Refund as Cash.\" The cursor clicks \"Refund as Cash.\" A confirmation message appears. The cursor clicks \"Confirm.\" A return receipt is displayed.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Completing a Return",
+      "narration": "\"Choose the refund method \u2013 either back to the original card or as cash. Follow the on-screen prompts to complete the return. The system will generate a return receipt.\"",
+      "on_screen_text": "\"Choose Refund Method: Card or Cash\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 11,
+      "scene_name": "Voiding a Transaction",
+      "timestamp": "05:45",
+      "veo_prompt": "Create a professional software tutorial video showing:\nReturning to the initial transaction after exiting the Returns screen.\nThe cursor clicks a back button to return to the initial transaction display. The cursor then selects the \"Void Transaction\" button. A confirmation message appears stating \"Are you sure you want to void transaction 12345?\" with \"Yes\" and \"No\" options.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Voiding a Transaction",
+      "narration": "\"To void a transaction entirely, select the 'Void Transaction' option. Keep in mind that voiding a transaction is typically only possible within a certain time frame, depending on your system's configuration.\"",
+      "on_screen_text": "\"Voiding a Transaction: Available Within a Limited Timeframe\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 12,
+      "scene_name": "Daily Sales Reports",
+      "timestamp": "06:15",
+      "veo_prompt": "Create a professional software tutorial video showing:\nScreen shows the \"Reports\" section, specifically the daily sales report.\nCursor navigates to the \"Reports\" section. The cursor clicks on \"Daily Sales Report.\" A detailed report is displayed, showing the breakdown of sales, returns, voids, and payment types. The cursor scrolls through the report to highlight different sections.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Daily Sales Reports",
+      "narration": "\"Finally, let's look at daily sales reports. This report provides a summary of all sales, returns, voids, and payment methods used during the day. This information is crucial for tracking revenue and managing inventory.\"",
+      "on_screen_text": "\"Daily Sales Reports: Track Revenue & Manage Inventory\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 13,
+      "scene_name": "Review and Conclusion",
+      "timestamp": "06:45",
+      "veo_prompt": "Create a professional software tutorial video showing:\nA static screen displaying the video title and a summary of the topics covered.\nNo cursor movement.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Review and Conclusion",
+      "narration": "\"And that's it! You've now mastered the basics of our POS system. We covered adding items to a cart, applying discounts, processing payments, handling returns and voids, and generating daily sales reports. If you have any questions, please refer to our comprehensive online help documentation or contact our support team. Thanks for watching!\"",
+      "on_screen_text": "\"POS System Basics: Recap - Adding Items, Discounts, Payments, Returns/Voids, Daily Reports. For more help, visit [website address].\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 14,
+      "scene_name": "",
+      "timestamp": "07:15",
+      "veo_prompt": "Create a professional software tutorial video showing:\nCompany logo, website address, and support contact information.\n\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "(None)",
+      "on_screen_text": "\"Thank You! [Company Name] - [Website Address] - Support: [Phone Number] / [Email Address]\"",
+      "duration": "8s"
+    }
+  ],
+  "post_production": {
+    "voice_over": "Generate using Gemini 3 voice synthesis",
+    "background_music": "Corporate upbeat (60% volume)",
+    "transitions": "Smooth fade (0.5s)",
+    "branding": "BookingZone logo watermark (bottom right)",
+    "colors": "Purple/Blue gradient theme",
+    "end_screen": "Subscribe + Next video suggestions"
+  },
+  "export_settings": {
+    "resolution": "1920x1080",
+    "fps": 60,
+    "format": "MP4",
+    "codec": "H.264",
+    "bitrate": "8 Mbps"
+  }
+}

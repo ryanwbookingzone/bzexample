@@ -1,0 +1,141 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-01-27 14:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "queue_number",
+  "guest",
+  "attraction",
+  "section_break_1",
+  "queue_position",
+  "estimated_wait_time",
+  "reservation_time",
+  "section_break_2",
+  "status",
+  "joined_time",
+  "called_time",
+  "completed_time",
+  "section_break_3",
+  "party_size",
+  "special_requests"
+ ],
+ "fields": [
+  {
+   "fieldname": "queue_number",
+   "fieldtype": "Data",
+   "label": "Queue Number",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "guest",
+   "fieldtype": "Link",
+   "label": "Guest",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fieldname": "attraction",
+   "fieldtype": "Link",
+   "label": "Attraction",
+   "options": "Attraction",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Queue Information"
+  },
+  {
+   "fieldname": "queue_position",
+   "fieldtype": "Int",
+   "label": "Queue Position",
+   "default": 0
+  },
+  {
+   "fieldname": "estimated_wait_time",
+   "fieldtype": "Int",
+   "label": "Estimated Wait Time (minutes)",
+   "default": 0
+  },
+  {
+   "fieldname": "reservation_time",
+   "fieldtype": "Datetime",
+   "label": "Reservation Time",
+   "description": "When guest can return to ride"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Status & Timing"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Waiting\nCalled\nBoarding\nCompleted\nCancelled\nNo Show",
+   "default": "Waiting"
+  },
+  {
+   "fieldname": "joined_time",
+   "fieldtype": "Datetime",
+   "label": "Joined Time",
+   "default": "Now"
+  },
+  {
+   "fieldname": "called_time",
+   "fieldtype": "Datetime",
+   "label": "Called Time"
+  },
+  {
+   "fieldname": "completed_time",
+   "fieldtype": "Datetime",
+   "label": "Completed Time"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Additional Information"
+  },
+  {
+   "fieldname": "party_size",
+   "fieldtype": "Int",
+   "label": "Party Size",
+   "default": 1
+  },
+  {
+   "fieldname": "special_requests",
+   "fieldtype": "Small Text",
+   "label": "Special Requests"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-01-27 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Entertainment",
+ "name": "Virtual Queue",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
+

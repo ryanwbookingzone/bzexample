@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Hospitality ONE - Modern ERPNext Interface</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+			background: #f5f7fa;
+		}
+
+		.modern-header {
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			color: white;
+			padding: 16px 24px;
+			box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+			position: sticky;
+			top: 0;
+			z-index: 1000;
+		}
+
+		.header-content {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			max-width: 1400px;
+			margin: 0 auto;
+		}
+
+		.logo-section {
+			display: flex;
+			align-items: center;
+			gap: 16px;
+		}
+
+		.logo-section h1 {
+			font-size: 24px;
+			font-weight: 700;
+		}
+
+		.voice-search-box {
+			flex: 1;
+			max-width: 600px;
+			margin: 0 32px;
+			display: flex;
+			background: rgba(255,255,255,0.2);
+			border-radius: 24px;
+			padding: 8px 16px;
+			backdrop-filter: blur(10px);
+		}
+
+		.voice-search-box input {
+			flex: 1;
+			background: transparent;
+			border: none;
+			color: white;
+			font-size: 14px;
+			outline: none;
+		}
+
+		.voice-search-box input::placeholder {
+			color: rgba(255,255,255,0.7);
+		}
+
+		.voice-search-box button {
+			background: none;
+			border: none;
+			color: white;
+			cursor: pointer;
+			padding: 4px;
+		}
+
+		.modern-sidebar {
+			width: 280px;
+			background: white;
+			height: calc(100vh - 64px);
+			position: fixed;
+			left: 0;
+			top: 64px;
+			box-shadow: 2px 0 8px rgba(0,0,0,0.05);
+			overflow-y: auto;
+		}
+
+		.sidebar-section {
+			padding: 16px;
+		}
+
+		.sidebar-section h3 {
+			font-size: 12px;
+			text-transform: uppercase;
+			color: #6b7280;
+			margin-bottom: 8px;
+			font-weight: 600;
+			letter-spacing: 0.5px;
+		}
+
+		.sidebar-item {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			padding: 12px;
+			border-radius: 8px;
+			cursor: pointer;
+			transition: all 0.2s;
+			color: #1f2937;
+			text-decoration: none;
+		}
+
+		.sidebar-item:hover {
+			background: #f3f4f6;
+		}
+
+		.sidebar-item.active {
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			color: white;
+		}
+
+		.sidebar-item-icon {
+			font-size: 20px;
+			width: 24px;
+			text-align: center;
+		}
+
+		.main-content {
+			margin-left: 280px;
+			padding: 32px;
+			min-height: calc(100vh - 64px);
+		}
+
+		.page-header {
+			margin-bottom: 32px;
+		}
+
+		.page-header h2 {
+			font-size: 32px;
+			font-weight: 700;
+			color: #1f2937;
+			margin-bottom: 8px;
+		}
+
+		.page-header p {
+			color: #6b7280;
+			font-size: 16px;
+		}
+
+		.modern-card {
+			background: white;
+			border-radius: 16px;
+			padding: 24px;
+			box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+			margin-bottom: 24px;
+		}
+
+		.stats-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+			gap: 24px;
+			margin-bottom: 32px;
+		}
+
+		.stat-card {
+			background: white;
+			border-radius: 12px;
+			padding: 24px;
+			box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+		}
+
+		.stat-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 16px;
+		}
+
+		.stat-icon {
+			width: 48px;
+			height: 48px;
+			border-radius: 12px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 24px;
+		}
+
+		.stat-value {
+			font-size: 32px;
+			font-weight: 700;
+			color: #1f2937;
+			margin-bottom: 4px;
+		}
+
+		.stat-label {
+			font-size: 14px;
+			color: #6b7280;
+		}
+
+		.modern-table {
+			width: 100%;
+			border-collapse: collapse;
+		}
+
+		.modern-table thead {
+			background: #f9fafb;
+		}
+
+		.modern-table th {
+			padding: 12px 16px;
+			text-align: left;
+			font-weight: 600;
+			font-size: 12px;
+			text-transform: uppercase;
+			color: #6b7280;
+			letter-spacing: 0.5px;
+		}
+
+		.modern-table td {
+			padding: 16px;
+			border-top: 1px solid #e5e7eb;
+			color: #1f2937;
+		}
+
+		.modern-table tbody tr:hover {
+			background: #f9fafb;
+		}
+
+		.btn-modern {
+			padding: 10px 20px;
+			border-radius: 8px;
+			border: none;
+			font-weight: 600;
+			cursor: pointer;
+			transition: all 0.2s;
+			font-size: 14px;
+		}
+
+		.btn-primary-modern {
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			color: white;
+		}
+
+		.btn-primary-modern:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+		}
+
+		.page-content {
+			display: none;
+		}
+
+		.page-content.active {
+			display: block;
+		}
+	</style>
+</head>
+<body>
+	<!-- Modern Header -->
+	<header class="modern-header">
+		<div class="header-content">
+			<div class="logo-section">
+				<h1>🏨 Hospitality ONE</h1>
+			</div>
+			<div class="voice-search-box">
+				<input type="text" placeholder="Say 'Show bookings' or search..." id="global-voice-search">
+				<button id="voice-search-btn">🎤</button>
+			</div>
+			<div class="user-menu">
+				<span>Administrator</span>
+				<div style="width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center; margin-left: 12px;">👤</div>
+			</div>
+		</div>
+	</header>
+
+	<!-- Modern Sidebar -->
+	<aside class="modern-sidebar">
+		<div class="sidebar-section">
+			<h3>Core Modules</h3>
+			<a href="#" class="sidebar-item active" data-page="dashboard">
+				<span class="sidebar-item-icon">📊</span>
+				<span>Dashboard</span>
+			</a>
+			<a href="#" class="sidebar-item" data-page="bookings">
+				<span class="sidebar-item-icon">📅</span>
+				<span>Bookings</span>
+			</a>
+			<a href="#" class="sidebar-item" data-page="customers">
+				<span class="sidebar-item-icon">👥</span>
+				<span>Customers</span>
+			</a>
+			<a href="#" class="sidebar-item" data-page="outlets">
+				<span class="sidebar-item-icon">🏢</span>
+				<span>Outlets</span>
+			</a>
+		</div>
+
+		<div class="sidebar-section">
+			<h3>Enhanced CRM</h3>
+			<a href="#" class="sidebar-item" data-page="crm-pipelines">
+				<span class="sidebar-item-icon">📈</span>
+				<span>Pipelines</span>
+			</a>
+			<a href="#" class="sidebar-item" data-page="crm-deals">
+				<span class="sidebar-item-icon">💼</span>
+				<span>Deals</span>
+			</a>
+			<a href="#" class="sidebar-item" data-page="crm-activities">
+				<span class="sidebar-item-icon">📝</span>
+				<span>Activities</span>
+			</a>
+			<a href="#" class="sidebar-item" data-page="crm-relationships">
+				<span class="sidebar-item-icon">🔗</span>
+				<span>Relationships</span>
+			</a>
+		</div>
+
+		<div class="sidebar-section">
+			<h3>Calendar & Scheduling</h3>
+			<a href="#" class="sidebar-item" data-page="calendar">
+				<span class="sidebar-item-icon">📅</span>
+				<span>Calendar</span>
+			</a>
+			<a href="#" class="sidebar-item" data-page="appointments">
+				<span class="sidebar-item-icon">⏰</span>
+				<span>Appointments</span>
+			</a>
+			<a href="#" class="sidebar-item" data-page="resources">
+				<span class="sidebar-item-icon">🏗️</span>
+				<span>Resources</span>
+			</a>
+		</div>
+
+		<div class="sidebar-section">
+			<h3>Project Management</h3>
+			<a href="#" class="sidebar-item" data-page="projects">
+				<span class="sidebar-item-icon">📋</span>
+				<span>Projects</span>
+			</a>
+			<a href="#" class="sidebar-item" data-page="kanban">
+				<span class="sidebar-item-icon">📊</span>
+				<span>Kanban Boards</span>
+			</a>
+			<a href="#" class="sidebar-item" data-page="tasks">
+				<span class="sidebar-item-icon">✅</span>
+				<span>Tasks</span>
+			</a>
+		</div>
+
+		<div class="sidebar-section">
+			<h3>E-commerce</h3>
+			<a href="#" class="sidebar-item" data-page="products">
+				<span class="sidebar-item-icon">🛍️</span>
+				<span>Products</span>
+			</a>
+			<a href="#" class="sidebar-item" data-page="orders">
+				<span class="sidebar-item-icon">🛒</span>
+				<span>Orders</span>
+			</a>
+			<a href="#" class="sidebar-item" data-page="marketplace-vendors">
+				<span class="sidebar-item-icon">🏪</span>
+				<span>Vendors</span>
+			</a>
+		</div>
+
+		<div class="sidebar-section">
+			<h3>Communication</h3>
+			<a href="#" class="sidebar-item" data-page="chat">
+				<span class="sidebar-item-icon">💬</span>
+				<span>Chat</span>
+			</a>
+			<a href="#" class="sidebar-item" data-page="channels">
+				<span class="sidebar-item-icon">📢</span>
+				<span>Channels</span>
+			</a>
+			<a href="#" class="sidebar-item" data-page="messages">
+				<span class="sidebar-item-icon">✉️</span>
+				<span>Messages</span>
+			</a>
+		</div>
+
+		<div class="sidebar-section">
+			<h3>Analytics & BI</h3>
+			<a href="#" class="sidebar-item" data-page="dashboards">
+				<span class="sidebar-item-icon">📊</span>
+				<span>Dashboards</span>
+			</a>
+			<a href="#" class="sidebar-item" data-page="reports">
+				<span class="sidebar-item-icon">📈</span>
+				<span>Reports</span>
+			</a>
+			<a href="#" class="sidebar-item" data-page="analytics">
+				<span class="sidebar-item-icon">📉</span>
+				<span>Analytics</span>
+			</a>
+		</div>
+
+		<div class="sidebar-section">
+			<h3>Automation</h3>
+			<a href="#" class="sidebar-item" data-page="workflows">
+				<span class="sidebar-item-icon">⚙️</span>
+				<span>Workflows</span>
+			</a>
+			<a href="#" class="sidebar-item" data-page="automations">
+				<span class="sidebar-item-icon">🔄</span>
+				<span>Automations</span>
+			</a>
+		</div>
+
+		<div class="sidebar-section">
+			<h3>More</h3>
+			<a href="#" class="sidebar-item" data-page="documentation">
+				<span class="sidebar-item-icon">📚</span>
+				<span>Documentation</span>
+			</a>
+			<a href="#" class="sidebar-item" data-page="cms">
+				<span class="sidebar-item-icon">📄</span>
+				<span>CMS</span>
+			</a>
+			<a href="#" class="sidebar-item" data-page="email-marketing">
+				<span class="sidebar-item-icon">📧</span>
+				<span>Email Marketing</span>
+			</a>
+			<a href="#" class="sidebar-item" data-page="forms">
+				<span class="sidebar-item-icon">📝</span>
+				<span>Forms</span>
+			</a>
+		</div>
+	</aside>
+
+	<!-- Main Content -->
+	<main class="main-content">
+		<!-- Dashboard Page -->
+		<div id="dashboard-page" class="page-content active">
+			<div class="page-header">
+				<h2>Dashboard</h2>
+				<p>Overview of your hospitality business</p>
+			</div>
+
+			<div class="stats-grid">
+				<div class="stat-card">
+					<div class="stat-header">
+						<div class="stat-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">📅</div>
+					</div>
+					<div class="stat-value">24</div>
+					<div class="stat-label">Today's Bookings</div>
+				</div>
+				<div class="stat-card">
+					<div class="stat-header">
+						<div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #059669);">💰</div>
+					</div>
+					<div class="stat-value">$5,420</div>
+					<div class="stat-label">Today's Revenue</div>
+				</div>
+				<div class="stat-card">
+					<div class="stat-header">
+						<div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">👥</div>
+					</div>
+					<div class="stat-value">156</div>
+					<div class="stat-label">Active Customers</div>
+				</div>
+				<div class="stat-card">
+					<div class="stat-header">
+						<div class="stat-icon" style="background: linear-gradient(135deg, #ef4444, #dc2626);">✅</div>
+					</div>
+					<div class="stat-value">8</div>
+					<div class="stat-label">Pending Check-Ins</div>
+				</div>
+			</div>
+
+			<div class="modern-card">
+				<h3 style="margin-bottom: 16px;">Recent Activity</h3>
+				<table class="modern-table">
+					<thead>
+						<tr>
+							<th>Type</th>
+							<th>Description</th>
+							<th>Time</th>
+							<th>Status</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>📅 Booking</td>
+							<td>New booking created by John Smith</td>
+							<td>5 min ago</td>
+							<td><span style="color: #10b981;">Confirmed</span></td>
+						</tr>
+						<tr>
+							<td>✅ Check-In</td>
+							<td>Jane Doe checked in</td>
+							<td>12 min ago</td>
+							<td><span style="color: #10b981;">Completed</span></td>
+						</tr>
+						<tr>
+							<td>💰 Payment</td>
+							<td>Payment received: $150.00</td>
+							<td>18 min ago</td>
+							<td><span style="color: #10b981;">Paid</span></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+
+		<!-- Bookings Page -->
+		<div id="bookings-page" class="page-content">
+			<div class="page-header">
+				<h2>Bookings</h2>
+				<p>Manage all bookings and reservations</p>
+			</div>
+			<div class="modern-card">
+				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+					<div></div>
+					<button class="btn-modern btn-primary-modern">+ New Booking</button>
+				</div>
+				<table class="modern-table">
+					<thead>
+						<tr>
+							<th>Booking #</th>
+							<th>Customer</th>
+							<th>Service</th>
+							<th>Date</th>
+							<th>Time</th>
+							<th>Status</th>
+							<th>Amount</th>
+							<th>Actions</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>BK-001</td>
+							<td>John Smith</td>
+							<td>Bowling</td>
+							<td>2025-01-20</td>
+							<td>7:00 PM</td>
+							<td><span style="color: #10b981;">Confirmed</span></td>
+							<td>$75.00</td>
+							<td><button class="btn-sm">View</button></td>
+						</tr>
+						<tr>
+							<td>BK-002</td>
+							<td>Jane Doe</td>
+							<td>Restaurant</td>
+							<td>2025-01-22</td>
+							<td>8:00 PM</td>
+							<td><span style="color: #f59e0b;">Pending</span></td>
+							<td>$120.00</td>
+							<td><button class="btn-sm">View</button></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+
+		<!-- CRM Pipelines Page -->
+		<div id="crm-pipelines-page" class="page-content">
+			<div class="page-header">
+				<h2>CRM Pipelines</h2>
+				<p>Manage your sales pipelines and deals</p>
+			</div>
+			<div class="modern-card">
+				<div id="kanban-board" style="display: flex; gap: 16px; overflow-x: auto; padding: 16px;">
+					<!-- Kanban columns will be loaded here -->
+				</div>
+			</div>
+		</div>
+
+		<!-- More pages will be added -->
+	</main>
+
+	<script>
+		// Navigation
+		document.querySelectorAll('.sidebar-item').forEach(item => {
+			item.addEventListener('click', (e) => {
+				e.preventDefault();
+				const page = item.dataset.page;
+				navigateToPage(page);
+			});
+		});
+
+		function navigateToPage(page) {
+			// Hide all pages
+			document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+			// Show selected page
+			document.getElementById(`${page}-page`)?.classList.add('active');
+			// Update sidebar
+			document.querySelectorAll('.sidebar-item').forEach(item => {
+				item.classList.remove('active');
+				if (item.dataset.page === page) {
+					item.classList.add('active');
+				}
+			});
+		}
+
+		// Load Kanban board
+		const pipelineStages = [
+			{name: 'Lead', deals: [
+				{name: 'New Hotel Inquiry', amount: 5000, company: 'Grand Hotel'},
+				{name: 'Restaurant Quote', amount: 2500, company: 'Ocean Breeze'}
+			]},
+			{name: 'Qualified', deals: [
+				{name: 'Bowling Contract', amount: 10000, company: 'Strike Zone'}
+			]},
+			{name: 'Proposal', deals: []},
+			{name: 'Negotiation', deals: []},
+			{name: 'Won', deals: [
+				{name: 'Spa Partnership', amount: 15000, company: 'Serenity Spa'}
+			]}
+		];
+
+		const kanbanBoard = document.getElementById('kanban-board');
+		if (kanbanBoard) {
+			kanbanBoard.innerHTML = pipelineStages.map(stage => `
+				<div style="min-width: 280px; background: #f9fafb; border-radius: 8px; padding: 16px;">
+					<h4 style="margin-bottom: 16px; font-weight: 600;">${stage.name}</h4>
+					<div style="display: flex; flex-direction: column; gap: 12px;">
+						${stage.deals.map(deal => `
+							<div style="background: white; padding: 16px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+								<div style="font-weight: 600; margin-bottom: 8px;">${deal.name}</div>
+								<div style="font-size: 14px; color: #6b7280; margin-bottom: 4px;">${deal.company}</div>
+								<div style="font-weight: 700; color: #667eea;">$${deal.amount.toLocaleString()}</div>
+							</div>
+						`).join('')}
+					</div>
+				</div>
+			`).join('');
+		}
+	</script>
+</body>
+</html>
+

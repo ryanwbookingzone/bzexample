@@ -1,0 +1,2310 @@
+{
+  "workspace": "BZ Report Customer Embed Workspace",
+  "dataset": "Business Intelligence Reporting 1.0",
+  "timestamp": "2025-11-26T03:35:07.251Z",
+  "reports": [
+    {
+      "reportId": "b10ede2c-3925-400b-a33d-803258216eb8",
+      "reportName": "Daily Reporting",
+      "pages": [
+        {
+          "name": "Add-ons by Day",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Chargeback Research",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Calendar View",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Daily Bookings",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "End of Day Reporting",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Form submissions",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 1",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 2",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 3",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Parties by Day",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "list view",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "created date",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Form submissions",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "check-in urls",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Members",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Abandoned Cart",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Cash Reporting",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Tips",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Add-ons",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Canceled Bookings",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "booking count report",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Daily Sales",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Customers",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Party Host Add-ons",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Ticketing",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Add-ons (Quantity)",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "55481aa8-a95f-49e7-8529-8329a2fbfa69",
+      "reportName": "Daily Reporting - Bowling",
+      "pages": [
+        {
+          "name": "Daily Bookings (Created Date)",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "End of Day Reporting",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "waiver data",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 1",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 2",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 3",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Daily Bookings (Booking Date)",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "48693bce-7d9e-4b16-a252-9c81c489c955",
+      "reportName": "Daily Reporting - Laser Alley",
+      "pages": [
+        {
+          "name": "Daily Bookings (Booking Date)",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Accounting",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "End of Day Reporting",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Form submissions",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 1",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 2",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 3",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Daily Bookings",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 4",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Daily Bookings (List View)",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Daily Bookings (Booking Date)",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "link generation",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "c81a43e4-e5d0-4d76-aebc-68a428cc08f1",
+      "reportName": "Daily Reporting - Axe Throwing",
+      "pages": [
+        {
+          "name": "Daily Bookings",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "End of Day Reporting",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Form submissions",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 1",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 2",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 3",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 4",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "99e0ef09-84ba-4520-876a-4ee14a60b243",
+      "reportName": "Form submissions",
+      "pages": [
+        {
+          "name": "Form submissions",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "6c51780e-2558-425d-9ca7-56e35d1ec624",
+      "reportName": "Daily Reporting - Quinz Pinz",
+      "pages": [
+        {
+          "name": "Daily Bookings (Created Date)",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Accounting",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "End of Day Reporting",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Form submissions",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 3",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Daily Bookings",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 4",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Daily Bookings (Booking Date)",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "aa3270a4-98ed-4ce5-9eaa-30d187e82af2",
+      "reportName": "Party Summary Final Dashboard",
+      "pages": [
+        {
+          "name": "Page 1",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Party Summary",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 2",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "f6adc371-4ef4-485e-923d-535ec1d99365",
+      "reportName": "Daily Reporting Test",
+      "pages": [
+        {
+          "name": "Daily Bookings",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "End of Day Reporting",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Form submissions",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 1",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 2",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 3",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 4",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "list view",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "created date",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Anil Test Page",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "cc39c1e0-6e3c-4298-a0b5-6a279cb72ef8",
+      "reportName": "Nesh - Booking List",
+      "pages": [
+        {
+          "name": "Nesh Booking List",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "cd63ecce-350f-4ccb-b033-4ba1266fa649",
+      "reportName": "Nesh - Form List",
+      "pages": [
+        {
+          "name": "Nesh Form List",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "5373bed0-4857-4872-ac92-447d56171290",
+      "reportName": "United Skates - Daily Reporting",
+      "pages": [
+        {
+          "name": "Financial Reporting",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Compare USA",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Compare USA 2",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Compare USA 3",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Income Statement",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Income Statement",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Duplicate of Financial Reporting",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 4",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Page 4",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 5",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Daily Bookings",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "End of Day Reporting",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Form submissions",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 1",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 2",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 3",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Parties by Day",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "list view",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "created date",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Form submissions",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "check-in urls",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Members",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Abandoned Cart",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "b20d0b7f-9f5e-4b9e-8c86-aa96c0a7c234",
+      "reportName": "Party Summary Final Channahon",
+      "pages": [
+        {
+          "name": "Page 1",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "fd32c092-e377-4f2f-a76d-f92d63ae75a0",
+      "reportName": "testtt",
+      "pages": [
+        {
+          "name": "Page 1",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "e930a47b-7621-4e45-afc1-d1a85605bff5",
+      "reportName": "Party Summary Final Dashboard test",
+      "pages": [
+        {
+          "name": "Page 1",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "55df4bca-2f70-4e8d-a518-1996f45ed8c9",
+      "reportName": "Party Summary Final Dashboard 2",
+      "pages": [
+        {
+          "name": "Party Summary",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Guest Count",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "12a052f7-f79a-46de-8af8-2b23aad1139f",
+      "reportName": "Party Summary Final Dashboard - Anil",
+      "pages": [
+        {
+          "name": "Party Summary",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Guest Count",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "93812e4c-5746-4e76-b6b4-548fe5ae2131",
+      "reportName": "mobile guest list",
+      "pages": [
+        {
+          "name": "Guest Count",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "0ab0e1cb-c991-456b-8239-36a48e23aed2",
+      "reportName": "Business Intelligence Reporting 1.0 (9)",
+      "pages": [
+        {
+          "name": "Duplicate of Weekly Summary",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Daily Views",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "BookingZone End of Day",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of forecast/budget module",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 4",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Daily Views",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "square bz",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of totals",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 2",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "kevin form help",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Cohort Analysis",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Cohort Analysis",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Daily Views",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 7",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 9",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 11",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 12",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 13",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 14",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 10",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Daily Views",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Daily Views",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Weekly Summary",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "New Bookings",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "New Paginated Report",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Cohort Analysis",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Forecast",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 1",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "square",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "square counts",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "totals",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 6",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Daily Views",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 3",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 5",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "forecast/budget module",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 8",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "ba13a8db-321d-4f72-9b0e-6fa96458fbeb",
+      "reportName": "Business Intelligence Reporting 1.0",
+      "pages": [
+        {
+          "name": "Duplicate of Weekly Summary",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Daily Views",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "BookingZone End of Day",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of forecast/budget module",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 4",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Daily Views",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "square bz",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of totals",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 2",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "kevin form help",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Cohort Analysis",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Cohort Analysis",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Daily Views",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 7",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 9",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 11",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 12",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 13",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 14",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 10",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Daily Views",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Daily Views",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Weekly Summary",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "New Bookings",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "New Paginated Report",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Cohort Analysis",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Forecast",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 1",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "square",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "square counts",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "totals",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 6",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Daily Views",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 3",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 5",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "forecast/budget module",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 8",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "a0c5659b-b327-4ac4-98ab-3493a2406fbc",
+      "reportName": "Business Intelligence Reporting 1.0",
+      "pages": [
+        {
+          "name": "Page 1",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 2",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 3",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 4",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 5",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 6",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 7",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 8",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "8ed7fd05-9088-4e86-ba04-5776283aebc3",
+      "reportName": "mobile guest list v2",
+      "pages": [
+        {
+          "name": "Guest Count",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "6bd5d762-53c7-49a2-92cf-c25ab6850c80",
+      "reportName": "Mobile Guest List v2",
+      "pages": [
+        {
+          "name": "Form Submissions",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "d1a02faf-ac42-47c5-b081-8ddfcc85e692",
+      "reportName": "Party Summary Final Dashboard - Bowling",
+      "pages": [
+        {
+          "name": "Party Summary",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "61bde779-8e82-4a74-bc01-1c522910d264",
+      "reportName": "mobile guest list v2 (1)",
+      "pages": [
+        {
+          "name": "Guest Count",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "84774cc6-ea25-4358-864b-d0c63fb804e0",
+      "reportName": "Party Summary Final Dashboard (11)",
+      "pages": [
+        {
+          "name": "Duplicate of Guest Count",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 2",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 1",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Party Summary",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Guest Count",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "64e46ac3-9d59-4cdd-9824-077aef9feffe",
+      "reportName": "Party Summary Final Dashboard (11) (1)",
+      "pages": [
+        {
+          "name": "Duplicate of Guest Count",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 2",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 1",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Party Summary",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Guest Count",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "dbae680e-cb74-445a-a709-0dde1c5feb40",
+      "reportName": "United Skates RSVP",
+      "pages": [
+        {
+          "name": "Duplicate of Guest Count",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "174389f7-1497-455c-88ce-9fb6bf5419b2",
+      "reportName": "United Skates Guest List",
+      "pages": [
+        {
+          "name": "Guest Count",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "888a0a96-f660-4648-a747-d727b80cc49e",
+      "reportName": "Corporate Reporting",
+      "pages": [
+        {
+          "name": "Daily Bookings",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Parties by Day",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 3",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 2",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 1",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Form submissions",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "End of Day Reporting",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Abandoned Cart",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Members",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "check-in urls",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Form submissions",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "created date",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "list view",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Payment Processing",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 4",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 5",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 6",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Daily Bookings",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Location List",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Ssytem Status",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "62db86de-041e-48be-ab32-c0f849562e19",
+      "reportName": "RollerTime",
+      "pages": [
+        {
+          "name": "Party Summary",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Daily Bookings",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "End of Day Reporting",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Form submissions",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 1",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 2",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 3",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Parties by Day",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "list view",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "created date",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Form submissions",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "check-in urls",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Members",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Abandoned Cart",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "1c716fb8-cd85-4a4b-b10e-28fbeabe5b73",
+      "reportName": "Daily Reporting - Catch 22 Escape",
+      "pages": [
+        {
+          "name": "Tips",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Accounting",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "End of Day Reporting",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Form submissions",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 1",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 2",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 3",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Daily Bookings",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 4",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Daily Bookings (List View)",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Bookings (Booking Date)",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "link generation",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Bookings (Created Date)",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "21f952cd-de5a-4310-8acd-f823e263f9d9",
+      "reportName": "Daily Reporting - Tarry Hall",
+      "pages": [
+        {
+          "name": "Calendar View",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Daily Bookings",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "End of Day Reporting",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Form submissions",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 1",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 2",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 3",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Parties by Day",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "list view",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "created date",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Form submissions",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "check-in urls",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Members",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Abandoned Cart",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "03c0bebe-f4f8-42b6-9483-7ff7f4309167",
+      "reportName": "Daily Reporting - Thunderbird Lanes",
+      "pages": [
+        {
+          "name": "Daily Bookings (Booking Date)",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Accounting",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "End of Day Reporting",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Form submissions",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 1",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 2",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 3",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Daily Bookings",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 4",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Daily Bookings (List View)",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Daily Bookings (Booking Date)",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "link generation",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "0da156ed-da80-4c4c-adc5-dd66c9c68ecf",
+      "reportName": "Party Summary -Thunderbird",
+      "pages": [
+        {
+          "name": "Party Summary",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "183bdb25-7f08-4eee-8066-abc91d794716",
+      "reportName": "Party Summary -Thunderbird Rev",
+      "pages": [
+        {
+          "name": "Page 1",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Party Summary",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "956ef7c3-cf8b-4b60-bd7b-b11bf8b26eca",
+      "reportName": "Thunderbird Lanes - PDF Reporting",
+      "pages": [
+        {
+          "name": "Calendar View",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Daily Bookings",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "End of Day Reporting",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Form submissions",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 1",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 2",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 3",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Parties by Day",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "list view",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "created date",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Form submissions",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "check-in urls",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Members",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Abandoned Cart",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "53cd52f0-bee7-4b3e-8f3d-95928ebc3eb5",
+      "reportName": "Party Summary Final Dashboard (14)",
+      "pages": [
+        {
+          "name": "Party Summary",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Guest Count",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "4a9c9c8b-813a-45ab-b1ea-26d20702a423",
+      "reportName": "Party Summary Thunder Bird Print Manager",
+      "pages": [
+        {
+          "name": "Page 1",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Party Summary",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 2",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "8b53f37e-facc-4dab-be25-86bf336a74f0",
+      "reportName": "Cheapskate",
+      "pages": [
+        {
+          "name": "Daily Bookings",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Party Summary",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Members",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "check-in urls",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Form submissions",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "created date",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "list view",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Parties by Day",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 3",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 2",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 1",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Form submissions",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "End of Day Reporting",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Abandoned Cart",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "98b859db-ae8e-4886-87cb-d363cfd89d87",
+      "reportName": "Cascade Skating",
+      "pages": [
+        {
+          "name": "Party Summary",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Daily Bookings",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "End of Day Reporting",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Form submissions",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 1",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 2",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 3",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Parties by Day",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "list view",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "created date",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Form submissions",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "check-in urls",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Members",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Abandoned Cart",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "b53d9bcb-3bf6-4a42-accd-60b755ec274e",
+      "reportName": "Daily Reporting - Hanover",
+      "pages": [
+        {
+          "name": "Duplicate of Daily Bookings",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 3",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 2",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 1",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "link generation",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Daily Bookings (Booking Date)",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Daily Bookings (List View)",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 4",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Form submissions",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "End of Day Reporting",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Accounting",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Daily Bookings (Booking Date)",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "05652e17-4a20-4de2-8d56-40534dcacfdd",
+      "reportName": "test",
+      "pages": [
+        {
+          "name": "Duplicate of End of Day Reporting",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Chargeback Research",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Calendar View",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Daily Bookings",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "End of Day Reporting",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Form submissions",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 1",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 2",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 3",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Parties by Day",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "list view",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "created date",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Form submissions",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "check-in urls",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Members",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Abandoned Cart",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Cash Reporting",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Tips",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Add-ons",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Canceled Bookings",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    },
+    {
+      "reportId": "e38af979-ce69-4510-a6b0-411363985ee1",
+      "reportName": "Daily Reporting V2",
+      "pages": [
+        {
+          "name": "Add-ons by Day",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Chargeback Research",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Calendar View",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Daily Bookings",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "End of Day Reporting",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Form submissions",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 1",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 2",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Page 3",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Parties by Day",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "list view",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "created date",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Duplicate of Form submissions",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "check-in urls",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Members",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Abandoned Cart",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Cash Reporting",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Tips",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Add-ons",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Canceled Bookings",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "booking count report",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        },
+        {
+          "name": "Daily Sales",
+          "visualCount": 0,
+          "error": "Could not fetch visuals"
+        }
+      ],
+      "totalVisuals": 0,
+      "visualTypes": {},
+      "layoutPatterns": []
+    }
+  ],
+  "summary": {
+    "totalReports": 43,
+    "totalPages": 382,
+    "totalVisuals": 0,
+    "visualTypes": {}
+  }
+}

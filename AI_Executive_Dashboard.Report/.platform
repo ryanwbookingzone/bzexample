@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Entertainment_Working_Template"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c423c047-3970-483b-9b4d-ef6b2199f09c"
+  }
+}

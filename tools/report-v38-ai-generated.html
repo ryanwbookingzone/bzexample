@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>v38 - AI Generated 10x Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .container { max-width: 1600px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+        h1 { color: #333; border-bottom: 3px solid #667eea; padding-bottom: 15px; font-size: 32px; margin-top: 0; }
+        .status { padding: 15px; margin: 10px 0; border-radius: 6px; font-weight: 500; }
+        .success { background: #d4edda; color: #155724; border-left: 4px solid #28a745; }
+        .error { background: #f8d7da; color: #721c24; border-left: 4px solid #dc3545; }
+        .info { background: #d1ecf1; color: #0c5460; border-left: 4px solid #17a2b8; }
+        .warning { background: #fff3cd; color: #856404; border-left: 4px solid #ffc107; }
+        .progress { background: #e9ecef; color: #495057; border-left: 4px solid #6c757d; }
+        #reportContainer { width: 100%; height: 900px; border: 2px solid #667eea; margin-top: 20px; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .controls { margin: 20px 0; padding: 20px; background: #f8f9fa; border-radius: 8px; }
+        button { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            color: white; 
+            border: none; 
+            padding: 12px 24px; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-size: 16px; 
+            margin-right: 10px; 
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4); }
+        button:active { transform: translateY(0); }
+        button:disabled { opacity: 0.5; cursor: not-allowed; }
+        .visual-list { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); 
+            gap: 15px; 
+            margin: 20px 0; 
+        }
+        .visual-item { 
+            padding: 15px; 
+            background: white; 
+            border: 2px solid #e9ecef; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            transition: all 0.3s;
+            text-align: center;
+        }
+        .visual-item:hover { 
+            border-color: #667eea; 
+            transform: scale(1.05); 
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+        .visual-item.selected { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-color: #667eea; }
+        pre { background: #282c34; color: #abb2bf; padding: 15px; border-radius: 6px; overflow-x: auto; font-size: 13px; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/powerbi-client@2.23.1/dist/powerbi.min.js"></script>
+    <script>
+        // Manual injection of powerbi.models
+        if (!window.powerbi) {
+            window.powerbi = {};
+        }
+        window.powerbi.models = {
+            Permissions: { Read: 0, ReadWrite: 1, Copy: 2, Create: 4, All: 7 },
+            ViewMode: { View: 0, Edit: 1 },
+            TokenType: { Aad: 0, Embed: 1 },
+            LayoutType: { Master: 0, Custom: 1, MobilePortrait: 2, MobileLandscape: 3 },
+            DisplayOption: { FitToPage: 0, FitToWidth: 1, ActualSize: 2 },
+            Background: { Default: 0, Transparent: 1 },
+            EmptyReportId: '00000000-0000-0000-0000-000000000000',
+            VisualType: {
+                BarChart: 'barChart',
+                ColumnChart: 'columnChart',
+                LineChart: 'lineChart',
+                PieChart: 'pieChart',
+                DonutChart: 'donutChart',
+                Table: 'table',
+                Matrix: 'matrix',
+                Card: 'card',
+                MultiRowCard: 'multiRowCard',
+                KPI: 'kpi',
+                Slicer: 'slicer',
+                Map: 'map',
+                FilledMap: 'filledMap',
+                Treemap: 'treemap',
+                Waterfall: 'waterfall',
+                ScatterChart: 'scatterChart',
+                Funnel: 'funnel',
+                Gauge: 'gauge',
+                LineClusteredColumnCombo: 'lineClusteredColumnCombo'
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 AI Generated 10x Report Builder</h1>
+        <div id="status" class="status info">Initializing AI Report Generator...</div>
+        
+        <div class="controls">
+            <button id="createBtn" onclick="createAIReport()">🤖 Create AI Report</button>
+            <button id="addPageBtn" onclick="addPage()" disabled>➕ Add Page</button>
+            <button id="saveBtn" onclick="saveReport()" disabled>💾 Save Report</button>
+        </div>
+
+        <div id="reportContainer"></div>
+
+        <div id="progressLog" style="margin-top: 20px;"></div>
+    </div>
+
+    <script>
+        let embeddedReport = null;
+        let currentPage = null;
+        const urlParams = new URLSearchParams(window.location.search);
+        const token = urlParams.get('token');
+        const datasetId = urlParams.get('datasetId');
+        const workspaceId = urlParams.get('workspaceId');
+        const tokenType = parseInt(urlParams.get('tokenType'));
+
+        function log(message, type = 'info') {
+            const logDiv = document.getElementById('progressLog');
+            const entry = document.createElement('div');
+            entry.className = `status ${type}`;
+            entry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logDiv.appendChild(entry);
+            console.log(message);
+        }
+
+        function updateStatus(message, type = 'info') {
+            const statusDiv = document.getElementById('status');
+            statusDiv.textContent = message;
+            statusDiv.className = `status ${type}`;
+        }
+
+        async function createAIReport() {
+            try {
+                document.getElementById('createBtn').disabled = true;
+                updateStatus('🤖 Creating AI-powered report...', 'progress');
+                log('Starting AI report creation...', 'info');
+
+                // Step 1: Create blank report
+                log('Step 1: Creating blank canvas...', 'info');
+                const embedConfig = {
+                    type: 'report',
+                    tokenType: tokenType,
+                    accessToken: token,
+                    embedUrl: `https://app.powerbi.com/reportEmbed?groupId=${workspaceId}`,
+                    datasetId: datasetId,
+                    permissions: powerbi.models.Permissions.All,
+                    viewMode: powerbi.models.ViewMode.Edit,
+                    settings: {
+                        panes: {
+                            filters: { expanded: true, visible: true },
+                            pageNavigation: { visible: true },
+                            visualizations: { expanded: true }
+                        },
+                        layoutType: powerbi.models.LayoutType.Master,
+                        background: powerbi.models.Background.Default
+                    }
+                };
+
+                const reportContainer = document.getElementById('reportContainer');
+                embeddedReport = powerbi.createReport(reportContainer, embedConfig);
+
+                embeddedReport.on('loaded', async function() {
+                    log('✅ Report canvas loaded successfully!', 'success');
+                    updateStatus('Report loaded! Building pages...', 'progress');
+                    
+                    try {
+                        // Build the 10x report
+                        await buildTenXReport();
+                    } catch (e) {
+                        log(`❌ Error building report: ${e.message}`, 'error');
+                        updateStatus(`Error building report: ${e.message}`, 'error');
+                    }
+                });
+
+                embeddedReport.on('rendered', function() {
+                    log('✅ Report rendered!', 'success');
+                });
+
+                embeddedReport.on('saved', function(event) {
+                    log(`✅ Report saved: ${event.detail.reportName}`, 'success');
+                    updateStatus('Report saved successfully!', 'success');
+                });
+
+                embeddedReport.on('error', function(event) {
+                    log(`❌ Report Error: ${event.detail.message}`, 'error');
+                    updateStatus(`Error: ${event.detail.message}`, 'error');
+                });
+
+            } catch (error) {
+                log(`❌ Fatal Error: ${error.message}`, 'error');
+                updateStatus(`Fatal Error: ${error.message}`, 'error');
+                document.getElementById('createBtn').disabled = false;
+            }
+        }
+
+        async function buildTenXReport() {
+            log('🎨 Building 10x Report Structure...', 'info');
+
+            // Get the default page
+            const pages = await embeddedReport.getPages();
+            currentPage = pages[0];
+            log(`Current page: ${currentPage.displayName}`, 'info');
+
+            // Rename first page
+            await embeddedReport.renamePage(currentPage.name, 'Executive Dashboard');
+            log('✅ Page 1: Executive Dashboard created', 'success');
+
+            // Build Executive Dashboard
+            await buildExecutiveDashboard(currentPage);
+
+            // Add Sales Analysis page
+            log('Creating Page 2: Sales Analysis...', 'info');
+            const page2 = await embeddedReport.addPage('Sales Analysis');
+            await buildSalesAnalysis(page2);
+
+            // Add Customer Insights page
+            log('Creating Page 3: Customer Insights...', 'info');
+            const page3 = await embeddedReport.addPage('Customer Insights');
+            await buildCustomerInsights(page3);
+
+            // Add Product Performance page
+            log('Creating Page 4: Product Performance...', 'info');
+            const page4 = await embeddedReport.addPage('Product Performance');
+            await buildProductPerformance(page4);
+
+            updateStatus('🎉 10x Report Generated Successfully!', 'success');
+            log('✅ All pages created successfully!', 'success');
+            document.getElementById('addPageBtn').disabled = false;
+            document.getElementById('saveBtn').disabled = false;
+        }
+
+        async function buildExecutiveDashboard(page) {
+            log('Building Executive Dashboard visuals...', 'progress');
+            
+            try {
+                // KPI Card 1: Total Revenue
+                log('Adding KPI Card: Total Revenue...', 'info');
+                await page.createVisual({
+                    visualType: powerbi.models.VisualType.Card,
+                    layout: { x: 0, y: 0, width: 200, height: 150, z: 1 }
+                });
+
+                // KPI Card 2: Total Orders
+                log('Adding KPI Card: Total Orders...', 'info');
+                await page.createVisual({
+                    visualType: powerbi.models.VisualType.Card,
+                    layout: { x: 210, y: 0, width: 200, height: 150, z: 1 }
+                });
+
+                // KPI Card 3: Avg Order Value
+                log('Adding KPI Card: Avg Order Value...', 'info');
+                await page.createVisual({
+                    visualType: powerbi.models.VisualType.Card,
+                    layout: { x: 420, y: 0, width: 200, height: 150, z: 1 }
+                });
+
+                // KPI Card 4: Growth Rate
+                log('Adding KPI Card: Growth Rate...', 'info');
+                await page.createVisual({
+                    visualType: powerbi.models.VisualType.Card,
+                    layout: { x: 630, y: 0, width: 200, height: 150, z: 1 }
+                });
+
+                // Line Chart: Revenue Trend
+                log('Adding Line Chart: Revenue Trend...', 'info');
+                await page.createVisual({
+                    visualType: powerbi.models.VisualType.LineChart,
+                    layout: { x: 0, y: 160, width: 550, height: 300, z: 1 }
+                });
+
+                // Bar Chart: Top Customers
+                log('Adding Bar Chart: Top 10 Customers...', 'info');
+                await page.createVisual({
+                    visualType: powerbi.models.VisualType.BarChart,
+                    layout: { x: 560, y: 160, width: 470, height: 300, z: 1 }
+                });
+
+                // Donut Chart: Revenue by Category
+                log('Adding Donut Chart: Revenue by Category...', 'info');
+                await page.createVisual({
+                    visualType: powerbi.models.VisualType.DonutChart,
+                    layout: { x: 0, y: 470, width: 400, height: 280, z: 1 }
+                });
+
+                // Table: Recent Transactions
+                log('Adding Table: Recent Transactions...', 'info');
+                await page.createVisual({
+                    visualType: powerbi.models.VisualType.Table,
+                    layout: { x: 410, y: 470, width: 620, height: 280, z: 1 }
+                });
+
+                log('✅ Executive Dashboard complete!', 'success');
+            } catch (e) {
+                log(`⚠️ Executive Dashboard: ${e.message}`, 'warning');
+            }
+        }
+
+        async function buildSalesAnalysis(page) {
+            log('Building Sales Analysis visuals...', 'progress');
+            
+            try {
+                // Combo Chart: Sales vs Target
+                await page.createVisual({
+                    visualType: powerbi.models.VisualType.LineClusteredColumnCombo,
+                    layout: { x: 0, y: 0, width: 600, height: 350, z: 1 }
+                });
+
+                // Map: Sales by Geography
+                await page.createVisual({
+                    visualType: powerbi.models.VisualType.Map,
+                    layout: { x: 610, y: 0, width: 420, height: 350, z: 1 }
+                });
+
+                // Detailed Table
+                await page.createVisual({
+                    visualType: powerbi.models.VisualType.Table,
+                    layout: { x: 0, y: 360, width: 730, height: 390, z: 1 }
+                });
+
+                // Slicers
+                await page.createVisual({
+                    visualType: powerbi.models.VisualType.Slicer,
+                    layout: { x: 740, y: 360, width: 290, height: 120, z: 1 }
+                });
+
+                await page.createVisual({
+                    visualType: powerbi.models.VisualType.Slicer,
+                    layout: { x: 740, y: 490, width: 290, height: 130, z: 1 }
+                });
+
+                await page.createVisual({
+                    visualType: powerbi.models.VisualType.Slicer,
+                    layout: { x: 740, y: 630, width: 290, height: 120, z: 1 }
+                });
+
+                log('✅ Sales Analysis complete!', 'success');
+            } catch (e) {
+                log(`⚠️ Sales Analysis: ${e.message}`, 'warning');
+            }
+        }
+
+        async function buildCustomerInsights(page) {
+            log('Building Customer Insights visuals...', 'progress');
+            
+            try {
+                // Scatter Plot: Customer Value vs Frequency
+                await page.createVisual({
+                    visualType: powerbi.models.VisualType.ScatterChart,
+                    layout: { x: 0, y: 0, width: 500, height: 350, z: 1 }
+                });
+
+                // Funnel: Customer Journey
+                await page.createVisual({
+                    visualType: powerbi.models.VisualType.Funnel,
+                    layout: { x: 510, y: 0, width: 520, height: 350, z: 1 }
+                });
+
+                // Matrix: Customer Segments
+                await page.createVisual({
+                    visualType: powerbi.models.VisualType.Matrix,
+                    layout: { x: 0, y: 360, width: 1030, height: 390, z: 1 }
+                });
+
+                log('✅ Customer Insights complete!', 'success');
+            } catch (e) {
+                log(`⚠️ Customer Insights: ${e.message}`, 'warning');
+            }
+        }
+
+        async function buildProductPerformance(page) {
+            log('Building Product Performance visuals...', 'progress');
+            
+            try {
+                // Treemap: Products by Revenue
+                await page.createVisual({
+                    visualType: powerbi.models.VisualType.Treemap,
+                    layout: { x: 0, y: 0, width: 600, height: 350, z: 1 }
+                });
+
+                // Waterfall: Category Contribution
+                await page.createVisual({
+                    visualType: powerbi.models.VisualType.Waterfall,
+                    layout: { x: 610, y: 0, width: 420, height: 350, z: 1 }
+                });
+
+                // Detailed Product Table
+                await page.createVisual({
+                    visualType: powerbi.models.VisualType.Table,
+                    layout: { x: 0, y: 360, width: 1030, height: 390, z: 1 }
+                });
+
+                log('✅ Product Performance complete!', 'success');
+            } catch (e) {
+                log(`⚠️ Product Performance: ${e.message}`, 'warning');
+            }
+        }
+
+        async function addPage() {
+            if (!embeddedReport) {
+                alert('Please create a report first');
+                return;
+            }
+
+            try {
+                const pageName = prompt('Enter page name:', 'New Page');
+                if (pageName) {
+                    log(`Creating new page: ${pageName}...`, 'info');
+                    const newPage = await embeddedReport.addPage(pageName);
+                    log(`✅ Page "${pageName}" created!`, 'success');
+                }
+            } catch (e) {
+                log(`❌ Error adding page: ${e.message}`, 'error');
+            }
+        }
+
+        async function saveReport() {
+            if (!embeddedReport) {
+                alert('No report to save');
+                return;
+            }
+
+            try {
+                updateStatus('Saving report...', 'progress');
+                log('Saving report...', 'info');
+                
+                const reportName = `AI Generated 10x Report - ${new Date().toLocaleDateString()}`;
+                await embeddedReport.saveAs({
+                    name: reportName
+                });
+
+                log(`✅ Report saved as: ${reportName}`, 'success');
+                updateStatus('Report saved successfully!', 'success');
+            } catch (e) {
+                log(`❌ Error saving report: ${e.message}`, 'error');
+                updateStatus(`Error saving: ${e.message}`, 'error');
+            }
+        }
+
+        // Auto-start when page loads
+        window.onload = function() {
+            if (!token || !datasetId || !workspaceId) {
+                updateStatus('Error: Missing URL parameters', 'error');
+                log('❌ Missing required URL parameters', 'error');
+            } else {
+                updateStatus('Ready to create AI report', 'success');
+                log('✅ Ready! Click "Create AI Report" to begin.', 'success');
+            }
+        };
+    </script>
+</body>
+</html>
+

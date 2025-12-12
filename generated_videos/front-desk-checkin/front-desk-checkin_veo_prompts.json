@@ -1,0 +1,206 @@
+[
+  {
+    "scene": 1,
+    "name": "Greeting Guests Professionally",
+    "prompt": "Create a professional software tutorial video showing:\nWide shot of a modern hotel front desk. A friendly front desk agent smiles warmly at a guest approaching the desk.\nCamera zooms slightly towards the front desk agent and guest.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Greeting Guests Professionally",
+    "narration": "\"Welcome to the Front Desk Check-In Masterclass! In this video, we'll equip you with the skills to provide a seamless and delightful check-in experience for every guest. Let's dive right in!\""
+  },
+  {
+    "scene": 2,
+    "name": "Greeting Guests Professionally (Continued)",
+    "prompt": "Create a professional software tutorial video showing:\nClose-up on the front desk agent greeting the guest. Focus on their friendly facial expressions and body language.\nFront desk agent leans slightly forward, demonstrating attentiveness.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Greeting Guests Professionally (Continued)",
+    "narration": "\"First impressions matter. When a guest approaches, make eye contact, smile genuinely, and offer a warm welcome. Something as simple as 'Good morning, welcome to [Hotel/Venue Name]! How can I help you today?' sets a positive tone.\""
+  },
+  {
+    "scene": 3,
+    "name": "Searching for Reservations",
+    "prompt": "Create a professional software tutorial video showing:\nScreen recording of the hotel's Property Management System (PMS). The cursor hovers over the search bar.\nCursor clicks on the search bar, types \"Smith,\" and clicks the \"Search\" button.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Searching for Reservations",
+    "narration": "\"Now, let's find their reservation. Most PMS systems offer several search options. You can search by last name, confirmation number, or even email address. Let's try searching by last name.\""
+  },
+  {
+    "scene": 4,
+    "name": "Searching for Reservations (Continued)",
+    "prompt": "Create a professional software tutorial video showing:\nThe PMS displays a list of reservations matching the search criteria \"Smith.\"\nCursor hovers over the correct reservation for Mr. and Mrs. Smith, highlighting the relevant information.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Searching for Reservations (Continued)",
+    "narration": "\"Here we see a list of results. Ensure you select the correct reservation by verifying the arrival date, room type, and number of guests.\""
+  },
+  {
+    "scene": 5,
+    "name": "Verifying Guest Information",
+    "prompt": "Create a professional software tutorial video showing:\nThe PMS displays the full details of the selected reservation.\nCursor scrolls through the guest's information, highlighting the contact details and a pre-arrival note stating \"requested a high floor.\"\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Verifying Guest Information",
+    "narration": "\"Next, confirm the guest's information. This includes their contact details, address, and any special requests they may have made during booking. This helps ensure accuracy and personalizes their stay.\""
+  },
+  {
+    "scene": 6,
+    "name": "Verifying Guest Information (Continued)",
+    "prompt": "Create a professional software tutorial video showing:\nA split screen. On one side, the PMS reservation details. On the other, the front desk agent politely asking the guest to confirm their information.\nFront desk agent nods politely while speaking.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Verifying Guest Information (Continued)",
+    "narration": "\"Politely ask the guest to confirm the information. For example, 'Mr. Smith, can you please confirm your address is 123 Main Street, Anytown?' This reinforces accuracy and builds trust.\""
+  },
+  {
+    "scene": 7,
+    "name": "Collecting Payment/Deposits",
+    "prompt": "Create a professional software tutorial video showing:\nScreen recording of the PMS payment processing screen.\nCursor clicks on the \"Credit Card\" option and enters a dummy credit card number.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Collecting Payment/Deposits",
+    "narration": "\"Now it's time to collect payment or a deposit, depending on your establishment's policy. Our PMS allows you to process various payment methods, including credit cards, debit cards, and cash. Always clearly communicate the amount being charged and the payment terms.\""
+  },
+  {
+    "scene": 8,
+    "name": "Collecting Payment/Deposits (Continued)",
+    "prompt": "Create a professional software tutorial video showing:\nA close-up shot of the card reader and the guest inserting their card.\nThe screen shows a successful transaction message.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Collecting Payment/Deposits (Continued)",
+    "narration": "\"Process the payment securely using your card reader. Once the transaction is approved, provide the guest with a receipt.\""
+  },
+  {
+    "scene": 9,
+    "name": "Issuing Wristbands/Passes",
+    "prompt": "Create a professional software tutorial video showing:\nFront desk agent handing wristbands or passes to the guest.\nThe front desk agent demonstrates how to properly fasten a wristband.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Issuing Wristbands/Passes",
+    "narration": "\"If applicable, issue wristbands or passes. Clearly explain their purpose and any restrictions associated with them. For example, 'These wristbands grant you access to the pool and fitness center.'\""
+  },
+  {
+    "scene": 10,
+    "name": "Issuing Wristbands/Passes (Continued)",
+    "prompt": "Create a professional software tutorial video showing:\nClose up of different types of wristbands: RFID, disposable paper, etc.\nDemonstrates checking the fit of a wristband, leaving some room for movement.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Issuing Wristbands/Passes (Continued)",
+    "narration": "\"Make sure the wristband is securely fastened but not too tight for the guest's comfort.\""
+  },
+  {
+    "scene": 11,
+    "name": "Explaining Facility Rules",
+    "prompt": "Create a professional software tutorial video showing:\nA sign displaying the hotel's key policies (e.g., pool hours, quiet hours).\nCursor highlights key points on the sign.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Explaining Facility Rules",
+    "narration": "\"Briefly explain any essential facility rules. This could include pool hours, quiet hours, or parking regulations. This helps prevent misunderstandings and ensures a pleasant stay for everyone.\""
+  },
+  {
+    "scene": 12,
+    "name": "Explaining Facility Rules (Continued)",
+    "prompt": "Create a professional software tutorial video showing:\nBack to the front desk agent handing a pamphlet with the rules to the guest.\nAgent gestures toward a welcome packet.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Explaining Facility Rules (Continued)",
+    "narration": "\"Consider providing a printed copy of these rules in a welcome packet for easy reference.\""
+  },
+  {
+    "scene": 13,
+    "name": "Handling Special Requests",
+    "prompt": "Create a professional software tutorial video showing:\nThe PMS screen shows the guest's pre-arrival note: \"Request for a high floor.\"\nCursor highlights the room number assigned to the Smiths, confirming it's on a high floor.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Handling Special Requests",
+    "narration": "\"Now let's address any special requests. Remember, Mr. Smith requested a high floor. Let's confirm that we were able to accommodate this request.\""
+  },
+  {
+    "scene": 14,
+    "name": "Handling Special Requests (Continued)",
+    "prompt": "Create a professional software tutorial video showing:\nFront desk agent informing the guest that their request has been fulfilled.\nAgent maintains eye contact and smiles.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Handling Special Requests (Continued)",
+    "narration": "\"Communicate the outcome to the guest. 'Mr. Smith, I'm happy to confirm that we have assigned you a room on the 10th floor, as requested.'\""
+  },
+  {
+    "scene": 15,
+    "name": "Handling Special Requests - Unmet Requests",
+    "prompt": "Create a professional software tutorial video showing:\nThe PMS screen shows the assigned room is NOT on a high floor.\nThe agent looks sympathetic and offers a genuine apology.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Handling Special Requests - Unmet Requests",
+    "narration": "\"What if you couldn't fulfill a request? Be honest and offer an alternative. 'Mr. Smith, unfortunately, a high-floor room wasn't available upon arrival. However, I've assigned you a room with a beautiful view and it is away from the elevators, would that be acceptable?'\""
+  },
+  {
+    "scene": 16,
+    "name": "Check-In Completion",
+    "prompt": "Create a professional software tutorial video showing:\nThe front desk agent handing the guest their room key.\nAgent points to the room number on the key card holder.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Check-In Completion",
+    "narration": "\"Finally, hand over the room key. Clearly explain the room number and any relevant information, such as the location of elevators or the nearest exit.\""
+  },
+  {
+    "scene": 17,
+    "name": "Check-In Completion (Continued)",
+    "prompt": "Create a professional software tutorial video showing:\nThe front desk agent giving directions to the room.\nThe agent uses hand gestures to indicate the direction to the elevators.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Check-In Completion (Continued)",
+    "narration": "\"Provide clear directions to their room. 'Take the elevators to your left to the 5th floor. Your room will be on the right-hand side, number 524.'\""
+  },
+  {
+    "scene": 18,
+    "name": "Check-In Completion (Continued)",
+    "prompt": "Create a professional software tutorial video showing:\nWide shot of the front desk agent offering assistance with luggage.\nAgent gestures towards a bellhop.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Check-In Completion (Continued)",
+    "narration": "\"Offer assistance with luggage, especially if the guest has a lot of bags. 'Would you like assistance with your luggage?' A little extra effort can go a long way.\""
+  },
+  {
+    "scene": 19,
+    "name": "Check-In Completion - Final Farewell",
+    "prompt": "Create a professional software tutorial video showing:\nFront desk agent smiling and bidding farewell to the guest.\nAgent waves goodbye.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Check-In Completion - Final Farewell",
+    "narration": "\"End with a warm farewell. 'Enjoy your stay with us, Mr. and Mrs. Smith! Please don't hesitate to contact us if you need anything.' A positive final impression reinforces the positive experience.\""
+  },
+  {
+    "scene": 20,
+    "name": "Greeting Guests Professionally - Advanced Techniques",
+    "prompt": "Create a professional software tutorial video showing:\nBack to the front desk scenario.\nCamera zooms slightly.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Greeting Guests Professionally - Advanced Techniques",
+    "narration": "\"Let's delve into some advanced techniques to further elevate the check-in experience. These tips will separate you from the rest.\""
+  },
+  {
+    "scene": 21,
+    "name": "Greeting Guests Professionally - Remembering Names",
+    "prompt": "Create a professional software tutorial video showing:\nFront desk agent remembers a returning guest's name.\nFront desk agent reads the guest's name from the PMS screen.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Greeting Guests Professionally - Remembering Names",
+    "narration": "\"Remembering a guest's name is incredibly powerful. Our PMS helps track guest history. If you see a repeat guest, greet them by name: 'Welcome back, Mr. Johnson! It's great to see you again.'\""
+  },
+  {
+    "scene": 22,
+    "name": "Searching for Reservations - Group Bookings",
+    "prompt": "Create a professional software tutorial video showing:\nSearching for a group booking in the PMS.\nCursor demonstrates how to filter reservations by group name.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Searching for Reservations - Group Bookings",
+    "narration": "\"Handling group bookings requires extra attention. Ensure all members of the group are accounted for and that their individual needs are met. Use the PMS to quickly locate and manage group reservations.\""
+  },
+  {
+    "scene": 23,
+    "name": "Verifying Guest Information - Upselling Opportunities",
+    "prompt": "Create a professional software tutorial video showing:\nWhile verifying information, the agent notices the guest hasn't booked breakfast.\nThe agent gestures towards a breakfast menu.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Verifying Guest Information - Upselling Opportunities",
+    "narration": "\"While verifying information, look for upselling opportunities. 'Mr. and Mrs. Smith, I noticed you haven't booked our breakfast buffet. It's a fantastic way to start your day. Would you like to add it to your reservation?'\""
+  },
+  {
+    "scene": 24,
+    "name": "Collecting Payment/Deposits - Handling Foreign Currency",
+    "prompt": "Create a professional software tutorial video showing:\nThe PMS screen showing currency conversion options.\nCursor demonstrates how to use the currency conversion feature in the PMS.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Collecting Payment/Deposits - Handling Foreign Currency",
+    "narration": "\"Be prepared to handle foreign currency, if applicable. Most PMS systems offer currency conversion tools to ensure accurate transactions. Always confirm the exchange rate with the guest.\""
+  },
+  {
+    "scene": 25,
+    "name": "Issuing Wristbands/Passes - VIP Guests",
+    "prompt": "Create a professional software tutorial video showing:\nFront desk agent issuing a special VIP pass to a guest.\nAgent presents a VIP gift basket.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Issuing Wristbands/Passes - VIP Guests",
+    "narration": "\"For VIP guests, provide a premium experience. This might include a dedicated check-in line, a welcome gift, or access to exclusive amenities. Personalize their experience to make them feel valued.\""
+  },
+  {
+    "scene": 26,
+    "name": "Explaining Facility Rules - Guests with Disabilities",
+    "prompt": "Create a professional software tutorial video showing:\nThe agent explains accessibility features of the hotel.\nAgent points to a map showing accessible routes.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Explaining Facility Rules - Guests with Disabilities",
+    "narration": "\"Be sensitive to the needs of guests with disabilities. Clearly explain the accessibility features of your facility, such as ramps, elevators, and accessible restrooms.\""
+  },
+  {
+    "scene": 27,
+    "name": "Handling Special Requests - Complex Requests",
+    "prompt": "Create a professional software tutorial video showing:\nAgent collaborating with other departments to fulfill a complex request.\nAgent makes a phone call to housekeeping.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Handling Special Requests - Complex Requests",
+    "narration": "\"For complex requests, don't hesitate to collaborate with other departments. Contact housekeeping for extra towels, or concierge for restaurant reservations. Teamwork ensures guest satisfaction.\""
+  },
+  {
+    "scene": 28,
+    "name": "Check-In Completion - Gathering Feedback",
+    "prompt": "Create a professional software tutorial video showing:\nAgent asks the guest if they have any further questions.\nAgent makes eye contact and listens attentively.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Check-In Completion - Gathering Feedback",
+    "narration": "\"Before concluding, solicit feedback. 'Do you have any questions or need anything else to make your stay more comfortable?' This demonstrates that you value their opinion.\""
+  },
+  {
+    "scene": 29,
+    "name": "Check-In Completion - Going the Extra Mile",
+    "prompt": "Create a professional software tutorial video showing:\nThe front desk agent provides information about local attractions.\nAgent hands a brochure about local attractions to the guest.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Check-In Completion - Going the Extra Mile",
+    "narration": "\"Go the extra mile by providing information about local attractions, restaurants, or events. Offer recommendations based on their interests. This enhances their overall experience and creates lasting memories.\""
+  },
+  {
+    "scene": 30,
+    "name": "Check-In Completion - Issue Resolution",
+    "prompt": "Create a professional software tutorial video showing:\nShowing a calm and collected front desk agent handling a small issue, such as a misplaced key.\nAgent calmly reassures the guest.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Check-In Completion - Issue Resolution",
+    "narration": "\"Even with the best preparation, issues may arise. Acknowledge the guest's frustration, apologize sincerely, and work quickly to find a solution.\""
+  },
+  {
+    "scene": 31,
+    "name": "Check-In Completion - Continuous Improvement",
+    "prompt": "Create a professional software tutorial video showing:\nText overlay with information about further learning.\nNone\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Check-In Completion - Continuous Improvement",
+    "narration": "\"Mastering the front desk check-in is a continuous journey. Stay updated on best practices, seek feedback from guests, and strive to improve your skills every day.\""
+  },
+  {
+    "scene": 32,
+    "name": "Conclusion",
+    "prompt": "Create a professional software tutorial video showing:\nMontage of happy guests checking in and enjoying their stay.\nNone\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Conclusion",
+    "narration": "\"By implementing these techniques, you can transform the front desk check-in into a memorable and positive experience for every guest. Thank you for watching!\""
+  },
+  {
+    "scene": 33,
+    "name": "Call to Action",
+    "prompt": "Create a professional software tutorial video showing:\nScreen with company logo, website address, and social media handles.\nNone\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Call to Action",
+    "narration": "\"For more helpful tutorials and resources, visit our website or follow us on social media. We're here to help you succeed!\""
+  },
+  {
+    "scene": 34,
+    "name": "",
+    "prompt": "Create a professional software tutorial video showing:\nStatic screen with company logo and copyright information.\nNone\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+    "narration": ""
+  }
+]

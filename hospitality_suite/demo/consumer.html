@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Hospitality ONE - Consumer Portal</title>
+	<link rel="stylesheet" href="/assets/hospitality_suite/css/consumer.css">
+</head>
+<body>
+	<!-- Voice Assistant Button -->
+	<div id="voice-assistant" class="voice-assistant">
+		<button id="voice-button" class="voice-button" aria-label="Voice Assistant">
+			<svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+				<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+				<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+				<line x1="12" y1="19" x2="12" y2="23"></line>
+				<line x1="8" y1="23" x2="16" y2="23"></line>
+			</svg>
+		</button>
+		<div id="voice-panel" class="voice-panel hidden">
+			<div class="voice-header">
+				<h3>Voice Assistant</h3>
+				<button class="close-btn" id="close-voice-panel">×</button>
+			</div>
+			<div id="voice-conversation" class="voice-conversation"></div>
+			<div class="voice-input">
+				<input type="text" id="voice-input-text" placeholder="Type or speak your request...">
+				<button id="voice-send-btn">Send</button>
+			</div>
+		</div>
+	</div>
+
+	<!-- Main Header -->
+	<header class="main-header">
+		<div class="container">
+			<div class="logo">
+				<h1>Hospitality ONE</h1>
+			</div>
+			<nav class="main-nav">
+				<a href="#" onclick="showSection('home'); return false;">Home</a>
+				<a href="#" onclick="showSection('bookings'); return false;">My Bookings</a>
+				<a href="#" onclick="showSection('marketplace'); return false;">Marketplace</a>
+				<a href="#" onclick="showSection('profile'); return false;">Profile</a>
+			</nav>
+			<div class="user-menu">
+				<span class="user-name">John Smith</span>
+				<div class="user-avatar">JS</div>
+			</div>
+		</div>
+	</header>
+
+	<!-- Home Section -->
+	<section class="hero-section" id="home-section">
+		<div class="container">
+			<h2 class="hero-title">Book Your Perfect Experience</h2>
+			<p class="hero-subtitle">Hotels, Restaurants, Entertainment, Activities - All in One Place</p>
+			
+			<!-- Voice Search -->
+			<div class="voice-search-container">
+				<div class="search-box">
+					<input type="text" id="main-search" placeholder="Say 'I want to book...' or type your request" onkeypress="handleSearchEnter(event)">
+					<button id="voice-search-btn" class="voice-search-btn">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+							<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+							<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+						</svg>
+					</button>
+				</div>
+				<div id="voice-status" class="voice-status hidden">
+					<span class="status-text">Listening...</span>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Service Categories -->
+	<section class="service-categories" id="categories-section">
+		<div class="container">
+			<h3>What would you like to book?</h3>
+			<div class="category-grid" id="category-grid"></div>
+		</div>
+	</section>
+
+	<!-- My Bookings Section -->
+	<section class="service-categories hidden" id="bookings-section">
+		<div class="container">
+			<div class="section-header">
+				<h3>My Bookings</h3>
+				<button class="btn-primary" onclick="showBookingModal()">+ New Booking</button>
+			</div>
+			<div class="bookings-filter-bar">
+				<button class="filter-btn active" data-status="all">All</button>
+				<button class="filter-btn" data-status="Confirmed">Confirmed</button>
+				<button class="filter-btn" data-status="Pending">Pending</button>
+				<button class="filter-btn" data-status="Completed">Completed</button>
+				<button class="filter-btn" data-status="Cancelled">Cancelled</button>
+			</div>
+			<div id="my-bookings-list" class="bookings-list-container"></div>
+		</div>
+	</section>
+
+	<!-- Marketplace Section -->
+	<section class="marketplace-section hidden" id="marketplace-section">
+		<div class="container">
+			<h3>Explore Our Marketplace</h3>
+			<div class="marketplace-filters">
+				<button class="filter-btn active" data-filter="all">All</button>
+				<button class="filter-btn" data-filter="hotels">Hotels</button>
+				<button class="filter-btn" data-filter="restaurants">Restaurants</button>
+				<button class="filter-btn" data-filter="entertainment">Entertainment</button>
+				<button class="filter-btn" data-filter="activities">Activities</button>
+			</div>
+			<div class="vendor-grid" id="vendor-grid"></div>
+		</div>
+	</section>
+
+	<!-- Profile Section -->
+	<section class="service-categories hidden" id="profile-section">
+		<div class="container">
+			<div class="profile-card">
+				<div class="profile-header">
+					<div class="profile-avatar-large">JS</div>
+					<div class="profile-info">
+						<h3>John Smith</h3>
+						<p>john.smith@example.com</p>
+						<p>+1 (555) 123-4567</p>
+					</div>
+				</div>
+				<div class="profile-stats">
+					<div class="profile-stat">
+						<div class="stat-value">12</div>
+						<div class="stat-label">Total Bookings</div>
+					</div>
+					<div class="profile-stat">
+						<div class="stat-value">$1,250</div>
+						<div class="stat-label">Total Spent</div>
+					</div>
+					<div class="profile-stat">
+						<div class="stat-value">4.8</div>
+						<div class="stat-label">Avg Rating</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Visual Context Display -->
+	<div id="visual-context" class="visual-context hidden"></div>
+
+	<!-- Booking Modal -->
+	<div id="booking-modal" class="modal hidden">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h3 id="modal-title">Create Booking</h3>
+				<button class="close-btn" id="close-modal">×</button>
+			</div>
+			<div class="modal-body" id="modal-body"></div>
+		</div>
+	</div>
+
+	<script>
+		// Sample Data
+		const sampleBookings = [
+			{id: 1, bookingNumber: 'BK-001', service: 'Bowling', outlet: 'Strike Zone Bowling', date: '2025-01-20', time: '7:00 PM', status: 'Confirmed', amount: 75.00, guests: 4},
+			{id: 2, bookingNumber: 'BK-002', service: 'Restaurant', outlet: 'Grand Restaurant', date: '2025-01-22', time: '8:00 PM', status: 'Pending', amount: 120.00, guests: 2},
+			{id: 3, bookingNumber: 'BK-003', service: 'Cinema', outlet: 'CinemaMax Theater', date: '2025-01-18', time: '9:00 PM', status: 'Completed', amount: 45.00, guests: 2},
+			{id: 4, bookingNumber: 'BK-004', service: 'Spa', outlet: 'Serenity Spa', date: '2025-01-25', time: '2:00 PM', status: 'Confirmed', amount: 150.00, guests: 1},
+			{id: 5, bookingNumber: 'BK-005', service: 'Golf', outlet: 'Eagle Golf Club', date: '2025-01-19', time: '10:00 AM', status: 'Cancelled', amount: 75.00, guests: 2}
+		];
+
+		const sampleVendors = [
+			{id: 1, name: 'Grand Miami Hotel', type: 'hotels', rating: 4.5, reviews: 1234, price: 150, priceUnit: 'night', description: 'Luxury beachfront hotel with ocean views', location: 'Miami Beach, FL', distance: '2.3 miles', features: ['Pool', 'Spa', 'Restaurant', 'WiFi'], image: '🏨'},
+			{id: 2, name: 'Ocean Breeze Restaurant', type: 'restaurants', rating: 4.7, reviews: 856, price: 80, priceUnit: 'dinner', description: 'Fine dining with ocean view', location: 'Miami Beach, FL', distance: '1.8 miles', features: ['Ocean View', 'Outdoor Seating', 'Wine Bar'], image: '🍽️'},
+			{id: 3, name: 'Strike Zone Bowling', type: 'entertainment', rating: 4.6, reviews: 2341, price: 25, priceUnit: 'hour', description: 'Modern bowling alley with arcade', location: 'Downtown Miami, FL', distance: '3.5 miles', features: ['Arcade', 'Bar', 'Party Rooms'], image: '🎳'},
+			{id: 4, name: 'CinemaMax Theater', type: 'entertainment', rating: 4.4, reviews: 3456, price: 15, priceUnit: 'ticket', description: 'Latest movies in IMAX', location: 'Miami, FL', distance: '4.2 miles', features: ['IMAX', 'Reclining Seats', 'Snack Bar'], image: '🎬'},
+			{id: 5, name: 'Serenity Spa', type: 'spa', rating: 4.8, reviews: 567, price: 120, priceUnit: 'treatment', description: 'Luxury spa treatments', location: 'Miami Beach, FL', distance: '2.1 miles', features: ['Massage', 'Facial', 'Sauna'], image: '💆'},
+			{id: 6, name: 'Eagle Golf Club', type: 'activities', rating: 4.5, reviews: 789, price: 75, priceUnit: 'round', description: 'Championship golf course', location: 'Miami, FL', distance: '8.5 miles', features: ['18 Holes', 'Pro Shop', 'Restaurant'], image: '⛳'}
+		];
+
+		// Voice Assistant
+		class VoiceAssistant {
+			constructor() {
+				this.isListening = false;
+				this.init();
+			}
+
+			init() {
+				document.getElementById('voice-button')?.addEventListener('click', () => this.togglePanel());
+				document.getElementById('close-voice-panel')?.addEventListener('click', () => this.closePanel());
+				document.getElementById('voice-send-btn')?.addEventListener('click', () => this.sendMessage());
+				document.getElementById('voice-search-btn')?.addEventListener('click', () => this.startListening());
+				
+				const input = document.getElementById('voice-input-text');
+				input?.addEventListener('keypress', (e) => {
+					if (e.key === 'Enter') this.sendMessage();
+				});
+
+				this.setupVoiceRecognition();
+			}
+
+			setupVoiceRecognition() {
+				if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+					const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+					this.recognition = new SpeechRecognition();
+					this.recognition.continuous = false;
+					this.recognition.interimResults = false;
+					this.recognition.lang = 'en-US';
+
+					this.recognition.onresult = (event) => {
+						const transcript = event.results[0][0].transcript;
+						this.handleCommand(transcript);
+					};
+
+					this.recognition.onerror = () => this.stopListening();
+					this.recognition.onend = () => this.stopListening();
+				}
+			}
+
+			togglePanel() {
+				const panel = document.getElementById('voice-panel');
+				panel?.classList.toggle('hidden');
+				if (!panel?.classList.contains('hidden')) {
+					this.startListening();
+				}
+			}
+
+			closePanel() {
+				document.getElementById('voice-panel')?.classList.add('hidden');
+				this.stopListening();
+			}
+
+			startListening() {
+				if (!this.recognition) {
+					alert('Voice recognition not supported. Try typing instead!');
+					return;
+				}
+				this.isListening = true;
+				this.updateStatus('listening');
+				this.recognition.start();
+			}
+
+			stopListening() {
+				this.isListening = false;
+				this.updateStatus('idle');
+			}
+
+			updateStatus(status) {
+				const statusEl = document.getElementById('voice-status');
+				const button = document.getElementById('voice-button');
+				if (statusEl) statusEl.classList.toggle('hidden', status === 'idle');
+				if (button) button.className = `voice-button ${status}`;
+			}
+
+			async handleCommand(command) {
+				this.addToConversation('user', command);
+				this.updateStatus('processing');
+
+				setTimeout(() => {
+					const response = this.parseCommand(command);
+					this.addToConversation('assistant', response.text);
+					this.executeCommand(response);
+					this.updateStatus('idle');
+				}, 500);
+			}
+
+			parseCommand(command) {
+				const lower = command.toLowerCase();
+				if (lower.includes('book') || lower.includes('reserve')) {
+					return {
+						intent: 'booking',
+						text: "I'll help you create a booking. Let me show you available options.",
+						entities: this.extractEntities(command)
+					};
+				} else if (lower.includes('show') && lower.includes('booking')) {
+					return {
+						intent: 'query',
+						text: "Here are your bookings:",
+						entities: {type: 'bookings'}
+					};
+				} else if (lower.includes('cancel')) {
+					return {
+						intent: 'cancel',
+						text: "I can help you cancel a booking. Which booking would you like to cancel?",
+						entities: {}
+					};
+				} else {
+					return {
+						intent: 'unknown',
+						text: "I can help you book services, view bookings, or browse the marketplace. What would you like to do?"
+					};
+				}
+			}
+
+			extractEntities(command) {
+				const entities = {};
+				const serviceMatch = command.match(/bowling|restaurant|cinema|hotel|spa|golf/i);
+				if (serviceMatch) {
+					entities.service_type = serviceMatch[0].toLowerCase();
+				}
+				const dateMatch = command.match(/tomorrow|today|next week|\d+\/\d+|\d+-\d+/i);
+				if (dateMatch) {
+					entities.date = dateMatch[0];
+				}
+				const timeMatch = command.match(/\d+\s*(pm|am|:)/i);
+				if (timeMatch) {
+					entities.time = timeMatch[0];
+				}
+				return entities;
+			}
+
+			executeCommand(response) {
+				if (response.intent === 'booking') {
+					this.showVisualContext('booking-form', response.entities);
+					showBookingModal(response.entities);
+				} else if (response.intent === 'query') {
+					showSection('bookings');
+					this.showVisualContext('bookings', null);
+				} else if (response.intent === 'cancel') {
+					showSection('bookings');
+				}
+			}
+
+			showVisualContext(type, data) {
+				const contextEl = document.getElementById('visual-context');
+				if (!contextEl) return;
+				contextEl.classList.remove('hidden');
+				
+				if (type === 'booking-form') {
+					contextEl.innerHTML = `
+						<div class="context-card booking-form">
+							<h4>Create Booking</h4>
+							<p>I'm ready to help you book. Use the form below or continue with voice.</p>
+						</div>
+					`;
+				}
+			}
+
+			addToConversation(role, message) {
+				const conversation = document.getElementById('voice-conversation');
+				if (!conversation) return;
+				const messageEl = document.createElement('div');
+				messageEl.className = `message ${role}`;
+				messageEl.innerHTML = `
+					<div class="message-content">
+						<span class="message-role">${role === 'user' ? 'You' : 'Assistant'}:</span>
+						<span class="message-text">${message}</span>
+					</div>
+				`;
+				conversation.appendChild(messageEl);
+				conversation.scrollTop = conversation.scrollHeight;
+			}
+
+			sendMessage() {
+				const input = document.getElementById('voice-input-text');
+				if (!input?.value.trim()) return;
+				this.handleCommand(input.value);
+				input.value = '';
+			}
+		}
+
+		// Initialize
+		const voiceAssistant = new VoiceAssistant();
+
+		// Load categories
+		const categories = [
+			{name: 'Hotels', icon: '🏨', type: 'hotels'},
+			{name: 'Restaurants', icon: '🍽️', type: 'restaurants'},
+			{name: 'Entertainment', icon: '🎬', type: 'entertainment'},
+			{name: 'Activities', icon: '🎯', type: 'activities'},
+			{name: 'Spa & Wellness', icon: '💆', type: 'spa'},
+			{name: 'Sports', icon: '⚽', type: 'sports'}
+		];
+
+		document.getElementById('category-grid').innerHTML = categories.map(cat => `
+			<div class="category-card" onclick="showBookingModal({service_type: '${cat.type}'})">
+				<div class="category-icon">${cat.icon}</div>
+				<div class="category-name">${cat.name}</div>
+			</div>
+		`).join('');
+
+		// Load vendors
+		function renderVendors(filter = 'all') {
+			const filtered = filter === 'all' ? sampleVendors : sampleVendors.filter(v => v.type === filter);
+			document.getElementById('vendor-grid').innerHTML = filtered.map(v => `
+				<div class="vendor-card" onclick="viewVendor(${v.id})">
+					<div class="vendor-image-container">
+						<div class="vendor-image-placeholder">${v.image}</div>
+						<button class="favorite-btn" onclick="event.stopPropagation(); toggleFavorite(${v.id})">❤️</button>
+					</div>
+					<div class="vendor-info">
+						<div class="vendor-header">
+							<h4 class="vendor-name">${v.name}</h4>
+							<div class="vendor-rating">
+								<span class="stars">${'⭐'.repeat(Math.floor(v.rating))}</span>
+								<span class="rating-value">${v.rating}</span>
+								<span class="reviews-count">(${v.reviews})</span>
+							</div>
+						</div>
+						<p class="vendor-description">${v.description}</p>
+						<div class="vendor-meta">
+							<span class="vendor-location">📍 ${v.location}</span>
+							<span class="vendor-distance">${v.distance}</span>
+						</div>
+						<div class="vendor-features">
+							${v.features.slice(0, 3).map(f => `<span class="feature-tag">${f}</span>`).join('')}
+						</div>
+						<div class="vendor-footer">
+							<div class="vendor-price">
+								<span class="price-amount">$${v.price}</span>
+								<span class="price-unit">/${v.priceUnit}</span>
+							</div>
+							<button class="btn-book-now" onclick="event.stopPropagation(); showBookingModal({vendor_id: ${v.id}, service_type: '${v.type}'})">
+								Book Now
+							</button>
+						</div>
+					</div>
+				</div>
+			`).join('');
+		}
+
+		// Load bookings
+		function renderBookings(statusFilter = 'all') {
+			const filtered = statusFilter === 'all' ? sampleBookings : sampleBookings.filter(b => b.status === statusFilter);
+			document.getElementById('my-bookings-list').innerHTML = filtered.map(b => `
+				<div class="booking-card">
+					<div class="booking-card-header">
+						<div class="booking-number">${b.bookingNumber}</div>
+						<div class="booking-status-badge status-${b.status.toLowerCase()}">${b.status}</div>
+					</div>
+					<div class="booking-card-body">
+						<h4>${b.service} - ${b.outlet}</h4>
+						<div class="booking-details">
+							<div class="detail-item">
+								<span class="detail-label">📅 Date:</span>
+								<span class="detail-value">${b.date}</span>
+							</div>
+							<div class="detail-item">
+								<span class="detail-label">🕐 Time:</span>
+								<span class="detail-value">${b.time}</span>
+							</div>
+							<div class="detail-item">
+								<span class="detail-label">👥 Guests:</span>
+								<span class="detail-value">${b.guests}</span>
+							</div>
+							<div class="detail-item">
+								<span class="detail-label">💰 Amount:</span>
+								<span class="detail-value">$${b.amount.toFixed(2)}</span>
+							</div>
+						</div>
+					</div>
+					<div class="booking-card-actions">
+						<button class="btn-sm" onclick="viewBooking('${b.bookingNumber}')">View Details</button>
+						${b.status === 'Confirmed' ? `<button class="btn-sm btn-secondary" onclick="cancelBooking('${b.bookingNumber}')">Cancel</button>` : ''}
+						${b.status === 'Pending' ? `<button class="btn-sm btn-primary" onclick="confirmBooking('${b.bookingNumber}')">Confirm</button>` : ''}
+					</div>
+				</div>
+			`).join('');
+		}
+
+		// Functions
+		function showSection(section) {
+			document.querySelectorAll('.service-categories, .marketplace-section, .hero-section').forEach(el => el.classList.add('hidden'));
+			document.querySelectorAll('.main-nav a').forEach(a => a.classList.remove('active'));
+			
+			if (section === 'home') {
+				document.getElementById('home-section')?.classList.remove('hidden');
+				document.getElementById('categories-section')?.classList.remove('hidden');
+			} else if (section === 'bookings') {
+				document.getElementById('bookings-section')?.classList.remove('hidden');
+				renderBookings();
+			} else if (section === 'marketplace') {
+				document.getElementById('marketplace-section')?.classList.remove('hidden');
+				renderVendors();
+			} else if (section === 'profile') {
+				document.getElementById('profile-section')?.classList.remove('hidden');
+			}
+		}
+
+		function showBookingModal(data = {}) {
+			const modal = document.getElementById('booking-modal');
+			const body = document.getElementById('modal-body');
+			if (!modal || !body) return;
+
+			const today = new Date().toISOString().split('T')[0];
+			const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+
+			body.innerHTML = `
+				<form onsubmit="event.preventDefault(); createBooking(event)">
+					<div class="form-group">
+						<label>Service Type *</label>
+						<select name="service_type" required>
+							<option value="">Select service...</option>
+							<option value="bowling" ${data?.service_type === 'bowling' ? 'selected' : ''}>Bowling</option>
+							<option value="restaurant" ${data?.service_type === 'restaurant' ? 'selected' : ''}>Restaurant</option>
+							<option value="cinema" ${data?.service_type === 'cinema' ? 'selected' : ''}>Cinema</option>
+							<option value="hotel" ${data?.service_type === 'hotels' ? 'selected' : ''}>Hotel</option>
+							<option value="spa" ${data?.service_type === 'spa' ? 'selected' : ''}>Spa</option>
+							<option value="golf" ${data?.service_type === 'activities' ? 'selected' : ''}>Golf</option>
+						</select>
+					</div>
+					<div class="form-group">
+						<label>Outlet</label>
+						<select name="outlet" required>
+							<option value="">Select outlet...</option>
+							<option value="Strike Zone Bowling">Strike Zone Bowling</option>
+							<option value="Grand Restaurant">Grand Restaurant</option>
+							<option value="CinemaMax Theater">CinemaMax Theater</option>
+							<option value="Grand Miami Hotel">Grand Miami Hotel</option>
+							<option value="Serenity Spa">Serenity Spa</option>
+							<option value="Eagle Golf Club">Eagle Golf Club</option>
+						</select>
+					</div>
+					<div class="form-row">
+						<div class="form-group">
+							<label>Date *</label>
+							<input type="date" name="booking_date" value="${data?.date || tomorrow}" min="${today}" required>
+						</div>
+						<div class="form-group">
+							<label>Time *</label>
+							<input type="time" name="booking_time" value="${data?.time || '19:00'}" required>
+						</div>
+					</div>
+					<div class="form-group">
+						<label>Number of Guests *</label>
+						<input type="number" name="guest_count" value="${data?.guest_count || 2}" min="1" max="20" required>
+					</div>
+					<div class="form-group">
+						<label>Special Requests</label>
+						<textarea name="notes" rows="3" placeholder="Any special requests or notes..."></textarea>
+					</div>
+					<div class="modal-actions">
+						<button type="button" class="btn-secondary" onclick="closeBookingModal()">Cancel</button>
+						<button type="submit" class="btn-primary">Confirm Booking</button>
+					</div>
+				</form>
+			`;
+			modal.classList.remove('hidden');
+		}
+
+		function createBooking(event) {
+			const formData = new FormData(event.target);
+			const booking = {
+				id: sampleBookings.length + 1,
+				bookingNumber: `BK-${String(sampleBookings.length + 1).padStart(3, '0')}`,
+				service: formData.get('service_type'),
+				outlet: formData.get('outlet'),
+				date: formData.get('booking_date'),
+				time: formData.get('booking_time'),
+				guests: parseInt(formData.get('guest_count')),
+				status: 'Pending',
+				amount: Math.floor(Math.random() * 200) + 50
+			};
+			
+			sampleBookings.unshift(booking);
+			closeBookingModal();
+			showSection('bookings');
+			renderBookings();
+			
+			// Show success message
+			showNotification('Booking created successfully!', 'success');
+		}
+
+		function closeBookingModal() {
+			document.getElementById('booking-modal')?.classList.add('hidden');
+		}
+
+		function viewBooking(bookingNumber) {
+			const booking = sampleBookings.find(b => b.bookingNumber === bookingNumber);
+			if (!booking) return;
+			
+			alert(`Booking Details:\n\nBooking #: ${booking.bookingNumber}\nService: ${booking.service}\nOutlet: ${booking.outlet}\nDate: ${booking.date}\nTime: ${booking.time}\nGuests: ${booking.guests}\nAmount: $${booking.amount.toFixed(2)}\nStatus: ${booking.status}`);
+		}
+
+		function cancelBooking(bookingNumber) {
+			if (confirm('Are you sure you want to cancel this booking?')) {
+				const booking = sampleBookings.find(b => b.bookingNumber === bookingNumber);
+				if (booking) {
+					booking.status = 'Cancelled';
+					renderBookings();
+					showNotification('Booking cancelled successfully', 'success');
+				}
+			}
+		}
+
+		function confirmBooking(bookingNumber) {
+			const booking = sampleBookings.find(b => b.bookingNumber === bookingNumber);
+			if (booking) {
+				booking.status = 'Confirmed';
+				renderBookings();
+				showNotification('Booking confirmed!', 'success');
+			}
+		}
+
+		function viewVendor(id) {
+			const vendor = sampleVendors.find(v => v.id === id);
+			if (!vendor) return;
+			
+			showBookingModal({vendor_id: id, service_type: vendor.type});
+		}
+
+		function toggleFavorite(id) {
+			showNotification('Added to favorites!', 'success');
+		}
+
+		function handleSearchEnter(event) {
+			if (event.key === 'Enter') {
+				const query = event.target.value.toLowerCase();
+				if (query.includes('book')) {
+					showBookingModal();
+				} else if (query.includes('booking')) {
+					showSection('bookings');
+				} else if (query.includes('marketplace')) {
+					showSection('marketplace');
+				}
+			}
+		}
+
+		function showNotification(message, type = 'info') {
+			const notification = document.createElement('div');
+			notification.className = `notification notification-${type}`;
+			notification.textContent = message;
+			document.body.appendChild(notification);
+			
+			setTimeout(() => {
+				notification.classList.add('show');
+			}, 10);
+			
+			setTimeout(() => {
+				notification.classList.remove('show');
+				setTimeout(() => notification.remove(), 300);
+			}, 3000);
+		}
+
+		// Filter buttons
+		document.querySelectorAll('.bookings-filter-bar .filter-btn').forEach(btn => {
+			btn.addEventListener('click', () => {
+				document.querySelectorAll('.bookings-filter-bar .filter-btn').forEach(b => b.classList.remove('active'));
+				btn.classList.add('active');
+				renderBookings(btn.dataset.status);
+			});
+		});
+
+		document.querySelectorAll('.marketplace-filters .filter-btn').forEach(btn => {
+			btn.addEventListener('click', () => {
+				document.querySelectorAll('.marketplace-filters .filter-btn').forEach(b => b.classList.remove('active'));
+				btn.classList.add('active');
+				renderVendors(btn.dataset.filter);
+			});
+		});
+
+		document.getElementById('close-modal')?.addEventListener('click', closeBookingModal);
+
+		// Initialize
+		renderVendors();
+		renderBookings();
+	</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+table Entertainment_Demo_Data
+	lineageTag: 8b20ed1e-4ba7-4a6f-86fc-2f6680f1e319
+
+	/// Total revenue from all bookings
+	measure 'Total Revenue' = SUM(Entertainment_Demo_Data[Revenue])
+		formatString: "$"#,0.00
+
+	/// Total number of bookings
+	measure 'Total Bookings' = COUNTROWS(Entertainment_Demo_Data)
+		formatString: #,0
+
+	/// Average party size across all bookings
+	measure 'Average Party Size' = AVERAGE(Entertainment_Demo_Data[PartySize])
+		formatString: #,0.0
+
+	/// Average revenue per booking
+	measure 'Average Revenue' = AVERAGE(Entertainment_Demo_Data[Revenue])
+		formatString: "$"#,0.00
+
+	/// Number of completed bookings
+	measure 'Completed Bookings' = CALCULATE(COUNTROWS(Entertainment_Demo_Data), Entertainment_Demo_Data[Status] = "Completed")
+		formatString: #,0
+
+	/// Percentage of bookings that were completed
+	measure 'Completion Rate' = DIVIDE([Completed Bookings], [Total Bookings], 0)
+		formatString: 0.0%
+
+	/// Total number of guests across all bookings
+	measure 'Total Guests' = SUM(Entertainment_Demo_Data[PartySize])
+		formatString: #,0
+
+	/// Average revenue per guest
+	measure 'Revenue Per Guest' = DIVIDE([Total Revenue], [Total Guests], 0)
+		formatString: "$"#,0.00
+
+	/// Revenue from completed bookings only
+	measure 'Completed Revenue' = CALCULATE([Total Revenue], Entertainment_Demo_Data[Status] = "Completed")
+		formatString: "$"#,0.00
+
+	/// Number of no-show bookings
+	measure 'No-Show Count' = CALCULATE(COUNTROWS(Entertainment_Demo_Data), Entertainment_Demo_Data[Status] = "No-Show")
+		formatString: #,0
+
+	/// Number of cancelled bookings
+	measure 'Cancelled Count' = CALCULATE(COUNTROWS(Entertainment_Demo_Data), Entertainment_Demo_Data[Status] = "Cancelled")
+		formatString: #,0
+
+	/// Unique identifier for each entertainment booking reservation. Use this to track individual bookings across the system.
+	column BookingID
+		dataType: int64
+		formatString: 0
+		lineageTag: 8fbc84c6-ee3e-4363-88fc-cabdc506e58a
+		summarizeBy: count
+		sourceColumn: BookingID
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Date and time when the booking was created in the system. Different from CheckInTime, which is when guests actually arrived.
+	column BookingDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 89aabd62-603e-41c9-90e3-a03e680c1788
+		summarizeBy: none
+		sourceColumn: BookingDate
+
+		variation Variation
+			isDefault
+			relationship: d7165635-f262-46fd-99ee-b083cc1b7a9b
+			defaultHierarchy: LocalDateTable_f6f87a50-4813-4855-9799-25d3bd52a318.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Synonyms = reservation date, booking time, date booked, when booked, date created, order date, reservation time
+
+	/// Type of entertainment venue (e.g., Karaoke, Bowling, Private Dining, Escape Room, VIP Lounge, Gaming Zone). Use this to analyze performance by venue category.
+	column VenueType
+		dataType: string
+		lineageTag: d863d430-8e30-4b7a-aa4b-5458b0e3eab5
+		summarizeBy: none
+		sourceColumn: VenueType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Synonyms = venue, location type, entertainment type, activity, category, space type, room type, facility, area, zone
+
+	/// Number of guests in the booking party. Also known as group size, guest count, or number of people. Use this to understand capacity utilization.
+	column PartySize
+		dataType: int64
+		formatString: 0
+		lineageTag: dab3bde5-6cef-41aa-8e2d-8caa6278e5bb
+		summarizeBy: sum
+		sourceColumn: PartySize
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Synonyms = group size, guests, people, number of people, headcount, attendees, visitors, customers, pax, party, group
+
+	/// Total dollar amount collected for this booking including all charges, fees, and add-ons. Expressed in USD. Use this for financial analysis and revenue trending.
+	column Revenue
+		dataType: int64
+		formatString: 0
+		lineageTag: de3b2353-e0d2-4de1-ba31-84e5661188f6
+		summarizeBy: sum
+		sourceColumn: Revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Synonyms = sales, income, earnings, receipts, proceeds, takings, dollars, money, amount, charges, fees, payments, collections
+
+	/// Length of the booking session measured in hours. Represents how long guests reserved the venue space. Use this to calculate turnover rates and revenue per hour.
+	column Duration
+		dataType: double
+		lineageTag: c0a70b1a-df88-4b57-9363-6b1059a69779
+		summarizeBy: sum
+		sourceColumn: Duration
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Synonyms = length, time, hours, session length, booking length, time spent, how long, duration hours
+
+	/// Actual date and time when guests arrived and checked in for their booking. Different from BookingDate. Use this to measure on-time arrival and no-show patterns.
+	column CheckInTime
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 603ee5bf-32ee-4b84-a279-5dac87ee17cd
+		summarizeBy: none
+		sourceColumn: CheckInTime
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	/// Current state of the booking: Completed (guest showed up and finished), Cancelled (guest cancelled beforehand), No-Show (guest didn't arrive), or Confirmed (upcoming reservation). Use this to track conversion and cancellation trends.
+	column Status
+		dataType: string
+		lineageTag: 5f4f9ef3-cb66-4bcd-8a20-37a2cb308f45
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Synonyms = state, condition, booking status, reservation status, current status, outcome, result, completion
+
+	/// Day of week for the booking date
+	column DayOfWeek = FORMAT(Entertainment_Demo_Data[BookingDate], "dddd")
+		dataType: string
+
+	/// Month and year of the booking
+	column Month = FORMAT(Entertainment_Demo_Data[BookingDate], "MMMM yyyy")
+		dataType: string
+
+	/// Revenue per hour of duration
+	column RevenuePerHour = DIVIDE(Entertainment_Demo_Data[Revenue], Entertainment_Demo_Data[Duration], 0)
+		dataType: double
+		formatString: "$"#,0.00
+
+	partition Entertainment_Demo_Data = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\ryanw\Downloads\bookingzone\Entertainment_Demo_Data.csv"),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"BookingID", Int64.Type}, {"BookingDate", type date}, {"VenueType", type text}, {"PartySize", Int64.Type}, {"Revenue", Int64.Type}, {"Duration", type number}, {"CheckInTime", type time}, {"Status", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

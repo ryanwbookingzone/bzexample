@@ -1,0 +1,213 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:venue_name",
+ "creation": "2025-11-18 16:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "venue_name",
+  "venue_type",
+  "col_break_1",
+  "active",
+  "default_venue",
+  "section_break_terminology",
+  "unit_term_singular",
+  "unit_term_plural",
+  "unit_identifier_label",
+  "col_break_terms",
+  "reservation_term",
+  "guest_term",
+  "section_break_features",
+  "enable_room_charging",
+  "enable_unified_folio",
+  "col_break_features",
+  "require_check_in",
+  "require_check_out",
+  "section_break_ui",
+  "charge_to_unit_label",
+  "enter_unit_prompt",
+  "col_break_ui",
+  "unit_status_labels",
+  "section_break_examples",
+  "example_unit_number"
+ ],
+ "fields": [
+  {
+   "fieldname": "venue_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Venue Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "venue_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Venue Type",
+   "options": "Hotel\nParty Bus Fleet\nBoat Rental\nRV Park\nVacation Rentals\nEvent Venue\nCruise Ship\nResort\nAirline\nLimo Service\nCustom",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Active"
+  },
+  {
+   "default": "0",
+   "fieldname": "default_venue",
+   "fieldtype": "Check",
+   "label": "Default Venue"
+  },
+  {
+   "fieldname": "section_break_terminology",
+   "fieldtype": "Section Break",
+   "label": "Terminology"
+  },
+  {
+   "description": "What do you call one unit? (e.g., Room, Bus, Boat, RV)",
+   "fieldname": "unit_term_singular",
+   "fieldtype": "Data",
+   "label": "Unit Term (Singular)",
+   "reqd": 1
+  },
+  {
+   "description": "What do you call multiple units? (e.g., Rooms, Buses, Boats, RVs)",
+   "fieldname": "unit_term_plural",
+   "fieldtype": "Data",
+   "label": "Unit Term (Plural)",
+   "reqd": 1
+  },
+  {
+   "description": "Label for the unit identifier field (e.g., Room Number, Bus Number, Boat Name)",
+   "fieldname": "unit_identifier_label",
+   "fieldtype": "Data",
+   "label": "Unit Identifier Label",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col_break_terms",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Reservation",
+   "description": "What do you call a booking? (e.g., Reservation, Rental, Charter)",
+   "fieldname": "reservation_term",
+   "fieldtype": "Data",
+   "label": "Reservation Term"
+  },
+  {
+   "default": "Guest",
+   "description": "What do you call customers? (e.g., Guest, Customer, Renter, Passenger)",
+   "fieldname": "guest_term",
+   "fieldtype": "Data",
+   "label": "Guest/Customer Term"
+  },
+  {
+   "fieldname": "section_break_features",
+   "fieldtype": "Section Break",
+   "label": "Features"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_room_charging",
+   "fieldtype": "Check",
+   "label": "Enable Unit Charging"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_unified_folio",
+   "fieldtype": "Check",
+   "label": "Enable Unified Folio"
+  },
+  {
+   "fieldname": "col_break_features",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "require_check_in",
+   "fieldtype": "Check",
+   "label": "Require Check-in"
+  },
+  {
+   "default": "1",
+   "fieldname": "require_check_out",
+   "fieldtype": "Check",
+   "label": "Require Check-out"
+  },
+  {
+   "fieldname": "section_break_ui",
+   "fieldtype": "Section Break",
+   "label": "UI Labels"
+  },
+  {
+   "description": "Button label (e.g., Charge to Room, Charge to Bus, Add to Charter)",
+   "fieldname": "charge_to_unit_label",
+   "fieldtype": "Data",
+   "label": "Charge to Unit Label"
+  },
+  {
+   "description": "Prompt text (e.g., Enter room number, Enter bus number, Enter boat name)",
+   "fieldname": "enter_unit_prompt",
+   "fieldtype": "Data",
+   "label": "Enter Unit Prompt"
+  },
+  {
+   "fieldname": "col_break_ui",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "JSON object with status labels: {\"available\": \"Ready\", \"occupied\": \"In Use\"}",
+   "fieldname": "unit_status_labels",
+   "fieldtype": "Code",
+   "label": "Unit Status Labels (JSON)",
+   "options": "JSON"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_examples",
+   "fieldtype": "Section Break",
+   "label": "Examples"
+  },
+  {
+   "description": "Example unit identifier for testing",
+   "fieldname": "example_unit_number",
+   "fieldtype": "Data",
+   "label": "Example Unit Number"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-11-18 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hotel",
+ "name": "Venue Configuration",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
+

@@ -1,0 +1,59 @@
+# ===================================
+# HOSPITALITY PLATFORM - ENVIRONMENT VARIABLES
+# Copy this to .env.local and update values
+# ===================================
+
+# Frappe Backend (ERP System)
+NEXT_PUBLIC_FRAPPE_URL=http://localhost:8000
+FRAPPE_API_KEY=your_frappe_api_key_here
+FRAPPE_API_SECRET=your_frappe_api_secret_here
+
+# ===================================
+# PAYMENT GATEWAYS
+# ===================================
+
+# DataCap Payment Gateway
+DATACAP_MERCHANT_ID=TEST_MERCHANT
+DATACAP_API_KEY=test_datacap_key_12345
+DATACAP_TERMINAL_ID=TERMINAL01
+DATACAP_API_URL=https://sandbox.datacap.com/api/v1
+DATACAP_ENABLED=true
+
+# Magensa Payment Gateway
+MAGENSA_MERCHANT_ID=TEST_MAGENSA
+MAGENSA_API_KEY=test_magensa_key_67890
+MAGENSA_API_URL=https://sandbox.magensa.net/api/v1
+MAGENSA_ENABLED=true
+
+# Stripe (Optional)
+STRIPE_SECRET_KEY=sk_test_51234567890abcdef
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_51234567890abcdef
+STRIPE_ENABLED=false
+
+# Square (Optional)
+SQUARE_ACCESS_TOKEN=EAAAl1234567890
+SQUARE_LOCATION_ID=L1234567890
+SQUARE_ENABLED=false
+
+# ===================================
+# APPLICATION SETTINGS
+# ===================================
+NEXT_PUBLIC_APP_NAME="BookingZone"
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+NODE_ENV=development
+
+# ===================================
+# AUTHENTICATION (NextAuth)
+# ===================================
+NEXTAUTH_URL=http://localhost:3000
+NEXTAUTH_SECRET=change_this_to_a_random_32_char_string
+# Generate secret: openssl rand -base64 32
+
+# ===================================
+# FRAPPE BACKEND CONNECTION
+# ===================================
+FRAPPE_API_URL=http://localhost:8000
+FRAPPE_API_KEY=your_frappe_api_key_here
+FRAPPE_API_SECRET=your_frappe_api_secret_here
+# Get API key/secret from: Frappe → User → API Access
+

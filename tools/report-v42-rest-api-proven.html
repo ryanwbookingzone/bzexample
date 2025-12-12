@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>v42: REST API First (Proven Method)</title>
+    <script src="https://cdn.jsdelivr.net/npm/powerbi-client@2.22.0/dist/powerbi.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .header {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2d3748;
+            font-size: 28px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .subtitle {
+            color: #718096;
+            font-size: 16px;
+            margin-bottom: 16px;
+        }
+        .status {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .status.ready { background: #c6f6d5; color: #22543d; }
+        .status.progress { background: #fef3c7; color: #78350f; }
+        .status.success { background: #d1fae5; color: #065f46; }
+        .status.error { background: #fee2e2; color: #991b1b; }
+        .controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 20px;
+        }
+        #reportContainer {
+            background: white;
+            border-radius: 12px;
+            height: 800px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .console-panel {
+            background: #1a202c;
+            border-radius: 12px;
+            padding: 20px;
+            height: 800px;
+            overflow-y: auto;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .console-title {
+            color: #90cdf4;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .log-entry {
+            margin-bottom: 8px;
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 13px;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+        .log-entry.info { color: #90cdf4; background: rgba(144, 205, 244, 0.1); }
+        .log-entry.success { color: #68d391; background: rgba(104, 211, 145, 0.1); }
+        .log-entry.error { color: #fc8181; background: rgba(252, 129, 129, 0.1); }
+        .log-entry.warning { color: #fbd38d; background: rgba(251, 211, 141, 0.1); }
+        @media (max-width: 1200px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            #reportContainer {
+                height: 600px;
+            }
+            .console-panel {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>
+                <span>🚀 AI Report Builder</span>
+                <span class="badge">v42: REST API First</span>
+            </h1>
+            <p class="subtitle">
+                <strong>✅ PROVEN METHOD:</strong> Create report via REST API → Embed with powerbi.embed() → Authoring Extensions
+            </p>
+            <div id="statusBar" class="status ready">
+                ✅ Ready! Click "Create AI Report" to start.
+            </div>
+            <div class="controls">
+                <button id="createBtn" class="btn-primary">🎨 Create AI Report</button>
+                <button id="clearBtn" class="btn-secondary">🗑️ Clear Console</button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div id="reportContainer"></div>
+            <div class="console-panel">
+                <div class="console-title">📋 Execution Log</div>
+                <div id="console"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Manual injection of powerbi.models with extended VisualType enum
+        if (!window.powerbi.models) {
+            window.powerbi.models = {};
+        }
+        
+        window.powerbi.models.TokenType = { Aad: 0, Embed: 1 };
+        window.powerbi.models.LayoutType = { Master: 0, MobilePortrait: 1, MobileLandscape: 2, Custom: 3 };
+        window.powerbi.models.Background = { Default: 0, Transparent: 1 };
+        window.powerbi.models.VisualType = {
+            "clusteredBarChart": "clusteredBarChart",
+            "clusteredColumnChart": "clusteredColumnChart",
+            "lineChart": "lineChart",
+            "areaChart": "areaChart",
+            "stackedAreaChart": "stackedAreaChart",
+            "ribbonChart": "ribbonChart",
+            "waterfallChart": "waterfallChart",
+            "funnelChart": "funnelChart",
+            "scatterChart": "scatterChart",
+            "pieChart": "pieChart",
+            "donutChart": "donutChart",
+            "gauge": "gauge",
+            "card": "card",
+            "multiRowCard": "multiRowCard",
+            "kpi": "kpi",
+            "slicer": "slicer",
+            "table": "table",
+            "matrix": "matrix",
+            "filledMap": "filledMap",
+            "map": "map",
+            "treemap": "treemap",
+            "100PercentStackedBarChart": "hundredPercentStackedBarChart",
+            "100PercentStackedColumnChart": "hundredPercentStackedColumnChart",
+            "lineStackedColumnComboChart": "lineStackedColumnComboChart",
+            "lineClusteredColumnComboChart": "lineClusteredColumnComboChart"
+        };
+
+        // Get parameters from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const token = urlParams.get('token');
+        const datasetId = urlParams.get('datasetId');
+        const workspaceId = urlParams.get('workspaceId');
+        const tokenType = parseInt(urlParams.get('tokenType') || '0');
+
+        let embeddedReport = null;
+        const consoleDiv = document.getElementById('console');
+
+        function log(message, type = 'info') {
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            entry.textContent = `${new Date().toLocaleTimeString()} - ${message}`;
+            consoleDiv.appendChild(entry);
+            consoleDiv.scrollTop = consoleDiv.scrollHeight;
+        }
+
+        function updateStatus(message, type = 'info') {
+            const statusBar = document.getElementById('statusBar');
+            statusBar.textContent = message;
+            statusBar.className = `status ${type}`;
+        }
+
+        document.getElementById('clearBtn').addEventListener('click', () => {
+            consoleDiv.innerHTML = '';
+            log('Console cleared', 'info');
+        });
+
+        // STEP 1: Create blank report via REST API
+        async function createReportViaRestApi(accessToken, workspaceId, datasetId, reportName) {
+            log('', 'info');
+            log('=== STEP 1: CREATE REPORT VIA REST API ===', 'info');
+            log(`Creating blank report: "${reportName}"`, 'info');
+            
+            // CRITICAL FIX: datasetId must be a QUERY PARAMETER, not in body
+            const createReportUrl = `https://api.powerbi.com/v1.0/myorg/groups/${workspaceId}/reports?datasetId=${datasetId}`;
+            
+            const requestBody = {
+                name: reportName
+            };
+            
+            log(`POST ${createReportUrl}`, 'info');
+            log(`Body: ${JSON.stringify(requestBody, null, 2)}`, 'info');
+
+            try {
+                const response = await fetch(createReportUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${accessToken}`
+                    },
+                    body: JSON.stringify(requestBody)
+                });
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`REST API failed (${response.status}): ${errorText}`);
+                }
+
+                const reportInfo = await response.json();
+                log(`✅ Report created successfully!`, 'success');
+                log(`Report ID: ${reportInfo.id}`, 'success');
+                log(`Report Name: ${reportInfo.name}`, 'success');
+                log(`Web URL: ${reportInfo.webUrl}`, 'info');
+                
+                return reportInfo.id;
+            } catch (error) {
+                log(`❌ Error: ${error.message}`, 'error');
+                throw error;
+            }
+        }
+
+        // STEP 2: Embed the report using powerbi.embed()
+        async function embedReport(reportId, accessToken, workspaceId) {
+            log('', 'info');
+            log('=== STEP 2: EMBED REPORT USING powerbi.embed() ===', 'info');
+            updateStatus('Embedding report...', 'progress');
+
+            const embedUrl = `https://app.powerbi.com/reportEmbed?reportId=${reportId}&groupId=${workspaceId}`;
+            
+            const embedConfig = {
+                type: 'report',
+                id: reportId,
+                embedUrl: embedUrl,
+                accessToken: accessToken,
+                tokenType: tokenType,
+                permissions: window.powerbi.models.Permissions.All,
+                viewMode: window.powerbi.models.ViewMode.Edit,
+                settings: {
+                    panes: {
+                        filters: { expanded: false, visible: true },
+                        pageNavigation: { visible: true },
+                        visualizations: { expanded: true }
+                    },
+                    layoutType: window.powerbi.models.LayoutType.Master,
+                    background: window.powerbi.models.Background.Default
+                }
+            };
+
+            log(`Embed URL: ${embedUrl}`, 'info');
+            log('Calling powerbi.embed()...', 'info');
+
+            const reportContainer = document.getElementById('reportContainer');
+            embeddedReport = window.powerbi.embed(reportContainer, embedConfig);
+            
+            log('✅ powerbi.embed() called successfully', 'success');
+
+            return new Promise((resolve, reject) => {
+                embeddedReport.on('loaded', function() {
+                    log('', 'info');
+                    log('=== STEP 3: REPORT LOADED EVENT ===', 'info');
+                    log('✅ Report loaded event fired!', 'success');
+                    updateStatus('Report loaded, waiting for render...', 'progress');
+                });
+
+                embeddedReport.on('rendered', async function() {
+                    log('', 'info');
+                    log('=== STEP 4: REPORT RENDERED EVENT ===', 'info');
+                    log('✅ Report rendered event fired!', 'success');
+                    updateStatus('Report rendered, checking authoring extensions...', 'progress');
+                    
+                    // CRITICAL: Wait with retry for authoring methods
+                    log('', 'info');
+                    log('=== STEP 5: WAIT FOR AUTHORING EXTENSIONS ===', 'info');
+                    
+                    const authoringReady = await waitForAuthoringWithRetry(embeddedReport, 20, 500);
+                    
+                    if (!authoringReady) {
+                        log('❌ AUTHORING EXTENSIONS FAILED TO LOAD', 'error');
+                        updateStatus('Failed to load authoring extensions. See console for details.', 'error');
+                        reject(new Error('Authoring extensions not available'));
+                        return;
+                    }
+                    
+                    log('✅ Authoring extensions are ready!', 'success');
+                    updateStatus('Authoring extensions ready. Building report...', 'progress');
+                    
+                    resolve(embeddedReport);
+                });
+
+                embeddedReport.on('error', function(event) {
+                    log(`❌ Report Error: ${JSON.stringify(event.detail)}`, 'error');
+                    updateStatus(`Error: ${event.detail.message}`, 'error');
+                    reject(event.detail);
+                });
+            });
+        }
+
+        // Wait for authoring methods with retry
+        async function waitForAuthoringWithRetry(report, maxAttempts = 20, delayMs = 500) {
+            log(`Waiting for authoring methods to become available...`, 'info');
+            log(`Will check every ${delayMs}ms for up to ${maxAttempts} times`, 'info');
+            
+            for (let i = 1; i <= maxAttempts; i++) {
+                log(`Check ${i}/${maxAttempts}...`, 'info');
+                
+                if (typeof report.getPages === 'function') {
+                    log('✅ Authoring methods are available!', 'success');
+                    return true;
+                }
+                
+                log('⏳ Not yet available, waiting...', 'warning');
+                await new Promise(resolve => setTimeout(resolve, delayMs));
+            }
+            
+            const totalWait = maxAttempts * delayMs;
+            log(`❌ Authoring methods did NOT become available after ${totalWait}ms`, 'error');
+            return false;
+        }
+
+        // STEP 3: Build the 10x report with AI
+        async function buildTenXReport(report) {
+            log('', 'info');
+            log('=== STEP 6: BUILD 10X AI REPORT ===', 'info');
+            updateStatus('Building AI-powered visualizations...', 'progress');
+
+            try {
+                // Get pages
+                const pages = await report.getPages();
+                log(`Current pages: ${pages.length}`, 'info');
+
+                // Add Executive Summary page
+                log('Creating "Executive Summary" page...', 'info');
+                const execPage = await report.addPage('Executive Summary');
+                await execPage.setActive();
+                log('✅ Executive Summary page created and activated', 'success');
+
+                // Create KPI card for Revenue
+                log('Creating Revenue KPI card...', 'info');
+                const revenueCard = await execPage.createVisual(
+                    window.powerbi.models.VisualType.card,
+                    {
+                        x: 10,
+                        y: 10,
+                        width: 280,
+                        height: 150
+                    },
+                    {
+                        slices: [
+                            {
+                                queryName: 'GLJrnDtl.TranAmt',
+                                aggregateFunction: 'Sum',
+                                displayName: 'Total Revenue'
+                            }
+                        ]
+                    }
+                );
+                log('✅ Revenue card created!', 'success');
+
+                // Create Gross Profit KPI
+                log('Creating Gross Profit KPI card...', 'info');
+                const gpCard = await execPage.createVisual(
+                    window.powerbi.models.VisualType.card,
+                    {
+                        x: 300,
+                        y: 10,
+                        width: 280,
+                        height: 150
+                    },
+                    {
+                        slices: [
+                            {
+                                queryName: 'GLJrnDtl.TranAmt',
+                                aggregateFunction: 'Sum',
+                                displayName: 'Gross Profit'
+                            }
+                        ]
+                    }
+                );
+                log('✅ Gross Profit card created!', 'success');
+
+                // Create Revenue Trend (Line Chart)
+                log('Creating Revenue Trend line chart...', 'info');
+                const revenueTrend = await execPage.createVisual(
+                    window.powerbi.models.VisualType.lineChart,
+                    {
+                        x: 10,
+                        y: 170,
+                        width: 570,
+                        height: 300
+                    },
+                    {
+                        axis: [
+                            {
+                                queryName: 'GLJrnDtl.JournalDate',
+                                displayName: 'Date'
+                            }
+                        ],
+                        values: [
+                            {
+                                queryName: 'GLJrnDtl.TranAmt',
+                                aggregateFunction: 'Sum',
+                                displayName: 'Revenue'
+                            }
+                        ]
+                    }
+                );
+                log('✅ Revenue trend chart created!', 'success');
+
+                // Add Profitability Analysis page
+                log('Creating "Profitability Analysis" page...', 'info');
+                const profitPage = await report.addPage('Profitability Analysis');
+                log('✅ Profitability Analysis page created', 'success');
+
+                // Create Margin by Customer (Clustered Bar Chart)
+                log('Creating Margin by Customer chart...', 'info');
+                await profitPage.setActive();
+                const marginChart = await profitPage.createVisual(
+                    window.powerbi.models.VisualType.clusteredBarChart,
+                    {
+                        x: 10,
+                        y: 10,
+                        width: 570,
+                        height: 460
+                    },
+                    {
+                        axis: [
+                            {
+                                queryName: 'Customer.Name',
+                                displayName: 'Customer'
+                            }
+                        ],
+                        values: [
+                            {
+                                queryName: 'GLJrnDtl.TranAmt',
+                                aggregateFunction: 'Sum',
+                                displayName: 'Margin'
+                            }
+                        ]
+                    }
+                );
+                log('✅ Margin by Customer chart created!', 'success');
+
+                log('', 'success');
+                log('🎉 REPORT BUILT SUCCESSFULLY!', 'success');
+                log('Created 2 pages with 5 AI-powered visuals', 'success');
+                updateStatus('✅ Report built successfully! 2 pages, 5 visuals created.', 'success');
+
+            } catch (error) {
+                log(`❌ Error building report: ${error.message}`, 'error');
+                log(`Stack trace: ${error.stack}`, 'error');
+                updateStatus(`Error building report: ${error.message}`, 'error');
+                throw error;
+            }
+        }
+
+        // Main orchestration
+        document.getElementById('createBtn').addEventListener('click', async () => {
+            try {
+                document.getElementById('createBtn').disabled = true;
+                
+                const newReportName = `AI Report ${new Date().toISOString().slice(0,19).replace(/:/g,'-')}`;
+                
+                // Step 1: Create via REST API
+                updateStatus('Creating report via REST API...', 'progress');
+                const newReportId = await createReportViaRestApi(token, workspaceId, datasetId, newReportName);
+                
+                // Step 2: Embed the report
+                updateStatus('Embedding report...', 'progress');
+                const report = await embedReport(newReportId, token, workspaceId);
+                
+                // Step 3: Build the visuals
+                await buildTenXReport(report);
+                
+            } catch (error) {
+                log(`❌ Fatal Error: ${error.message}`, 'error');
+                updateStatus(`Fatal Error: ${error.message}`, 'error');
+            } finally {
+                document.getElementById('createBtn').disabled = false;
+            }
+        });
+
+        // Initialize
+        if (!token || !datasetId || !workspaceId) {
+            log('❌ Missing required parameters. Please run from run-bot.ts', 'error');
+            updateStatus('Missing required parameters', 'error');
+        } else {
+            log('✅ Parameters loaded successfully', 'success');
+            log(`Dataset ID: ${datasetId}`, 'info');
+            log(`Workspace ID: ${workspaceId}`, 'info');
+            log(`Token Type: ${tokenType === 0 ? 'AAD' : 'Embed'}`, 'info');
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,66 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Build outputs
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+
+# Cache
+.cache/
+*.cache
+__pycache__/
+*.pyc
+.turbo/
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Testing
+coverage/
+.nyc_output/
+
+# OS files
+Thumbs.db
+Desktop.ini
+
+# Power BI temp files
+*.pbix.tmp
+powerbi-chrome-profile/
+
+# Large generated files
+generated_videos/*.mp4
+video_assets/
+*.mp4
+*.zip
+
+# Large archives and videos in subfolders
+bookingzone/*.zip
+hospitality_suite/erp-frontend/public/videos/
+
+# Misc
+*.local
+.vercel
+.netlify

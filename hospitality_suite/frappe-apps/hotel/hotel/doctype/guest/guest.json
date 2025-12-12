@@ -1,0 +1,285 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:GUEST-{YYYY}-{###}",
+ "creation": "2025-11-18 14:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "guest_id",
+  "first_name",
+  "last_name",
+  "email",
+  "phone",
+  "col_break_1",
+  "date_of_birth",
+  "nationality",
+  "id_type",
+  "id_number",
+  "section_break_address",
+  "address_line_1",
+  "address_line_2",
+  "city",
+  "state",
+  "col_break_address",
+  "zip_code",
+  "country",
+  "section_break_loyalty",
+  "loyalty_tier",
+  "loyalty_points",
+  "vip",
+  "col_break_loyalty",
+  "lifetime_value",
+  "total_stays",
+  "total_nights",
+  "section_break_preferences",
+  "room_preferences",
+  "dietary_restrictions",
+  "col_break_prefs",
+  "special_needs",
+  "do_not_disturb_default",
+  "section_break_notes",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "guest_id",
+   "fieldtype": "Data",
+   "label": "Guest ID",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "first_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "First Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "last_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Last Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "unique": 1
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Phone",
+   "label": "Phone"
+  },
+  {
+   "fieldname": "col_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "date_of_birth",
+   "fieldtype": "Date",
+   "label": "Date of Birth"
+  },
+  {
+   "fieldname": "nationality",
+   "fieldtype": "Data",
+   "label": "Nationality"
+  },
+  {
+   "fieldname": "id_type",
+   "fieldtype": "Select",
+   "label": "ID Type",
+   "options": "Passport\nDriver License\nNational ID\nOther"
+  },
+  {
+   "fieldname": "id_number",
+   "fieldtype": "Data",
+   "label": "ID Number"
+  },
+  {
+   "fieldname": "section_break_address",
+   "fieldtype": "Section Break",
+   "label": "Address"
+  },
+  {
+   "fieldname": "address_line_1",
+   "fieldtype": "Data",
+   "label": "Address Line 1"
+  },
+  {
+   "fieldname": "address_line_2",
+   "fieldtype": "Data",
+   "label": "Address Line 2"
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City"
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Data",
+   "label": "State"
+  },
+  {
+   "fieldname": "col_break_address",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "zip_code",
+   "fieldtype": "Data",
+   "label": "ZIP Code"
+  },
+  {
+   "default": "USA",
+   "fieldname": "country",
+   "fieldtype": "Data",
+   "label": "Country"
+  },
+  {
+   "fieldname": "section_break_loyalty",
+   "fieldtype": "Section Break",
+   "label": "Loyalty & Stats"
+  },
+  {
+   "default": "None",
+   "fieldname": "loyalty_tier",
+   "fieldtype": "Select",
+   "label": "Loyalty Tier",
+   "options": "None\nSilver\nGold\nPlatinum\nDiamond"
+  },
+  {
+   "default": "0",
+   "fieldname": "loyalty_points",
+   "fieldtype": "Int",
+   "label": "Loyalty Points"
+  },
+  {
+   "default": "0",
+   "fieldname": "vip",
+   "fieldtype": "Check",
+   "label": "VIP"
+  },
+  {
+   "fieldname": "col_break_loyalty",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "lifetime_value",
+   "fieldtype": "Currency",
+   "label": "Lifetime Value",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "total_stays",
+   "fieldtype": "Int",
+   "label": "Total Stays",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "total_nights",
+   "fieldtype": "Int",
+   "label": "Total Nights",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_preferences",
+   "fieldtype": "Section Break",
+   "label": "Preferences"
+  },
+  {
+   "fieldname": "room_preferences",
+   "fieldtype": "Text",
+   "label": "Room Preferences"
+  },
+  {
+   "fieldname": "dietary_restrictions",
+   "fieldtype": "Text",
+   "label": "Dietary Restrictions"
+  },
+  {
+   "fieldname": "col_break_prefs",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "special_needs",
+   "fieldtype": "Text",
+   "label": "Special Needs"
+  },
+  {
+   "default": "0",
+   "fieldname": "do_not_disturb_default",
+   "fieldtype": "Check",
+   "label": "Do Not Disturb (Default)"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_notes",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-11-18 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hotel",
+ "name": "Guest",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hotel Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Front Desk Agent",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "first_name",
+ "track_changes": 1
+}
+

@@ -1,0 +1,73 @@
+{
+  "name": "Entertainment Professional",
+  "dataColors": [
+    "#0078D4",
+    "#107C10",
+    "#FFB900",
+    "#D13438",
+    "#00B7C3",
+    "#8764B8",
+    "#E3008C",
+    "#FF8C00",
+    "#00CC6A",
+    "#8E562E"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#252423",
+  "tableAccent": "#0078D4",
+  "good": "#107C10",
+  "neutral": "#FFB900",
+  "bad": "#D13438",
+  "maximum": "#107C10",
+  "center": "#FFB900",
+  "minimum": "#D13438",
+  "null": "#C8C6C4",
+  "textClasses": {
+    "callout": {
+      "fontSize": 45,
+      "fontFace": "Segoe UI",
+      "color": "#252423"
+    },
+    "title": {
+      "fontSize": 18,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#252423"
+    },
+    "header": {
+      "fontSize": 14,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#605E5C"
+    },
+    "label": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI",
+      "color": "#605E5C"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            }
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E1DFDD"
+              }
+            },
+            "radius": 4
+          }
+        ]
+      }
+    }
+  }
+}

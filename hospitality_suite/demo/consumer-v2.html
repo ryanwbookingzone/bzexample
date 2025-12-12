@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+	<title>BookingZone - Discover Experiences</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif;
+			background: #000;
+			color: white;
+			overflow-x: hidden;
+			-webkit-font-smoothing: antialiased;
+		}
+
+		/* Top Navigation Bar */
+		.top-nav {
+			position: fixed;
+			top: 0;
+			left: 0;
+			right: 0;
+			height: 60px;
+			background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.7) 70%, rgba(0,0,0,0) 100%);
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			padding: 0 20px;
+			z-index: 1000;
+			backdrop-filter: blur(10px);
+		}
+
+		.logo {
+			font-size: 24px;
+			font-weight: 800;
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			letter-spacing: -0.5px;
+		}
+
+		.search-bar {
+			flex: 1;
+			max-width: 500px;
+			margin: 0 20px;
+			position: relative;
+		}
+
+		.search-input {
+			width: 100%;
+			height: 40px;
+			background: rgba(255,255,255,0.1);
+			border: 1px solid rgba(255,255,255,0.2);
+			border-radius: 20px;
+			padding: 0 45px 0 45px;
+			color: white;
+			font-size: 14px;
+			outline: none;
+			transition: all 0.3s;
+		}
+
+		.search-input:focus {
+			background: rgba(255,255,255,0.15);
+			border-color: rgba(255,255,255,0.3);
+		}
+
+		.search-input::placeholder {
+			color: rgba(255,255,255,0.5);
+		}
+
+		.search-icon, .voice-icon {
+			position: absolute;
+			top: 50%;
+			transform: translateY(-50%);
+			cursor: pointer;
+			font-size: 18px;
+			opacity: 0.7;
+			transition: opacity 0.3s;
+		}
+
+		.search-icon {
+			left: 15px;
+		}
+
+		.voice-icon {
+			right: 15px;
+		}
+
+		.voice-icon:hover {
+			opacity: 1;
+		}
+
+		.nav-icons {
+			display: flex;
+			gap: 20px;
+			align-items: center;
+		}
+
+		.nav-icon {
+			font-size: 24px;
+			cursor: pointer;
+			opacity: 0.8;
+			transition: opacity 0.3s;
+		}
+
+		.nav-icon:hover {
+			opacity: 1;
+		}
+
+		/* Category Tabs */
+		.category-tabs {
+			position: fixed;
+			top: 60px;
+			left: 0;
+			right: 0;
+			height: 50px;
+			background: rgba(0,0,0,0.8);
+			backdrop-filter: blur(10px);
+			display: flex;
+			gap: 15px;
+			padding: 0 20px;
+			overflow-x: auto;
+			overflow-y: hidden;
+			z-index: 999;
+			border-bottom: 1px solid rgba(255,255,255,0.1);
+			scrollbar-width: none;
+			-ms-overflow-style: none;
+		}
+
+		.category-tabs::-webkit-scrollbar {
+			display: none;
+		}
+
+		.category-tab {
+			flex-shrink: 0;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			padding: 0 16px;
+			height: 100%;
+			font-size: 14px;
+			font-weight: 600;
+			color: rgba(255,255,255,0.6);
+			cursor: pointer;
+			transition: all 0.3s;
+			border-bottom: 3px solid transparent;
+			white-space: nowrap;
+		}
+
+		.category-tab.active {
+			color: white;
+			border-bottom-color: #667eea;
+		}
+
+		.category-tab:hover {
+			color: white;
+		}
+
+		/* Video Feed Container */
+		.feed-container {
+			margin-top: 110px;
+			padding: 20px;
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+			gap: 20px;
+			max-width: 1600px;
+			margin-left: auto;
+			margin-right: auto;
+		}
+
+		/* Video Card */
+		.video-card {
+			position: relative;
+			aspect-ratio: 9/16;
+			border-radius: 16px;
+			overflow: hidden;
+			cursor: pointer;
+			background: #1a1a1a;
+			transition: transform 0.3s, box-shadow 0.3s;
+		}
+
+		.video-card:hover {
+			transform: translateY(-4px);
+			box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+		}
+
+		.video-card video {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+
+		.video-overlay {
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(180deg, 
+				rgba(0,0,0,0) 0%, 
+				rgba(0,0,0,0) 40%, 
+				rgba(0,0,0,0.7) 80%, 
+				rgba(0,0,0,0.95) 100%);
+			padding: 20px;
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-end;
+			pointer-events: none;
+		}
+
+		.video-overlay > * {
+			pointer-events: auto;
+		}
+
+		/* FOMO Badges */
+		.fomo-badges {
+			position: absolute;
+			top: 16px;
+			left: 16px;
+			right: 16px;
+			display: flex;
+			gap: 8px;
+			flex-wrap: wrap;
+		}
+
+		.fomo-badge {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+			background: rgba(0,0,0,0.8);
+			backdrop-filter: blur(10px);
+			padding: 6px 12px;
+			border-radius: 20px;
+			font-size: 12px;
+			font-weight: 600;
+			border: 1px solid rgba(255,255,255,0.2);
+		}
+
+		.fomo-badge.trending {
+			background: rgba(255, 68, 68, 0.9);
+			border-color: rgba(255, 68, 68, 0.5);
+		}
+
+		.fomo-badge.limited {
+			background: rgba(255, 159, 28, 0.9);
+			border-color: rgba(255, 159, 28, 0.5);
+		}
+
+		.fomo-badge.hot {
+			background: rgba(239, 68, 68, 0.9);
+			border-color: rgba(239, 68, 68, 0.5);
+			animation: pulse 2s infinite;
+		}
+
+		@keyframes pulse {
+			0%, 100% { opacity: 1; }
+			50% { opacity: 0.7; }
+		}
+
+		/* Video Controls */
+		.video-controls {
+			position: absolute;
+			top: 16px;
+			right: 16px;
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+		}
+
+		.video-control-btn {
+			width: 44px;
+			height: 44px;
+			border-radius: 50%;
+			background: rgba(0,0,0,0.6);
+			backdrop-filter: blur(10px);
+			border: 1px solid rgba(255,255,255,0.2);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			cursor: pointer;
+			transition: all 0.3s;
+			font-size: 20px;
+		}
+
+		.video-control-btn:hover {
+			background: rgba(0,0,0,0.8);
+			transform: scale(1.1);
+		}
+
+		.video-control-btn .count {
+			position: absolute;
+			bottom: -8px;
+			font-size: 11px;
+			font-weight: 600;
+			background: rgba(0,0,0,0.9);
+			padding: 2px 6px;
+			border-radius: 10px;
+		}
+
+		/* Video Info */
+		.video-info {
+			margin-bottom: 12px;
+		}
+
+		.venue-name {
+			font-size: 18px;
+			font-weight: 700;
+			margin-bottom: 4px;
+		}
+
+		.video-title {
+			font-size: 14px;
+			color: rgba(255,255,255,0.8);
+			margin-bottom: 8px;
+			line-height: 1.4;
+		}
+
+		.video-meta {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			flex-wrap: wrap;
+		}
+
+		.rating {
+			display: flex;
+			align-items: center;
+			gap: 4px;
+			font-size: 13px;
+			font-weight: 600;
+		}
+
+		.rating .star {
+			color: #fbbf24;
+		}
+
+		.meta-item {
+			display: flex;
+			align-items: center;
+			gap: 4px;
+			font-size: 13px;
+			color: rgba(255,255,255,0.7);
+		}
+
+		/* Price and Book Button */
+		.price-book-row {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+		}
+
+		.price-info {
+			display: flex;
+			flex-direction: column;
+			gap: 2px;
+		}
+
+		.price {
+			font-size: 24px;
+			font-weight: 800;
+			color: #10b981;
+		}
+
+		.price-detail {
+			font-size: 12px;
+			color: rgba(255,255,255,0.6);
+		}
+
+		.book-btn {
+			flex-shrink: 0;
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			color: white;
+			border: none;
+			border-radius: 25px;
+			padding: 12px 28px;
+			font-size: 15px;
+			font-weight: 700;
+			cursor: pointer;
+			transition: all 0.3s;
+			box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+		}
+
+		.book-btn:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+		}
+
+		/* Quick Booking Modal */
+		.booking-modal {
+			position: fixed;
+			inset: 0;
+			background: rgba(0,0,0,0.9);
+			backdrop-filter: blur(10px);
+			z-index: 2000;
+			display: none;
+			align-items: center;
+			justify-content: center;
+			padding: 20px;
+		}
+
+		.booking-modal.active {
+			display: flex;
+		}
+
+		.booking-content {
+			background: #1a1a1a;
+			border-radius: 24px;
+			max-width: 500px;
+			width: 100%;
+			max-height: 90vh;
+			overflow-y: auto;
+			padding: 32px;
+			border: 1px solid rgba(255,255,255,0.1);
+		}
+
+		.modal-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 24px;
+		}
+
+		.modal-title {
+			font-size: 24px;
+			font-weight: 700;
+		}
+
+		.close-btn {
+			width: 36px;
+			height: 36px;
+			border-radius: 50%;
+			background: rgba(255,255,255,0.1);
+			border: none;
+			color: white;
+			font-size: 20px;
+			cursor: pointer;
+			transition: all 0.3s;
+		}
+
+		.close-btn:hover {
+			background: rgba(255,255,255,0.2);
+		}
+
+		.form-group {
+			margin-bottom: 24px;
+		}
+
+		.form-label {
+			display: block;
+			font-size: 14px;
+			font-weight: 600;
+			margin-bottom: 8px;
+			color: rgba(255,255,255,0.9);
+		}
+
+		.form-input, .form-select {
+			width: 100%;
+			height: 48px;
+			background: rgba(255,255,255,0.05);
+			border: 1px solid rgba(255,255,255,0.2);
+			border-radius: 12px;
+			padding: 0 16px;
+			color: white;
+			font-size: 15px;
+			outline: none;
+			transition: all 0.3s;
+		}
+
+		.form-input:focus, .form-select:focus {
+			background: rgba(255,255,255,0.08);
+			border-color: #667eea;
+		}
+
+		.time-slots {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 10px;
+		}
+
+		.time-slot {
+			padding: 12px;
+			background: rgba(255,255,255,0.05);
+			border: 1px solid rgba(255,255,255,0.2);
+			border-radius: 10px;
+			text-align: center;
+			cursor: pointer;
+			transition: all 0.3s;
+			font-size: 14px;
+			font-weight: 600;
+		}
+
+		.time-slot:hover, .time-slot.selected {
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			border-color: transparent;
+		}
+
+		.confirm-btn {
+			width: 100%;
+			height: 56px;
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			color: white;
+			border: none;
+			border-radius: 16px;
+			font-size: 16px;
+			font-weight: 700;
+			cursor: pointer;
+			transition: all 0.3s;
+			box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+		}
+
+		.confirm-btn:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 6px 25px rgba(102, 126, 234, 0.6);
+		}
+
+		/* Voice Listening State */
+		.voice-listening {
+			position: fixed;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			background: rgba(0,0,0,0.95);
+			backdrop-filter: blur(20px);
+			padding: 60px;
+			border-radius: 30px;
+			z-index: 3000;
+			display: none;
+			flex-direction: column;
+			align-items: center;
+			gap: 24px;
+			border: 2px solid rgba(102, 126, 234, 0.5);
+		}
+
+		.voice-listening.active {
+			display: flex;
+		}
+
+		.voice-pulse {
+			width: 100px;
+			height: 100px;
+			border-radius: 50%;
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 48px;
+			animation: voicePulse 1.5s infinite;
+		}
+
+		@keyframes voicePulse {
+			0%, 100% { transform: scale(1); opacity: 1; }
+			50% { transform: scale(1.1); opacity: 0.8; }
+		}
+
+		.voice-text {
+			font-size: 18px;
+			font-weight: 600;
+			text-align: center;
+			max-width: 300px;
+		}
+
+		/* Filters Panel */
+		.filters-panel {
+			position: fixed;
+			top: 0;
+			right: -400px;
+			width: 400px;
+			height: 100vh;
+			background: #1a1a1a;
+			border-left: 1px solid rgba(255,255,255,0.1);
+			z-index: 2000;
+			transition: right 0.3s;
+			overflow-y: auto;
+		}
+
+		.filters-panel.active {
+			right: 0;
+		}
+
+		.filters-content {
+			padding: 24px;
+		}
+
+		.filters-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 24px;
+			padding-bottom: 16px;
+			border-bottom: 1px solid rgba(255,255,255,0.1);
+		}
+
+		.filters-header h3 {
+			font-size: 22px;
+			font-weight: 700;
+		}
+
+		.close-filters {
+			width: 32px;
+			height: 32px;
+			border-radius: 50%;
+			background: rgba(255,255,255,0.1);
+			border: none;
+			color: white;
+			font-size: 18px;
+			cursor: pointer;
+			transition: all 0.3s;
+		}
+
+		.close-filters:hover {
+			background: rgba(255,255,255,0.2);
+		}
+
+		.filter-group {
+			margin-bottom: 24px;
+		}
+
+		.filter-group label {
+			display: block;
+			font-size: 14px;
+			font-weight: 600;
+			margin-bottom: 12px;
+			color: rgba(255,255,255,0.9);
+		}
+
+		.filter-select {
+			width: 100%;
+			height: 44px;
+			background: rgba(255,255,255,0.05);
+			border: 1px solid rgba(255,255,255,0.2);
+			border-radius: 10px;
+			padding: 0 12px;
+			color: white;
+			font-size: 14px;
+			outline: none;
+			cursor: pointer;
+			transition: all 0.3s;
+		}
+
+		.filter-select:focus {
+			background: rgba(255,255,255,0.08);
+			border-color: #667eea;
+		}
+
+		.price-range {
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+		}
+
+		.price-range input[type="range"] {
+			width: 100%;
+			height: 6px;
+			background: rgba(255,255,255,0.1);
+			border-radius: 3px;
+			outline: none;
+			-webkit-appearance: none;
+		}
+
+		.price-range input[type="range"]::-webkit-slider-thumb {
+			-webkit-appearance: none;
+			appearance: none;
+			width: 18px;
+			height: 18px;
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			border-radius: 50%;
+			cursor: pointer;
+		}
+
+		.price-range input[type="range"]::-moz-range-thumb {
+			width: 18px;
+			height: 18px;
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			border-radius: 50%;
+			cursor: pointer;
+			border: none;
+		}
+
+		.price-labels {
+			display: flex;
+			justify-content: space-between;
+			font-size: 14px;
+			font-weight: 600;
+			color: rgba(255,255,255,0.8);
+		}
+
+		.apply-filters {
+			width: 100%;
+			height: 48px;
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			color: white;
+			border: none;
+			border-radius: 12px;
+			font-size: 15px;
+			font-weight: 700;
+			cursor: pointer;
+			transition: all 0.3s;
+			margin-top: 8px;
+		}
+
+		.apply-filters:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+		}
+
+		/* Responsive Design */
+		@media (max-width: 768px) {
+			.feed-container {
+				grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+				gap: 15px;
+				padding: 15px;
+			}
+
+			.search-bar {
+				display: none;
+			}
+
+			.category-tabs {
+				gap: 10px;
+				padding: 0 15px;
+			}
+
+			.video-card {
+				aspect-ratio: 9/14;
+			}
+
+			.filters-panel {
+				width: 100%;
+				right: -100%;
+			}
+		}
+
+		/* Loading Skeleton */
+		.skeleton {
+			background: linear-gradient(90deg, #1a1a1a 25%, #2a2a2a 50%, #1a1a1a 75%);
+			background-size: 200% 100%;
+			animation: loading 1.5s infinite;
+		}
+
+		@keyframes loading {
+			0% { background-position: 200% 0; }
+			100% { background-position: -200% 0; }
+		}
+	</style>
+</head>
+<body>
+	<!-- Top Navigation -->
+	<div class="top-nav">
+		<div class="logo">BookingZone</div>
+		<div class="search-bar">
+			<span class="search-icon">🔍</span>
+			<input type="text" class="search-input" id="searchInput" placeholder="Search experiences, venues, activities...">
+			<span class="voice-icon" id="voiceSearchBtn">🎤</span>
+		</div>
+		<div class="nav-icons">
+			<div class="nav-icon" title="Notifications">🔔</div>
+			<div class="nav-icon" title="Favorites">❤️</div>
+			<div class="nav-icon" title="Profile">👤</div>
+		</div>
+	</div>
+
+	<!-- Category Tabs -->
+	<div class="category-tabs" id="categoryTabs">
+		<div class="category-tab active" data-category="all">🔥 For You</div>
+		<div class="category-tab" data-category="bowling">🎳 Bowling</div>
+		<div class="category-tab" data-category="dining">🍽️ Dining</div>
+		<div class="category-tab" data-category="escape">🔓 Escape Rooms</div>
+		<div class="category-tab" data-category="arcade">🕹️ Arcade</div>
+		<div class="category-tab" data-category="cinema">🎬 Cinema</div>
+		<div class="category-tab" data-category="spa">💆 Spa & Wellness</div>
+		<div class="category-tab" data-category="events">🎉 Events</div>
+		<div class="category-tab" data-category="packages">🎁 Packages</div>
+		<div class="category-tab" id="filterBtn">⚙️ Filters</div>
+	</div>
+
+	<!-- Filters Panel -->
+	<div class="filters-panel" id="filtersPanel">
+		<div class="filters-content">
+			<div class="filters-header">
+				<h3>Filters</h3>
+				<button class="close-filters" id="closeFilters">✕</button>
+			</div>
+			<div class="filter-group">
+				<label>Price Range</label>
+				<div class="price-range">
+					<input type="range" id="priceMin" min="0" max="200" value="0" step="10">
+					<input type="range" id="priceMax" min="0" max="200" value="200" step="10">
+					<div class="price-labels">
+						<span>$<span id="priceMinLabel">0</span></span>
+						<span>$<span id="priceMaxLabel">200</span>+</span>
+					</div>
+				</div>
+			</div>
+			<div class="filter-group">
+				<label>Distance</label>
+				<select id="distanceFilter" class="filter-select">
+					<option value="all">Any distance</option>
+					<option value="1">Within 1 mile</option>
+					<option value="3">Within 3 miles</option>
+					<option value="5">Within 5 miles</option>
+					<option value="10">Within 10 miles</option>
+				</select>
+			</div>
+			<div class="filter-group">
+				<label>Rating</label>
+				<select id="ratingFilter" class="filter-select">
+					<option value="0">Any rating</option>
+					<option value="4.5">4.5★ and above</option>
+					<option value="4.0">4.0★ and above</option>
+					<option value="3.5">3.5★ and above</option>
+				</select>
+			</div>
+			<div class="filter-group">
+				<label>Availability</label>
+				<select id="availabilityFilter" class="filter-select">
+					<option value="all">Anytime</option>
+					<option value="today">Available today</option>
+					<option value="weekend">This weekend</option>
+					<option value="evening">Evening slots</option>
+				</select>
+			</div>
+			<div class="filter-group">
+				<label>Sort By</label>
+				<select id="sortFilter" class="filter-select">
+					<option value="trending">Trending</option>
+					<option value="nearby">Nearest</option>
+					<option value="price-low">Price: Low to High</option>
+					<option value="price-high">Price: High to Low</option>
+					<option value="rating">Highest Rated</option>
+					<option value="popular">Most Popular</option>
+				</select>
+			</div>
+			<button class="apply-filters" id="applyFilters">Apply Filters</button>
+		</div>
+	</div>
+
+	<!-- Video Feed -->
+	<div class="feed-container" id="feedContainer">
+		<!-- Videos will be dynamically inserted here -->
+	</div>
+
+	<!-- Quick Booking Modal -->
+	<div class="booking-modal" id="bookingModal">
+		<div class="booking-content">
+			<div class="modal-header">
+				<div class="modal-title">Quick Book</div>
+				<button class="close-btn" id="closeModal">✕</button>
+			</div>
+			<form id="bookingForm">
+				<div class="form-group">
+					<label class="form-label">Select Date</label>
+					<input type="date" class="form-input" id="bookingDate" required>
+				</div>
+				<div class="form-group">
+					<label class="form-label">Select Time</label>
+					<div class="time-slots" id="timeSlots">
+						<div class="time-slot" data-time="10:00">10:00 AM</div>
+						<div class="time-slot" data-time="12:00">12:00 PM</div>
+						<div class="time-slot" data-time="14:00">2:00 PM</div>
+						<div class="time-slot" data-time="16:00">4:00 PM</div>
+						<div class="time-slot" data-time="18:00">6:00 PM</div>
+						<div class="time-slot" data-time="20:00">8:00 PM</div>
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="form-label">Party Size</label>
+					<select class="form-select" id="partySize" required>
+						<option value="">Select party size</option>
+						<option value="1">1 person</option>
+						<option value="2">2 people</option>
+						<option value="3-4">3-4 people</option>
+						<option value="5-8">5-8 people</option>
+						<option value="8+">8+ people</option>
+					</select>
+				</div>
+				<div class="form-group">
+					<label class="form-label">Contact Phone</label>
+					<input type="tel" class="form-input" id="phone" placeholder="(555) 123-4567" required>
+				</div>
+				<button type="submit" class="confirm-btn">Confirm Booking</button>
+			</form>
+		</div>
+	</div>
+
+	<!-- Voice Listening State -->
+	<div class="voice-listening" id="voiceListening">
+		<div class="voice-pulse">🎤</div>
+		<div class="voice-text">Listening... Try saying "Book bowling for tomorrow"</div>
+	</div>
+
+	<script>
+		// Sample Data - In production, this would come from API
+		const experiences = [
+			{
+				id: 1,
+				category: 'bowling',
+				venue: 'Strike Zone',
+				title: 'Cosmic Bowling Night - Glow in the Dark Fun!',
+				video: 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+				price: 35,
+				priceDetail: 'per lane/hour',
+				rating: 4.8,
+				reviews: 342,
+				distance: '2.3 mi',
+				badges: ['trending', 'hot'],
+				badgeTexts: ['🔥 Trending', '⚡ 12 spots left'],
+				views: 2847,
+				likes: 489
+			},
+			{
+				id: 2,
+				category: 'dining',
+				venue: 'Sakura Sushi',
+				title: 'All-You-Can-Eat Premium Sushi Buffet',
+				video: 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+				price: 42,
+				priceDetail: 'per person',
+				rating: 4.9,
+				reviews: 567,
+				distance: '1.8 mi',
+				badges: ['limited'],
+				badgeTexts: ['⏰ Limited: 3 tables left'],
+				views: 4521,
+				likes: 892
+			},
+			{
+				id: 3,
+				category: 'escape',
+				venue: 'Mystery Manor',
+				title: 'Haunted Mansion Escape Challenge - 60 Minutes',
+				video: 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
+				price: 28,
+				priceDetail: 'per person',
+				rating: 4.7,
+				reviews: 234,
+				distance: '3.5 mi',
+				badges: ['hot'],
+				badgeTexts: ['🔥 4.7★ Rated'],
+				views: 1923,
+				likes: 345
+			},
+			{
+				id: 4,
+				category: 'arcade',
+				venue: 'GameVerse',
+				title: 'VR Gaming Experience + Unlimited Arcade',
+				video: 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',
+				price: 25,
+				priceDetail: 'per hour',
+				rating: 4.6,
+				reviews: 445,
+				distance: '1.2 mi',
+				badges: ['trending'],
+				badgeTexts: ['🔥 New VR Games'],
+				views: 3124,
+				likes: 567
+			},
+			{
+				id: 5,
+				category: 'cinema',
+				venue: 'Luxury Cinema',
+				title: 'Private Theater Room with Recliner Seats',
+				video: 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4',
+				price: 18,
+				priceDetail: 'per person',
+				rating: 4.9,
+				reviews: 678,
+				distance: '2.7 mi',
+				badges: ['limited', 'trending'],
+				badgeTexts: ['⏰ 5 seats left', '🍿 Free Popcorn'],
+				views: 5234,
+				likes: 1023
+			},
+			{
+				id: 6,
+				category: 'spa',
+				venue: 'Zen Sanctuary',
+				title: 'Couples Massage + Hot Stone Therapy',
+				video: 'https://storage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
+				price: 120,
+				priceDetail: 'per couple',
+				rating: 5.0,
+				reviews: 289,
+				distance: '4.1 mi',
+				badges: ['hot'],
+				badgeTexts: ['⭐ Top Rated'],
+				views: 2456,
+				likes: 678
+			}
+		];
+
+		// State
+		let currentCategory = 'all';
+		let currentBooking = null;
+		let filters = {
+			priceMin: 0,
+			priceMax: 200,
+			distance: 'all',
+			rating: 0,
+			availability: 'all',
+			sortBy: 'trending'
+		};
+
+		// Initialize
+		document.addEventListener('DOMContentLoaded', () => {
+			renderFeed();
+			setupEventListeners();
+			setupVoiceSearch();
+			
+			// Set default date to tomorrow
+			const tomorrow = new Date();
+			tomorrow.setDate(tomorrow.getDate() + 1);
+			document.getElementById('bookingDate').valueAsDate = tomorrow;
+		});
+
+		// Apply Filters
+		function applyFilters() {
+			filters.priceMin = parseInt(document.getElementById('priceMin').value);
+			filters.priceMax = parseInt(document.getElementById('priceMax').value);
+			filters.distance = document.getElementById('distanceFilter').value;
+			filters.rating = parseFloat(document.getElementById('ratingFilter').value);
+			filters.availability = document.getElementById('availabilityFilter').value;
+			filters.sortBy = document.getElementById('sortFilter').value;
+			
+			renderFeed();
+		}
+
+		// Filter and Sort Experiences
+		function filterExperiences(exps) {
+			let filtered = [...exps];
+
+			// Price filter
+			filtered = filtered.filter(exp => exp.price >= filters.priceMin && exp.price <= filters.priceMax);
+
+			// Rating filter
+			if (filters.rating > 0) {
+				filtered = filtered.filter(exp => exp.rating >= filters.rating);
+			}
+
+			// Distance filter
+			if (filters.distance !== 'all') {
+				const maxDistance = parseFloat(filters.distance);
+				filtered = filtered.filter(exp => {
+					const distance = parseFloat(exp.distance);
+					return distance <= maxDistance;
+				});
+			}
+
+			// Sort
+			switch (filters.sortBy) {
+				case 'nearby':
+					filtered.sort((a, b) => parseFloat(a.distance) - parseFloat(b.distance));
+					break;
+				case 'price-low':
+					filtered.sort((a, b) => a.price - b.price);
+					break;
+				case 'price-high':
+					filtered.sort((a, b) => b.price - a.price);
+					break;
+				case 'rating':
+					filtered.sort((a, b) => b.rating - a.rating);
+					break;
+				case 'popular':
+					filtered.sort((a, b) => b.views - a.views);
+					break;
+				case 'trending':
+				default:
+					filtered.sort((a, b) => b.likes - a.likes);
+					break;
+			}
+
+			return filtered;
+		}
+
+		// Render Video Feed
+		function renderFeed() {
+			const container = document.getElementById('feedContainer');
+			let filtered = currentCategory === 'all' 
+				? experiences 
+				: experiences.filter(exp => exp.category === currentCategory);
+
+			// Apply filters
+			filtered = filterExperiences(filtered);
+
+			if (filtered.length === 0) {
+				container.innerHTML = `
+					<div style="grid-column: 1/-1; text-align: center; padding: 60px 20px;">
+						<div style="font-size: 48px; margin-bottom: 16px;">😔</div>
+						<div style="font-size: 20px; font-weight: 600; margin-bottom: 8px;">No experiences found</div>
+						<div style="font-size: 14px; color: rgba(255,255,255,0.6);">Try adjusting your filters or search criteria</div>
+					</div>
+				`;
+				return;
+			}
+
+			container.innerHTML = filtered.map(exp => `
+				<div class="video-card" data-id="${exp.id}">
+					<video loop muted playsinline preload="metadata">
+						<source src="${exp.video}" type="video/mp4">
+					</video>
+
+					<div class="fomo-badges">
+						${exp.badgeTexts.map((text, i) => `
+							<div class="fomo-badge ${exp.badges[i]}">${text}</div>
+						`).join('')}
+					</div>
+
+					<div class="video-controls">
+						<div class="video-control-btn mute-btn">🔇</div>
+						<div class="video-control-btn">
+							❤️
+							<div class="count">${formatNumber(exp.likes)}</div>
+						</div>
+						<div class="video-control-btn">
+							👁️
+							<div class="count">${formatNumber(exp.views)}</div>
+						</div>
+						<div class="video-control-btn">🔗</div>
+					</div>
+
+					<div class="video-overlay">
+						<div class="video-info">
+							<div class="venue-name">${exp.venue}</div>
+							<div class="video-title">${exp.title}</div>
+							<div class="video-meta">
+								<div class="rating">
+									<span class="star">⭐</span>
+									${exp.rating}
+								</div>
+								<div class="meta-item">💬 ${exp.reviews} reviews</div>
+								<div class="meta-item">📍 ${exp.distance}</div>
+							</div>
+						</div>
+						<div class="price-book-row">
+							<div class="price-info">
+								<div class="price">$${exp.price}</div>
+								<div class="price-detail">${exp.priceDetail}</div>
+							</div>
+							<button class="book-btn" data-id="${exp.id}">Book Now</button>
+						</div>
+					</div>
+				</div>
+			`).join('');
+
+			// Setup video autoplay on scroll
+			setupVideoAutoplay();
+			setupBookButtons();
+			setupMuteButtons();
+		}
+
+		// Setup Event Listeners
+		function setupEventListeners() {
+			// Category tabs
+			document.querySelectorAll('.category-tab:not(#filterBtn)').forEach(tab => {
+				tab.addEventListener('click', () => {
+					document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+					tab.classList.add('active');
+					currentCategory = tab.dataset.category;
+					renderFeed();
+				});
+			});
+
+			// Filter button
+			document.getElementById('filterBtn').addEventListener('click', () => {
+				document.getElementById('filtersPanel').classList.add('active');
+			});
+
+			document.getElementById('closeFilters').addEventListener('click', () => {
+				document.getElementById('filtersPanel').classList.remove('active');
+			});
+
+			document.getElementById('applyFilters').addEventListener('click', () => {
+				applyFilters();
+				document.getElementById('filtersPanel').classList.remove('active');
+			});
+
+			// Price range sliders
+			document.getElementById('priceMin').addEventListener('input', (e) => {
+				document.getElementById('priceMinLabel').textContent = e.target.value;
+			});
+
+			document.getElementById('priceMax').addEventListener('input', (e) => {
+				document.getElementById('priceMaxLabel').textContent = e.target.value;
+			});
+
+			// Search
+			document.getElementById('searchInput').addEventListener('input', (e) => {
+				// In production, implement search functionality
+				console.log('Search:', e.target.value);
+			});
+
+			// Booking modal
+			document.getElementById('closeModal').addEventListener('click', closeBookingModal);
+			document.getElementById('bookingForm').addEventListener('submit', handleBooking);
+
+			// Time slots
+			document.querySelectorAll('.time-slot').forEach(slot => {
+				slot.addEventListener('click', () => {
+					document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+					slot.classList.add('selected');
+				});
+			});
+		}
+
+		// Setup Video Autoplay
+		function setupVideoAutoplay() {
+			const videos = document.querySelectorAll('.video-card video');
+			
+			const observer = new IntersectionObserver((entries) => {
+				entries.forEach(entry => {
+					if (entry.isIntersecting) {
+						entry.target.play();
+					} else {
+						entry.target.pause();
+					}
+				});
+			}, { threshold: 0.5 });
+
+			videos.forEach(video => observer.observe(video));
+		}
+
+		// Setup Book Buttons
+		function setupBookButtons() {
+			document.querySelectorAll('.book-btn').forEach(btn => {
+				btn.addEventListener('click', (e) => {
+					e.stopPropagation();
+					const id = parseInt(btn.dataset.id);
+					currentBooking = experiences.find(exp => exp.id === id);
+					openBookingModal();
+				});
+			});
+		}
+
+		// Setup Mute Buttons
+		function setupMuteButtons() {
+			document.querySelectorAll('.mute-btn').forEach(btn => {
+				btn.addEventListener('click', (e) => {
+					e.stopPropagation();
+					const video = btn.closest('.video-card').querySelector('video');
+					video.muted = !video.muted;
+					btn.textContent = video.muted ? '🔇' : '🔊';
+				});
+			});
+		}
+
+		// Open Booking Modal
+		function openBookingModal() {
+			document.getElementById('bookingModal').classList.add('active');
+			document.querySelector('.modal-title').textContent = `Book ${currentBooking.venue}`;
+		}
+
+		// Close Booking Modal
+		function closeBookingModal() {
+			document.getElementById('bookingModal').classList.remove('active');
+		}
+
+		// Handle Booking
+		function handleBooking(e) {
+			e.preventDefault();
+			
+			const date = document.getElementById('bookingDate').value;
+			const time = document.querySelector('.time-slot.selected')?.dataset.time;
+			const partySize = document.getElementById('partySize').value;
+			const phone = document.getElementById('phone').value;
+
+			if (!time) {
+				alert('Please select a time slot');
+				return;
+			}
+
+			// In production, send to API
+			console.log('Booking:', {
+				experience: currentBooking,
+				date,
+				time,
+				partySize,
+				phone
+			});
+
+			alert(`🎉 Booking confirmed!\n\n${currentBooking.venue}\n${date} at ${time}\nParty size: ${partySize}\n\nConfirmation sent to ${phone}`);
+			closeBookingModal();
+		}
+
+		// Voice Search Setup
+		function setupVoiceSearch() {
+			const voiceBtn = document.getElementById('voiceSearchBtn');
+			const voiceListening = document.getElementById('voiceListening');
+
+			voiceBtn.addEventListener('click', () => {
+				if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+					const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+					const recognition = new SpeechRecognition();
+					
+					recognition.continuous = false;
+					recognition.interimResults = false;
+					recognition.lang = 'en-US';
+
+					recognition.onstart = () => {
+						voiceListening.classList.add('active');
+					};
+
+					recognition.onresult = (event) => {
+						const transcript = event.results[0][0].transcript.toLowerCase();
+						console.log('Voice command:', transcript);
+						
+						// Process voice command
+						processVoiceCommand(transcript);
+					};
+
+					recognition.onerror = (event) => {
+						console.error('Speech recognition error:', event.error);
+						voiceListening.classList.remove('active');
+					};
+
+					recognition.onend = () => {
+						voiceListening.classList.remove('active');
+					};
+
+					recognition.start();
+				} else {
+					alert('Voice search is not supported in your browser. Please use Chrome, Edge, or Safari.');
+				}
+			});
+		}
+
+		// Process Voice Command
+		function processVoiceCommand(command) {
+			// Simple command processing
+			const categories = ['bowling', 'dining', 'escape', 'arcade', 'cinema', 'spa'];
+			
+			for (const cat of categories) {
+				if (command.includes(cat)) {
+					currentCategory = cat;
+					document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+					document.querySelector(`[data-category="${cat}"]`).classList.add('active');
+					renderFeed();
+					speak(`Showing ${cat} experiences`);
+					return;
+				}
+			}
+
+			if (command.includes('book') || command.includes('reserve')) {
+				// Open first experience
+				const firstExp = experiences[0];
+				currentBooking = firstExp;
+				openBookingModal();
+				speak(`Opening booking for ${firstExp.venue}`);
+			}
+		}
+
+		// Text to Speech
+		function speak(text) {
+			if ('speechSynthesis' in window) {
+				const utterance = new SpeechSynthesisUtterance(text);
+				utterance.rate = 1.1;
+				utterance.pitch = 1.0;
+				window.speechSynthesis.speak(utterance);
+			}
+		}
+
+		// Utility Functions
+		function formatNumber(num) {
+			if (num >= 1000) {
+				return (num / 1000).toFixed(1) + 'K';
+			}
+			return num.toString();
+		}
+	</script>
+</body>
+</html>
+

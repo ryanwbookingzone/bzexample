@@ -1,0 +1,189 @@
+{
+ "actions": [],
+ "creation": "2025-01-27 16:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "transaction_type",
+  "transaction_date",
+  "column_break_2",
+  "amount",
+  "balance_type",
+  "section_break_4",
+  "description",
+  "reference_doctype",
+  "reference_name",
+  "section_break_7",
+  "credit_balance_before",
+  "credit_balance_after",
+  "column_break_10",
+  "dollar_balance_before",
+  "dollar_balance_after",
+  "column_break_13",
+  "ticket_balance_before",
+  "ticket_balance_after",
+  "column_break_16",
+  "loyalty_points_before",
+  "loyalty_points_after",
+  "column_break_19",
+  "time_balance_before",
+  "time_balance_after"
+ ],
+ "fields": [
+  {
+   "fieldname": "transaction_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Transaction Type",
+   "options": "Load\nDeduct\nRefund\nTransfer\nExpiration\nReward\nRedemption",
+   "reqd": 1
+  },
+  {
+   "fieldname": "transaction_date",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Transaction Date",
+   "reqd": 1,
+   "default": "Now"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount",
+   "reqd": 1
+  },
+  {
+   "fieldname": "balance_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Balance Type",
+   "options": "Credits\nDollars\nTickets\nLoyalty Points\nTime (Minutes)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Transaction Details"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "Reference DocType",
+   "options": "DocType",
+   "description": "Link to source transaction (e.g., POS Order, Booking, Prize Redemption)"
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Reference Name",
+   "options": "reference_doctype"
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Balance Tracking"
+  },
+  {
+   "fieldname": "credit_balance_before",
+   "fieldtype": "Int",
+   "label": "Credit Balance (Before)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "credit_balance_after",
+   "fieldtype": "Int",
+   "label": "Credit Balance (After)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "dollar_balance_before",
+   "fieldtype": "Currency",
+   "label": "Dollar Balance (Before)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "dollar_balance_after",
+   "fieldtype": "Currency",
+   "label": "Dollar Balance (After)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_13",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ticket_balance_before",
+   "fieldtype": "Int",
+   "label": "Ticket Balance (Before)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ticket_balance_after",
+   "fieldtype": "Int",
+   "label": "Ticket Balance (After)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_16",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "loyalty_points_before",
+   "fieldtype": "Int",
+   "label": "Loyalty Points (Before)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "loyalty_points_after",
+   "fieldtype": "Int",
+   "label": "Loyalty Points (After)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_19",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "time_balance_before",
+   "fieldtype": "Int",
+   "label": "Time Balance (Before)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "time_balance_after",
+   "fieldtype": "Int",
+   "label": "Time Balance (After)",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-01-27 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Entertainment",
+ "name": "Game Card Transaction",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
+

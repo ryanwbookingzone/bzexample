@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Hospitality ONE Marketplace</title>
+	<link rel="stylesheet" href="/assets/hospitality_suite/css/marketplace.css">
+</head>
+<body>
+	<!-- Header -->
+	<header class="marketplace-header">
+		<div class="container">
+			<div class="header-content">
+				<div class="logo">
+					<h1>Hospitality ONE</h1>
+					<span class="marketplace-badge">Marketplace</span>
+				</div>
+				<nav class="header-nav">
+					<a href="#home">Home</a>
+					<a href="#hotels">Hotels</a>
+					<a href="#restaurants">Restaurants</a>
+					<a href="#entertainment">Entertainment</a>
+					<a href="#activities">Activities</a>
+					<a href="#deals">Deals</a>
+				</nav>
+				<div class="header-actions">
+					<button class="voice-search-btn" id="marketplace-voice-search">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+							<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+							<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+						</svg>
+					</button>
+					<input type="text" class="search-input" placeholder="Search hotels, restaurants, activities...">
+					<button class="cart-btn">
+						<span class="cart-icon">🛒</span>
+						<span class="cart-count">0</span>
+					</button>
+					<button class="user-btn">👤</button>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<!-- Hero Banner -->
+	<section class="hero-banner">
+		<div class="container">
+			<div class="banner-content">
+				<h2 class="banner-title">Discover Amazing Experiences</h2>
+				<p class="banner-subtitle">Hotels, Restaurants, Entertainment & More - All in One Place</p>
+				<div class="banner-search">
+					<input type="text" placeholder="Where do you want to go?" class="banner-search-input">
+					<input type="date" class="banner-date-input">
+					<input type="date" class="banner-date-input">
+					<button class="banner-search-btn">Search</button>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Category Tabs -->
+	<section class="category-tabs">
+		<div class="container">
+			<div class="tabs-scroll">
+				<button class="category-tab active" data-category="all">All</button>
+				<button class="category-tab" data-category="hotels">🏨 Hotels</button>
+				<button class="category-tab" data-category="restaurants">🍽️ Restaurants</button>
+				<button class="category-tab" data-category="entertainment">🎬 Entertainment</button>
+				<button class="category-tab" data-category="activities">🎯 Activities</button>
+				<button class="category-tab" data-category="spa">💆 Spa & Wellness</button>
+				<button class="category-tab" data-category="sports">⚽ Sports</button>
+				<button class="category-tab" data-category="tours">🚌 Tours</button>
+			</div>
+		</div>
+	</section>
+
+	<!-- Featured Deals -->
+	<section class="featured-deals">
+		<div class="container">
+			<h3 class="section-title">🔥 Hot Deals</h3>
+			<div class="deals-grid" id="deals-grid">
+				<!-- Deals loaded dynamically -->
+			</div>
+		</div>
+	</section>
+
+	<!-- Vendor Listings -->
+	<section class="vendor-listings">
+		<div class="container">
+			<div class="listings-header">
+				<h3 class="section-title">All Vendors</h3>
+				<div class="sort-filter">
+					<select id="sort-by">
+						<option value="popularity">Most Popular</option>
+						<option value="rating">Highest Rated</option>
+						<option value="price-low">Price: Low to High</option>
+						<option value="price-high">Price: High to Low</option>
+						<option value="distance">Distance</option>
+					</select>
+					<button class="filter-btn" id="filter-btn">Filters</button>
+				</div>
+			</div>
+			<div class="listings-content">
+				<!-- Sidebar Filters -->
+				<aside class="filters-sidebar" id="filters-sidebar">
+					<div class="filter-section">
+						<h4>Price Range</h4>
+						<div class="price-range">
+							<input type="range" id="price-min" min="0" max="1000" value="0">
+							<input type="range" id="price-max" min="0" max="1000" value="1000">
+							<div class="price-display">
+								<span>$<span id="price-min-value">0</span></span>
+								<span>$<span id="price-max-value">1000</span></span>
+							</div>
+						</div>
+					</div>
+					<div class="filter-section">
+						<h4>Rating</h4>
+						<div class="rating-filters">
+							<label><input type="checkbox" value="5"> ⭐⭐⭐⭐⭐ 5.0</label>
+							<label><input type="checkbox" value="4"> ⭐⭐⭐⭐ 4.0+</label>
+							<label><input type="checkbox" value="3"> ⭐⭐⭐ 3.0+</label>
+						</div>
+					</div>
+					<div class="filter-section">
+						<h4>Location</h4>
+						<input type="text" placeholder="City or ZIP" id="location-filter">
+					</div>
+					<button class="apply-filters-btn">Apply Filters</button>
+				</aside>
+
+				<!-- Vendor Grid -->
+				<div class="vendor-grid" id="vendor-grid">
+					<!-- Vendors loaded dynamically -->
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Vacation Planner (AI Orchestration) -->
+	<section class="vacation-planner">
+		<div class="container">
+			<div class="planner-card">
+				<div class="planner-header">
+					<h3>🎯 AI Vacation Planner</h3>
+					<p>Plan your perfect vacation with AI assistance</p>
+				</div>
+				<div class="planner-input">
+					<input type="text" id="vacation-query" placeholder="Say 'I want to visit Miami next weekend...' or type your request">
+					<button class="planner-btn" id="plan-vacation-btn">Plan My Trip</button>
+				</div>
+				<div id="vacation-plans" class="vacation-plans hidden">
+					<!-- Vacation plans appear here -->
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Footer -->
+	<footer class="marketplace-footer">
+		<div class="container">
+			<div class="footer-content">
+				<div class="footer-section">
+					<h4>About</h4>
+					<ul>
+						<li><a href="#">About Us</a></li>
+						<li><a href="#">Careers</a></li>
+						<li><a href="#">Press</a></li>
+					</ul>
+				</div>
+				<div class="footer-section">
+					<h4>Support</h4>
+					<ul>
+						<li><a href="#">Help Center</a></li>
+						<li><a href="#">Contact Us</a></li>
+						<li><a href="#">Safety</a></li>
+					</ul>
+				</div>
+				<div class="footer-section">
+					<h4>Legal</h4>
+					<ul>
+						<li><a href="#">Terms</a></li>
+						<li><a href="#">Privacy</a></li>
+						<li><a href="#">Cookies</a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</footer>
+
+	<!-- Vendor Detail Modal -->
+	<div id="vendor-modal" class="modal hidden">
+		<div class="modal-content">
+			<button class="modal-close" id="close-vendor-modal">×</button>
+			<div id="vendor-detail-content">
+				<!-- Vendor details loaded dynamically -->
+			</div>
+		</div>
+	</div>
+
+	<script src="/assets/hospitality_suite/js/marketplace.js"></script>
+</body>
+</html>
+

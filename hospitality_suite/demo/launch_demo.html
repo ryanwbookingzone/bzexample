@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Hospitality Suite - Demo Launcher</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			min-height: 100vh;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 20px;
+		}
+
+		.demo-container {
+			background: white;
+			border-radius: 20px;
+			padding: 60px;
+			max-width: 800px;
+			width: 100%;
+			box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+		}
+
+		h1 {
+			font-size: 48px;
+			color: #1f2937;
+			margin-bottom: 16px;
+			text-align: center;
+		}
+
+		.subtitle {
+			font-size: 20px;
+			color: #6b7280;
+			text-align: center;
+			margin-bottom: 48px;
+		}
+
+		.demo-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+			gap: 24px;
+			margin-bottom: 32px;
+		}
+
+		.demo-card {
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			border-radius: 16px;
+			padding: 32px;
+			color: white;
+			text-decoration: none;
+			transition: transform 0.3s, box-shadow 0.3s;
+			cursor: pointer;
+		}
+
+		.demo-card:hover {
+			transform: translateY(-4px);
+			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+		}
+
+		.demo-card h2 {
+			font-size: 24px;
+			margin-bottom: 12px;
+		}
+
+		.demo-card p {
+			font-size: 14px;
+			opacity: 0.9;
+			margin-bottom: 16px;
+		}
+
+		.demo-card .features {
+			list-style: none;
+			font-size: 12px;
+			opacity: 0.8;
+		}
+
+		.demo-card .features li {
+			margin-bottom: 4px;
+		}
+
+		.demo-card .features li:before {
+			content: "✓ ";
+			margin-right: 4px;
+		}
+
+		.status-badge {
+			display: inline-block;
+			padding: 4px 12px;
+			background: rgba(255, 255, 255, 0.2);
+			border-radius: 12px;
+			font-size: 12px;
+			margin-top: 12px;
+		}
+
+		.info-section {
+			background: #f9fafb;
+			border-radius: 12px;
+			padding: 24px;
+			margin-top: 32px;
+		}
+
+		.info-section h3 {
+			font-size: 18px;
+			color: #1f2937;
+			margin-bottom: 12px;
+		}
+
+		.info-section p {
+			color: #6b7280;
+			font-size: 14px;
+			line-height: 1.6;
+		}
+
+		.voice-indicator {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			margin-top: 8px;
+		}
+
+		.voice-indicator .mic-icon {
+			width: 16px;
+			height: 16px;
+			background: rgba(255, 255, 255, 0.3);
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+	</style>
+</head>
+<body>
+	<div class="demo-container">
+		<h1>🏨 Hospitality Suite</h1>
+		<p class="subtitle">Voice-First Hospitality & Entertainment Platform</p>
+
+		<div class="brand-showcase">
+			<h3 style="color: #1f2937; margin-bottom: 16px; font-size: 18px;">Featured Brand Experiences</h3>
+			<div style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 32px;">
+				<span style="background: #667eea; color: white; padding: 8px 16px; border-radius: 20px; font-size: 14px;">Topgolf</span>
+				<span style="background: #764ba2; color: white; padding: 8px 16px; border-radius: 20px; font-size: 14px;">Dave & Busters</span>
+				<span style="background: #f59e0b; color: white; padding: 8px 16px; border-radius: 20px; font-size: 14px;">Bowling Alleys</span>
+				<span style="background: #10b981; color: white; padding: 8px 16px; border-radius: 20px; font-size: 14px;">Escape Rooms</span>
+				<span style="background: #ef4444; color: white; padding: 8px 16px; border-radius: 20px; font-size: 14px;">VR Arcades</span>
+				<span style="background: #8b5cf6; color: white; padding: 8px 16px; border-radius: 20px; font-size: 14px;">Luxury Dining</span>
+			</div>
+		</div>
+
+		<div class="demo-grid">
+			<a href="/consumer" class="demo-card" target="_blank">
+				<h2>🎬 Consumer Portal (Video-First)</h2>
+				<p>TikTok-style video discovery with real brand trailer clips</p>
+				<ul class="features">
+					<li>Topgolf experience videos</li>
+					<li>Dave & Busters gameplay clips</li>
+					<li>VR arcade immersive trailers</li>
+					<li>Escape room thriller previews</li>
+					<li>Premium dining ambiance videos</li>
+					<li>Voice search & instant booking</li>
+				</ul>
+				<div class="voice-indicator">
+					<div class="mic-icon">🎤</div>
+					<span>Voice + Video</span>
+				</div>
+				<div class="status-badge">🔥 LIVE - Real Brand Videos</div>
+			</a>
+
+			<a href="operator-ai-voice.html" class="demo-card" target="_blank">
+				<h2>🎙️ AI-Voice Operator (NEW!)</h2>
+				<p>Voice-first operator interface with Grok + Gemini AI</p>
+				<ul class="features">
+					<li>Talk naturally - "Show today's performance"</li>
+					<li>Zero-menu navigation (voice-controlled)</li>
+					<li>Proactive AI insights & suggestions</li>
+					<li>Auto video analysis & tagging</li>
+					<li>Real-time analytics by voice</li>
+					<li>So simple your grandma could use it!</li>
+				</ul>
+				<div class="voice-indicator">
+					<div class="mic-icon">🎤</div>
+					<span>Voice + AI</span>
+				</div>
+				<div class="status-badge">🔥 NEW - Voice-First AI</div>
+			</a>
+
+			<a href="/operator" class="demo-card" target="_blank">
+				<h2>👨‍💼 Operator Dashboard (Classic)</h2>
+				<p>Traditional dashboard interface</p>
+				<ul class="features">
+					<li>Upload & manage videos</li>
+					<li>Real-time analytics dashboard</li>
+					<li>View/booking/conversion metrics</li>
+					<li>Revenue tracking</li>
+					<li>Drag-and-drop video upload</li>
+				</ul>
+				<div class="status-badge">Classic UI</div>
+			</a>
+
+			<a href="marketplace.html" class="demo-card" onclick="event.preventDefault(); window.open('marketplace.html', '_blank');">
+				<h2>🛒 Marketplace</h2>
+				<p>Meituan-style multi-vendor platform</p>
+				<ul class="features">
+					<li>Multi-vendor listings</li>
+					<li>Advanced filtering</li>
+					<li>Featured deals</li>
+					<li>AI vacation planning</li>
+				</ul>
+				<div class="status-badge">Ready</div>
+			</a>
+		</div>
+
+		<div class="info-section">
+			<h3>🎯 Featured Brand Video Content</h3>
+			<p>
+				<strong>🏌️ Topgolf:</strong> Watch immersive clips of the driving range experience, climate-controlled bays, food & drink service, and group party atmosphere. See real gameplay footage and venue tours.
+			</p>
+			<p style="margin-top: 12px;">
+				<strong>🎮 Dave & Busters:</strong> Experience arcade gameplay clips, virtual reality stations, sports viewing areas, and party packages. Real footage of winners, high-score moments, and the full venue experience.
+			</p>
+			<p style="margin-top: 12px;">
+				<strong>🎳 Bowling & Entertainment:</strong> Premium bowling alleys with cosmic bowling effects, lane-side dining, VR experiences, escape room thriller previews, and luxury dining ambiance videos.
+			</p>
+			<p style="margin-top: 12px;">
+				<strong>🎤 Voice Booking:</strong> Use voice commands like "Show me Topgolf" or "Book Dave & Busters tonight" for instant discovery. All videos auto-play with quick booking buttons and real-time availability.
+			</p>
+			<p style="margin-top: 12px;">
+				<strong>Operator Dashboard:</strong> Upload your own brand videos, track views/bookings, and see which clips drive the most conversions. Full analytics on video performance.
+			</p>
+		</div>
+	</div>
+</body>
+</html>
+

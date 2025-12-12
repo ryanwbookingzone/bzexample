@@ -1,0 +1,23 @@
+SCENE 2: AI Button Click
+Duration: 10 seconds
+
+VEO 3 PROMPT:
+================================================================================
+Professional software interface demonstration:
+
+User clicks purple AI assistant button, chat window opens
+
+Style: Modern UI, clean design, smooth cursor movements
+Color scheme: Purple and blue gradients (BookingZone brand)
+Quality: 1080p, crystal clear text
+Camera: Focus on cursor, slight zoom
+Lighting: Bright, professional
+Mood: Engaging, helpful, modern
+
+Text on screen: "Simply click the AI assistant button to get started"
+
+Show: BookingZone software interface with clear UI elements, realistic mouse cursor, smooth animations
+================================================================================
+
+NARRATION:
+"Simply click the AI assistant button to get started"

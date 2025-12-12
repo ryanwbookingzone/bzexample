@@ -1,0 +1,26 @@
+{
+ "content": "[{\"id\":\"hospitality-dashboard\",\"type\":\"page\",\"data\":{\"url\":\"/app/hospitality-dashboard\",\"label\":\"Dashboard\"}},{\"id\":\"bookings\",\"type\":\"link\",\"data\":{\"type\":\"doctype\",\"name\":\"Booking\",\"label\":\"Bookings\"}},{\"id\":\"customers\",\"type\":\"link\",\"data\":{\"type\":\"doctype\",\"name\":\"Customer\",\"label\":\"Customers\"}},{\"id\":\"outlets\",\"type\":\"link\",\"data\":{\"type\":\"doctype\",\"name\":\"Outlet\",\"label\":\"Outlets\"}},{\"id\":\"services\",\"type\":\"link\",\"data\":{\"type\":\"doctype\",\"name\":\"Service\",\"label\":\"Services\"}},{\"id\":\"pos-orders\",\"type\":\"link\",\"data\":{\"type\":\"doctype\",\"name\":\"POS Order\",\"label\":\"POS Orders\"}},{\"id\":\"menu-items\",\"type\":\"link\",\"data\":{\"type\":\"doctype\",\"name\":\"Menu Item\",\"label\":\"Menu Items\"}},{\"id\":\"kitchen-stations\",\"type\":\"link\",\"data\":{\"type\":\"doctype\",\"name\":\"Kitchen Station\",\"label\":\"Kitchen Stations\"}},{\"id\":\"appointments\",\"type\":\"link\",\"data\":{\"type\":\"doctype\",\"name\":\"Appointment\",\"label\":\"Appointments\"}},{\"id\":\"movies\",\"type\":\"link\",\"data\":{\"type\":\"doctype\",\"name\":\"Movie\",\"label\":\"Movies\"}},{\"id\":\"showtimes\",\"type\":\"link\",\"data\":{\"type\":\"doctype\",\"name\":\"Showtime\",\"label\":\"Showtimes\"}},{\"id\":\"crm-pipelines\",\"type\":\"link\",\"data\":{\"type\":\"doctype\",\"name\":\"CRM Pipeline\",\"label\":\"CRM Pipelines\"}},{\"id\":\"crm-deals\",\"type\":\"link\",\"data\":{\"type\":\"doctype\",\"name\":\"CRM Deal\",\"label\":\"CRM Deals\"}},{\"id\":\"projects\",\"type\":\"link\",\"data\":{\"type\":\"doctype\",\"name\":\"Project\",\"label\":\"Projects\"}},{\"id\":\"ecommerce-products\",\"type\":\"link\",\"data\":{\"type\":\"doctype\",\"name\":\"E-commerce Product\",\"label\":\"E-commerce Products\"}}]",
+ "creation": "2025-01-27 13:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "calendar",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Hospitality",
+ "links": [],
+ "modified": "2025-01-27 13:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hospitality Suite",
+ "name": "Hospitality",
+ "owner": "Administrator",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 10.0,
+ "shortcuts": [],
+ "title": "Hospitality"
+}
+

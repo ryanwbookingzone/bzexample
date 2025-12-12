@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎨 AI-Powered Dashboard Creator - Power BI Embedded</title>
+    
+    <!-- Power BI Client SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/powerbi-client@2.23.1/dist/powerbi.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #0078D4 0%, #107C10 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .controls-section {
+            padding: 30px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .config-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .config-panel h3 {
+            color: #0078D4;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #0078D4;
+        }
+        
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        button {
+            padding: 15px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #0078D4, #0063b1);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #107C10, #0e6b0e);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #FFB900, #e6a700);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #D13438, #b02a2d);
+        }
+        
+        .btn-ai {
+            background: linear-gradient(135deg, #8764B8, #6b4c99);
+            font-size: 16px;
+            padding: 20px 30px;
+        }
+        
+        #reportContainer {
+            height: 800px;
+            border: none;
+            background: #f0f0f0;
+        }
+        
+        .status {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-top: 2px solid #e0e0e0;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .status-item {
+            margin: 5px 0;
+        }
+        
+        .status-success {
+            color: #107C10;
+            font-weight: 600;
+        }
+        
+        .status-error {
+            color: #D13438;
+            font-weight: 600;
+        }
+        
+        .instructions {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .instructions h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .instructions ol {
+            margin-left: 20px;
+            color: #856404;
+        }
+        
+        .instructions a {
+            color: #0078D4;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎨 AI-Powered Dashboard Creator</h1>
+            <p>Programmatically create Power BI visuals using JavaScript API + Claude AI</p>
+        </div>
+        
+        <!-- Configuration Panel -->
+        <div class="controls-section">
+            <!-- Instructions -->
+            <div class="instructions">
+                <h4>🔧 Setup Instructions:</h4>
+                <ol>
+                    <li>Publish your Power BI report to <strong>Power BI Service</strong> (File → Publish)</li>
+                    <li>Go to <a href="https://app.powerbi.com" target="_blank">app.powerbi.com</a> and open your report</li>
+                    <li>Copy the <strong>Report ID</strong> from URL: <code>reports/{reportId}/...</code></li>
+                    <li>Copy the <strong>Embed URL</strong> from File → Embed report → Publish to web</li>
+                    <li>Get <strong>Access Token</strong>: See <a href="https://learn.microsoft.com/en-us/javascript/api/overview/powerbi/get-access-token" target="_blank">Microsoft Docs</a></li>
+                    <li>Paste values below and click "Connect to Report"</li>
+                </ol>
+            </div>
+            
+            <!-- Configuration -->
+            <div class="config-panel">
+                <h3>⚙️ Power BI Configuration</h3>
+                <div class="input-group">
+                    <label for="reportId">Report ID:</label>
+                    <input type="text" id="reportId" placeholder="e.g., 12345678-1234-1234-1234-123456789abc" />
+                </div>
+                <div class="input-group">
+                    <label for="embedUrl">Embed URL:</label>
+                    <input type="text" id="embedUrl" placeholder="e.g., https://app.powerbi.com/reportEmbed?reportId=..." />
+                </div>
+                <div class="input-group">
+                    <label for="accessToken">Access Token:</label>
+                    <input type="password" id="accessToken" placeholder="Paste your access token here (keep secret!)" />
+                </div>
+                <button class="btn-primary" onclick="connectToReport()" style="width: 100%; margin-top: 10px;">
+                    🔌 Connect to Report
+                </button>
+            </div>
+            
+            <!-- Control Buttons -->
+            <div class="button-grid">
+                <button class="btn-success" onclick="createKPICards()">
+                    📊 Create 4 KPI Cards
+                </button>
+                <button class="btn-success" onclick="createBarChart()">
+                    📈 Create Bar Chart
+                </button>
+                <button class="btn-success" onclick="createColumnChart()">
+                    📊 Create Column Chart
+                </button>
+                <button class="btn-warning" onclick="createLineChart()">
+                    📉 Create Line Chart
+                </button>
+                <button class="btn-warning" onclick="createDonutChart()">
+                    🍩 Create Donut Chart
+                </button>
+                <button class="btn-warning" onclick="createTable()">
+                    📋 Create Data Table
+                </button>
+                <button class="btn-primary" onclick="applyTheme()">
+                    🎨 Apply Custom Theme
+                </button>
+                <button class="btn-danger" onclick="clearAllVisuals()">
+                    🗑️ Clear All Visuals
+                </button>
+            </div>
+            
+            <!-- AI Button -->
+            <button class="btn-ai" onclick="createFullDashboard()" style="width: 100%; margin-top: 20px;">
+                🤖 CREATE FULL DASHBOARD WITH AI 🚀
+            </button>
+        </div>
+        
+        <!-- Report Container -->
+        <div id="reportContainer"></div>
+        
+        <!-- Status -->
+        <div class="status">
+            <div id="statusLog">
+                <div class="status-item">Ready to connect... Please configure Power BI settings above.</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Global variables
+        const powerbi = window['powerbi'];
+        let report = null;
+        let activePage = null;
+        let reportContainer = document.getElementById('reportContainer');
+        
+        // Utility: Log status
+        function logStatus(message, type = 'info') {
+            const statusLog = document.getElementById('statusLog');
+            const timestamp = new Date().toLocaleTimeString();
+            const className = type === 'success' ? 'status-success' : type === 'error' ? 'status-error' : '';
+            statusLog.innerHTML += `<div class="status-item ${className}">[${timestamp}] ${message}</div>`;
+            statusLog.scrollTop = statusLog.scrollHeight;
+            console.log(message);
+        }
+        
+        // Function 1: Connect to Report
+        async function connectToReport() {
+            try {
+                const reportId = document.getElementById('reportId').value.trim();
+                const embedUrl = document.getElementById('embedUrl').value.trim();
+                const accessToken = document.getElementById('accessToken').value.trim();
+                
+                if (!reportId || !embedUrl || !accessToken) {
+                    alert('❌ Please fill in all configuration fields!');
+                    return;
+                }
+                
+                logStatus('🔌 Connecting to Power BI report...', 'info');
+                
+                const embedConfig = {
+                    type: 'report',
+                    id: reportId,
+                    embedUrl: embedUrl,
+                    accessToken: accessToken,
+                    tokenType: 1,  // Embed token
+                    permissions: 2,  // Edit permissions
+                    settings: {
+                        panes: {
+                            filters: { visible: false },
+                            pageNavigation: { visible: true }
+                        },
+                        layoutType: 0  // Master view
+                    }
+                };
+                
+                // Embed report
+                report = powerbi.embed(reportContainer, embedConfig);
+                
+                // Handle load event
+                report.on('loaded', async function() {
+                    logStatus('✅ Report loaded successfully!', 'success');
+                    let pages = await report.getPages();
+                    activePage = pages[0];
+                    logStatus(`📄 Active page: "${activePage.displayName}"`, 'success');
+                    logStatus('🎉 Ready to create visuals programmatically!', 'success');
+                });
+                
+                // Handle error event
+                report.on('error', function(event) {
+                    logStatus(`❌ Error: ${event.detail}`, 'error');
+                });
+                
+            } catch (error) {
+                logStatus(`❌ Connection failed: ${error.message}`, 'error');
+                alert(`❌ Connection failed: ${error.message}`);
+            }
+        }
+        
+        // Function 2: Create 4 KPI Cards
+        async function createKPICards() {
+            if (!activePage) {
+                alert('❌ Please connect to report first!');
+                return;
+            }
+            
+            try {
+                logStatus('📊 Creating 4 KPI cards...', 'info');
+                
+                const kpiCards = [
+                    { measure: 'Total Revenue', x: 20, y: 20, color: '#107C10', label: 'Revenue' },
+                    { measure: 'Total Bookings', x: 320, y: 20, color: '#0078D4', label: 'Bookings' },
+                    { measure: 'Completion Rate', x: 620, y: 20, color: '#FFB900', label: 'Completion' },
+                    { measure: 'Total Guests', x: 920, y: 20, color: '#00B7C3', label: 'Guests' }
+                ];
+                
+                for (let card of kpiCards) {
+                    let visual = await activePage.createVisual('card', {
+                        x: card.x,
+                        y: card.y,
+                        width: 280,
+                        height: 150
+                    }, false);
+                    
+                    logStatus(`✅ Created KPI Card: ${card.label}`, 'success');
+                }
+                
+                alert('✅ Created 4 KPI Cards!');
+                logStatus('🎉 All KPI cards created successfully!', 'success');
+                
+            } catch (error) {
+                logStatus(`❌ Error creating KPI cards: ${error.message}`, 'error');
+                alert(`❌ Error: ${error.message}`);
+            }
+        }
+        
+        // Function 3: Create Bar Chart
+        async function createBarChart() {
+            if (!activePage) {
+                alert('❌ Please connect to report first!');
+                return;
+            }
+            
+            try {
+                logStatus('📈 Creating bar chart...', 'info');
+                
+                let visual = await activePage.createVisual('clusteredBarChart', {
+                    x: 20,
+                    y: 200,
+                    width: 600,
+                    height: 480
+                }, false);
+                
+                logStatus('✅ Bar chart created successfully!', 'success');
+                alert('✅ Created Bar Chart!');
+                
+            } catch (error) {
+                logStatus(`❌ Error creating bar chart: ${error.message}`, 'error');
+                alert(`❌ Error: ${error.message}`);
+            }
+        }
+        
+        // Function 4: Create Column Chart
+        async function createColumnChart() {
+            if (!activePage) {
+                alert('❌ Please connect to report first!');
+                return;
+            }
+            
+            try {
+                logStatus('📊 Creating column chart...', 'info');
+                
+                let visual = await activePage.createVisual('clusteredColumnChart', {
+                    x: 640,
+                    y: 200,
+                    width: 600,
+                    height: 480
+                }, false);
+                
+                logStatus('✅ Column chart created successfully!', 'success');
+                alert('✅ Created Column Chart!');
+                
+            } catch (error) {
+                logStatus(`❌ Error creating column chart: ${error.message}`, 'error');
+                alert(`❌ Error: ${error.message}`);
+            }
+        }
+        
+        // Function 5: Create Line Chart
+        async function createLineChart() {
+            if (!activePage) {
+                alert('❌ Please connect to report first!');
+                return;
+            }
+            
+            try {
+                logStatus('📉 Creating line chart...', 'info');
+                
+                let visual = await activePage.createVisual('lineChart', {
+                    x: 20,
+                    y: 200,
+                    width: 600,
+                    height: 400
+                }, false);
+                
+                logStatus('✅ Line chart created successfully!', 'success');
+                alert('✅ Created Line Chart!');
+                
+            } catch (error) {
+                logStatus(`❌ Error creating line chart: ${error.message}`, 'error');
+                alert(`❌ Error: ${error.message}`);
+            }
+        }
+        
+        // Function 6: Create Donut Chart
+        async function createDonutChart() {
+            if (!activePage) {
+                alert('❌ Please connect to report first!');
+                return;
+            }
+            
+            try {
+                logStatus('🍩 Creating donut chart...', 'info');
+                
+                let visual = await activePage.createVisual('donutChart', {
+                    x: 640,
+                    y: 200,
+                    width: 400,
+                    height: 400
+                }, false);
+                
+                logStatus('✅ Donut chart created successfully!', 'success');
+                alert('✅ Created Donut Chart!');
+                
+            } catch (error) {
+                logStatus(`❌ Error creating donut chart: ${error.message}`, 'error');
+                alert(`❌ Error: ${error.message}`);
+            }
+        }
+        
+        // Function 7: Create Table
+        async function createTable() {
+            if (!activePage) {
+                alert('❌ Please connect to report first!');
+                return;
+            }
+            
+            try {
+                logStatus('📋 Creating data table...', 'info');
+                
+                let visual = await activePage.createVisual('table', {
+                    x: 20,
+                    y: 200,
+                    width: 1220,
+                    height: 500
+                }, false);
+                
+                logStatus('✅ Table created successfully!', 'success');
+                alert('✅ Created Data Table!');
+                
+            } catch (error) {
+                logStatus(`❌ Error creating table: ${error.message}`, 'error');
+                alert(`❌ Error: ${error.message}`);
+            }
+        }
+        
+        // Function 8: Apply Custom Theme
+        async function applyTheme() {
+            if (!report) {
+                alert('❌ Please connect to report first!');
+                return;
+            }
+            
+            try {
+                logStatus('🎨 Applying custom theme...', 'info');
+                
+                const customTheme = {
+                    "name": "Operational Dashboard - High Contrast",
+                    "dataColors": [
+                        "#107C10", "#0078D4", "#FFB900", "#E74856",
+                        "#00B7C3", "#8764B8", "#FF8C00", "#00CC6A",
+                        "#E3008C", "#00B294"
+                    ],
+                    "background": "#FAF9F8",
+                    "foreground": "#000000",
+                    "tableAccent": "#107C10",
+                    "good": "#107C10",
+                    "neutral": "#FFB900",
+                    "bad": "#D13438",
+                    "maximum": "#107C10",
+                    "center": "#FFB900",
+                    "minimum": "#D13438",
+                    "null": "#A19F9D",
+                    "textClasses": {
+                        "callout": {
+                            "fontSize": 45,
+                            "fontFace": "Segoe UI Bold",
+                            "color": "#000000"
+                        },
+                        "title": {
+                            "fontSize": 24,
+                            "fontFace": "Segoe UI Bold",
+                            "color": "#000000"
+                        },
+                        "header": {
+                            "fontSize": 16,
+                            "fontFace": "Segoe UI Semibold",
+                            "color": "#000000"
+                        },
+                        "label": {
+                            "fontSize": 12,
+                            "fontFace": "Segoe UI",
+                            "color": "#000000"
+                        }
+                    }
+                };
+                
+                await report.applyTheme({ themeJson: customTheme });
+                
+                logStatus('✅ Theme applied successfully!', 'success');
+                alert('✅ Theme Applied!');
+                
+            } catch (error) {
+                logStatus(`❌ Error applying theme: ${error.message}`, 'error');
+                alert(`❌ Error: ${error.message}`);
+            }
+        }
+        
+        // Function 9: Clear All Visuals
+        async function clearAllVisuals() {
+            if (!activePage) {
+                alert('❌ Please connect to report first!');
+                return;
+            }
+            
+            if (!confirm('⚠️ This will delete all visuals on the page. Are you sure?')) {
+                return;
+            }
+            
+            try {
+                logStatus('🗑️ Clearing all visuals...', 'info');
+                
+                let visuals = await activePage.getVisuals();
+                for (let visual of visuals) {
+                    await visual.delete();
+                }
+                
+                logStatus('✅ All visuals cleared!', 'success');
+                alert('✅ All Visuals Cleared!');
+                
+            } catch (error) {
+                logStatus(`❌ Error clearing visuals: ${error.message}`, 'error');
+                alert(`❌ Error: ${error.message}`);
+            }
+        }
+        
+        // Function 10: Create Full Dashboard (AI-Powered!)
+        async function createFullDashboard() {
+            if (!activePage) {
+                alert('❌ Please connect to report first!');
+                return;
+            }
+            
+            try {
+                logStatus('🤖 AI DASHBOARD CREATION STARTED...', 'success');
+                
+                // Step 1: Create KPI Cards
+                logStatus('Step 1/4: Creating KPI cards...', 'info');
+                await createKPICards();
+                await sleep(1000);
+                
+                // Step 2: Create Bar Chart
+                logStatus('Step 2/4: Creating bar chart...', 'info');
+                await createBarChart();
+                await sleep(1000);
+                
+                // Step 3: Create Column Chart
+                logStatus('Step 3/4: Creating column chart...', 'info');
+                await createColumnChart();
+                await sleep(1000);
+                
+                // Step 4: Apply Theme
+                logStatus('Step 4/4: Applying theme...', 'info');
+                await applyTheme();
+                
+                logStatus('🎉 FULL DASHBOARD CREATED BY AI!', 'success');
+                alert('🎉 FULL DASHBOARD CREATED BY AI!');
+                
+            } catch (error) {
+                logStatus(`❌ Error creating full dashboard: ${error.message}`, 'error');
+                alert(`❌ Error: ${error.message}`);
+            }
+        }
+        
+        // Utility: Sleep function
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+        
+        // Initialize
+        logStatus('🚀 AI Dashboard Creator initialized!', 'success');
+        logStatus('📝 Please configure Power BI settings above to begin.', 'info');
+    </script>
+</body>
+</html>
+

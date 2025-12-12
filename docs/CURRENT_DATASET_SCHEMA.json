@@ -1,0 +1,705 @@
+{
+  "timestamp": "2025-11-24T22:35:13.591Z",
+  "dataset": "Business Intelligence Reporting 1.0",
+  "tables": [
+    {
+      "ID": 10,
+      "Name": "bookingitems",
+      "Description": null
+    },
+    {
+      "ID": 13,
+      "Name": "bookingitemforms",
+      "Description": null
+    },
+    {
+      "ID": 16,
+      "Name": "bookings",
+      "Description": null
+    },
+    {
+      "ID": 19,
+      "Name": "bookingitemdetail",
+      "Description": null
+    },
+    {
+      "ID": 22,
+      "Name": "bookingitemsguests",
+      "Description": null
+    },
+    {
+      "ID": 25,
+      "Name": "bookingitemsledger",
+      "Description": null
+    },
+    {
+      "ID": 28,
+      "Name": "businesses",
+      "Description": null
+    },
+    {
+      "ID": 31,
+      "Name": "customers",
+      "Description": null
+    },
+    {
+      "ID": 34,
+      "Name": "logins",
+      "Description": null
+    },
+    {
+      "ID": 40,
+      "Name": "outletitems",
+      "Description": null
+    },
+    {
+      "ID": 43,
+      "Name": "outletitemsschedule",
+      "Description": null
+    },
+    {
+      "ID": 46,
+      "Name": "outletresources",
+      "Description": null
+    },
+    {
+      "ID": 49,
+      "Name": "outlets",
+      "Description": null
+    },
+    {
+      "ID": 55,
+      "Name": "servicefees",
+      "Description": null
+    },
+    {
+      "ID": 58,
+      "Name": "users",
+      "Description": null
+    },
+    {
+      "ID": 61,
+      "Name": "Dim_Date",
+      "Description": null
+    },
+    {
+      "ID": 64,
+      "Name": "square order",
+      "Description": null
+    },
+    {
+      "ID": 70,
+      "Name": "square break_type",
+      "Description": null
+    },
+    {
+      "ID": 73,
+      "Name": "square card",
+      "Description": null
+    },
+    {
+      "ID": 76,
+      "Name": "square catalog_category",
+      "Description": null
+    },
+    {
+      "ID": 79,
+      "Name": "square catalog_discount",
+      "Description": null
+    },
+    {
+      "ID": 82,
+      "Name": "square catalog_item",
+      "Description": null
+    },
+    {
+      "ID": 85,
+      "Name": "square catalog_item_modifier_list_info",
+      "Description": null
+    },
+    {
+      "ID": 88,
+      "Name": "square catalog_item_tax",
+      "Description": null
+    },
+    {
+      "ID": 91,
+      "Name": "square catalog_item_variation",
+      "Description": null
+    },
+    {
+      "ID": 94,
+      "Name": "square catalog_modifier",
+      "Description": null
+    },
+    {
+      "ID": 97,
+      "Name": "square catalog_modifier_list",
+      "Description": null
+    },
+    {
+      "ID": 100,
+      "Name": "square catalog_modifier_override",
+      "Description": null
+    },
+    {
+      "ID": 103,
+      "Name": "square catalog_object",
+      "Description": null
+    },
+    {
+      "ID": 106,
+      "Name": "square catalog_tax",
+      "Description": null
+    },
+    {
+      "ID": 109,
+      "Name": "square catalog_v_1_id",
+      "Description": null
+    },
+    {
+      "ID": 112,
+      "Name": "square customer",
+      "Description": null
+    },
+    {
+      "ID": 115,
+      "Name": "square customer_card",
+      "Description": null
+    },
+    {
+      "ID": 118,
+      "Name": "square dispute",
+      "Description": null
+    },
+    {
+      "ID": 121,
+      "Name": "square employee",
+      "Description": null
+    },
+    {
+      "ID": 124,
+      "Name": "square employee_location",
+      "Description": null
+    },
+    {
+      "ID": 127,
+      "Name": "square employee_wage",
+      "Description": null
+    },
+    {
+      "ID": 130,
+      "Name": "square fivetran_audit",
+      "Description": null
+    },
+    {
+      "ID": 133,
+      "Name": "square inventory_count_history",
+      "Description": null
+    },
+    {
+      "ID": 136,
+      "Name": "square item_variation_location_override",
+      "Description": null
+    },
+    {
+      "ID": 139,
+      "Name": "square location",
+      "Description": null
+    },
+    {
+      "ID": 142,
+      "Name": "square location_capability",
+      "Description": null
+    },
+    {
+      "ID": 145,
+      "Name": "square order_fulfillment",
+      "Description": null
+    },
+    {
+      "ID": 148,
+      "Name": "square order_line_item",
+      "Description": null
+    },
+    {
+      "ID": 151,
+      "Name": "square order_line_item_discount",
+      "Description": null
+    },
+    {
+      "ID": 154,
+      "Name": "square order_line_item_modifier",
+      "Description": null
+    },
+    {
+      "ID": 157,
+      "Name": "square order_line_item_tax",
+      "Description": null
+    },
+    {
+      "ID": 160,
+      "Name": "square order_return",
+      "Description": null
+    },
+    {
+      "ID": 163,
+      "Name": "square order_return_discount",
+      "Description": null
+    },
+    {
+      "ID": 166,
+      "Name": "square order_return_line_item",
+      "Description": null
+    },
+    {
+      "ID": 169,
+      "Name": "square order_return_line_item_modifier",
+      "Description": null
+    },
+    {
+      "ID": 172,
+      "Name": "square order_return_tax",
+      "Description": null
+    },
+    {
+      "ID": 175,
+      "Name": "square order_service_charge",
+      "Description": null
+    },
+    {
+      "ID": 178,
+      "Name": "square payment",
+      "Description": null
+    },
+    {
+      "ID": 181,
+      "Name": "square refund",
+      "Description": null
+    },
+    {
+      "ID": 184,
+      "Name": "square shift",
+      "Description": null
+    },
+    {
+      "ID": 187,
+      "Name": "square shift_break",
+      "Description": null
+    },
+    {
+      "ID": 190,
+      "Name": "square tender",
+      "Description": null
+    },
+    {
+      "ID": 193,
+      "Name": "square transaction",
+      "Description": null
+    },
+    {
+      "ID": 196,
+      "Name": "square workweek_history",
+      "Description": null
+    },
+    {
+      "ID": 199,
+      "Name": "bz_jotform_forms",
+      "Description": null
+    },
+    {
+      "ID": 202,
+      "Name": "bookingitemsresources",
+      "Description": null
+    },
+    {
+      "ID": 205,
+      "Name": "google_analytics unitedskates_googleanalytics",
+      "Description": null
+    },
+    {
+      "ID": 208,
+      "Name": "Dim_Time",
+      "Description": null
+    },
+    {
+      "ID": 211,
+      "Name": "Master_Location_Table",
+      "Description": null
+    },
+    {
+      "ID": 214,
+      "Name": "bookingitems_categories",
+      "Description": null
+    },
+    {
+      "ID": 217,
+      "Name": "account_management",
+      "Description": null
+    },
+    {
+      "ID": 220,
+      "Name": "Timerange_Table",
+      "Description": null
+    },
+    {
+      "ID": 223,
+      "Name": "Plans",
+      "Description": null
+    },
+    {
+      "ID": 226,
+      "Name": "allforms",
+      "Description": null
+    },
+    {
+      "ID": 229,
+      "Name": "formSubmissions",
+      "Description": null
+    },
+    {
+      "ID": 232,
+      "Name": "Item_name_order",
+      "Description": null
+    },
+    {
+      "ID": 235,
+      "Name": "v2 bookingitemdetails",
+      "Description": null
+    },
+    {
+      "ID": 247,
+      "Name": "v2 submittedForms",
+      "Description": null
+    },
+    {
+      "ID": 250,
+      "Name": "formTypes",
+      "Description": null
+    },
+    {
+      "ID": 253,
+      "Name": "v2bookings",
+      "Description": null
+    },
+    {
+      "ID": 256,
+      "Name": "v2 submittedFormsGuestList",
+      "Description": null
+    },
+    {
+      "ID": 259,
+      "Name": "transactionDetails",
+      "Description": null
+    },
+    {
+      "ID": 22863,
+      "Name": "QBO - UnitedSkates_Budget/Prioryear_Calendar",
+      "Description": null
+    },
+    {
+      "ID": 23003,
+      "Name": "QBO- UnitedSkates_Actuals_Calendar",
+      "Description": null
+    },
+    {
+      "ID": 25490,
+      "Name": "QBO-CalendarGrouping",
+      "Description": null
+    },
+    {
+      "ID": 26319,
+      "Name": "bookingsAndSubmittedForms",
+      "Description": null
+    },
+    {
+      "ID": 51437,
+      "Name": "vw_partySummaryDetails",
+      "Description": null
+    },
+    {
+      "ID": 175001,
+      "Name": "bookingitemdetail(2)",
+      "Description": null
+    },
+    {
+      "ID": 183937,
+      "Name": "bookingaddons",
+      "Description": null
+    },
+    {
+      "ID": 193351,
+      "Name": "booking_adjustments",
+      "Description": null
+    },
+    {
+      "ID": 224499,
+      "Name": "staff",
+      "Description": null
+    },
+    {
+      "ID": 224502,
+      "Name": "staff_at_outlets",
+      "Description": null
+    },
+    {
+      "ID": 248132,
+      "Name": "google_analytics_4 accounts",
+      "Description": null
+    },
+    {
+      "ID": 248135,
+      "Name": "google_analytics_4 conversion_events",
+      "Description": null
+    },
+    {
+      "ID": 248138,
+      "Name": "google_analytics_4 custom_dimensions",
+      "Description": null
+    },
+    {
+      "ID": 248141,
+      "Name": "google_analytics_4 fivetran_audit",
+      "Description": null
+    },
+    {
+      "ID": 248144,
+      "Name": "google_analytics_4 google_ads_links",
+      "Description": null
+    },
+    {
+      "ID": 248147,
+      "Name": "google_analytics_4 properties",
+      "Description": null
+    },
+    {
+      "ID": 248150,
+      "Name": "google_analytics_4 google_analytics_4",
+      "Description": null
+    },
+    {
+      "ID": 249183,
+      "Name": "UnitedSkatesGoogleAnalytics",
+      "Description": null
+    },
+    {
+      "ID": 257692,
+      "Name": "Dim_Date (Created Dated)",
+      "Description": null
+    },
+    {
+      "ID": 266069,
+      "Name": "bookingitemtransactions",
+      "Description": null
+    },
+    {
+      "ID": 281998,
+      "Name": "Week Number Update",
+      "Description": null
+    },
+    {
+      "ID": 290062,
+      "Name": "bzquestions",
+      "Description": null
+    },
+    {
+      "ID": 329570,
+      "Name": "lastRefresh",
+      "Description": null
+    },
+    {
+      "ID": 329889,
+      "Name": "Revised Weeknumbers",
+      "Description": null
+    },
+    {
+      "ID": 330204,
+      "Name": "Capacity",
+      "Description": null
+    },
+    {
+      "ID": 371635,
+      "Name": "Group Ticket",
+      "Description": null
+    }
+  ],
+  "measures": [
+    {
+      "TableID": 10,
+      "Name": "Total Guests",
+      "Expression": "calculate(sum(bookingitems[totalGuests]))",
+      "Description": null,
+      "FormatString": "0"
+    },
+    {
+      "TableID": 10,
+      "Name": "Total Allocation",
+      "Expression": "CALCULATE(sum(bookingitems[total]))",
+      "Description": null,
+      "FormatString": "#,0.00"
+    },
+    {
+      "TableID": 10,
+      "Name": "Autosizer",
+      "Expression": "REPT(\"0\",8)",
+      "Description": null,
+      "FormatString": null
+    },
+    {
+      "TableID": 10,
+      "Name": "List of planType values",
+      "Expression": "\nALLSELECTED(bookingitems[planType])&allselected(bookingitems[outletName])",
+      "Description": null,
+      "FormatString": null
+    },
+    {
+      "TableID": 19,
+      "Name": "Percentage of Total by Category",
+      "Expression": "CALCULATE(\n  SUM(bookingitemdetail[allocation]),\n  ALLSELECTED('bookingitems'[bookingId])\n) / CALCULATE(\n  SUM(bookingitemdetail[allocation]),\n  ALL(bookingitems)\n) * 100",
+      "Description": null,
+      "FormatString": "0.00%;-0.00%;0.00%"
+    },
+    {
+      "TableID": 19,
+      "Name": "Credit/debit + Giftcard",
+      "Expression": "CALCULATE((SUM('bookingitemdetail'[applePay]) + SUM('bookingitemdetail'[emv])+SUM(bookingitemdetail[gift])+SUM(bookingitemdetail[mppg])))",
+      "Description": null,
+      "FormatString": "#,0.00"
+    },
+    {
+      "TableID": 19,
+      "Name": "applePay plus emv",
+      "Expression": "\nSUM('bookingitemdetail'[applePay]) + SUM('bookingitemdetail'[emv])+SUM(bookingitemdetail[gift])+SUM(bookingitemdetail[mppg])",
+      "Description": null,
+      "FormatString": null
+    },
+    {
+      "TableID": 19,
+      "Name": "Sales Total",
+      "Expression": "(sumx(bookingitemdetail,bookingitemdetail[mppg]))+(sumx(bookingitemdetail,bookingitemdetail[applePay]))+(sumx(bookingitemdetail,bookingitemdetail[emv]))+(sumx(bookingitemdetail,bookingitemdetail[gift]))+(sumx(bookingitemdetail,bookingitemdetail[cash]))+(sumx(bookingitemdetail,bookingitemdetail[other]))",
+      "Description": null,
+      "FormatString": null
+    },
+    {
+      "TableID": 19,
+      "Name": "Sales per Guest",
+      "Expression": "\nDIVIDE(SUM('bookingitemdetail'[paid_allocation]), [Total Guests])",
+      "Description": null,
+      "FormatString": null
+    },
+    {
+      "TableID": 19,
+      "Name": "Credit/debit + Giftcarda",
+      "Expression": "\nCALCULATE(\n    IF(\n        ISBLANK(MAX(bookingitemdetail[applePay])) &&\n        ISBLANK(MAX(bookingitemdetail[emv])) &&\n        ISBLANK(MAX(bookingitemdetail[gift])) &&\n        ISBLANK(MAX(bookingitemdetail[mppg])),\n        BLANK(),\n        SUM(bookingitemdetail[applePay]) +\n        SUM(bookingitemdetail[emv]) +\n        SUM(bookingitemdetail[gift]) +\n        SUM(bookingitemdetail[mppg])\n    ),\n    ALL(Dim_Date[Date]) // Dim_Date[Date]\n)",
+      "Description": null,
+      "FormatString": null
+    },
+    {
+      "TableID": 46,
+      "Name": "First index max per venueType",
+      "Expression": "\nMAXX(\n\tKEEPFILTERS(VALUES('outletresources'[venueType])),\n\tCALCULATE(Max('outletresources'[index]))\n)",
+      "Description": null,
+      "FormatString": null
+    },
+    {
+      "TableID": 148,
+      "Name": "Net Sales",
+      "Expression": "[Total Sales]+[Total Taxes]-[Total Discount]",
+      "Description": null,
+      "FormatString": "\\$#,0;(\\$#,0);\\$#,0"
+    },
+    {
+      "TableID": 148,
+      "Name": "Total Discount",
+      "Expression": "calculate(sum('square order_line_item'[total_discount_amount]) * 0.01)",
+      "Description": null,
+      "FormatString": null
+    },
+    {
+      "TableID": 148,
+      "Name": "Total Sales",
+      "Expression": "calculate(sum('square order_line_item'[gross_sales_amount])* 0.01)",
+      "Description": null,
+      "FormatString": "#,0.00"
+    },
+    {
+      "TableID": 148,
+      "Name": "Total Taxes",
+      "Expression": "calculate(sum('square order_line_item'[total_tax_amount]) * 0.01)",
+      "Description": null,
+      "FormatString": null
+    },
+    {
+      "TableID": 148,
+      "Name": "Unit Price",
+      "Expression": "CALCULATE(AVERAGEX('square order_line_item', 'square order_line_item'[base_price_amount] * 0.01))",
+      "Description": null,
+      "FormatString": null
+    },
+    {
+      "TableID": 217,
+      "Name": "Consolidated Sales",
+      "Expression": "CALCULATE(sum(bookingitemdetail[allocation]))+[Net Sales]",
+      "Description": null,
+      "FormatString": null
+    },
+    {
+      "TableID": 217,
+      "Name": "Guest Count",
+      "Expression": "[Total Guests]+sum('square order_line_item'[quantity])",
+      "Description": null,
+      "FormatString": null
+    },
+    {
+      "TableID": 250,
+      "Name": "unique",
+      "Expression": "IF(COUNTROWS(DISTINCT(formTypes[formName])) = 1, TRUE, FALSE)",
+      "Description": null,
+      "FormatString": "\"TRUE\";\"TRUE\";\"FALSE\""
+    },
+    {
+      "TableID": 51437,
+      "Name": "Total Amount",
+      "Expression": "CALCULATE(AVERAGE(vw_partySummaryDetails[deposit_PaidAmount])+AVERAGE(vw_partySummaryDetails[deposit_balance]))",
+      "Description": null,
+      "FormatString": null
+    },
+    {
+      "TableID": 51437,
+      "Name": "Guest of Honor",
+      "Expression": "\n\n    CONCATENATE(SELECTEDVALUE(vw_partySummaryDetails[birthdayChild]),SELECTEDVALUE(vw_partySummaryDetails[guestHonorName]))\n",
+      "Description": null,
+      "FormatString": null
+    },
+    {
+      "TableID": 51437,
+      "Name": "Guest AGE / DOB",
+      "Expression": "\n\n    CONCATENATE(SELECTEDVALUE(vw_partySummaryDetails[BirthdayChildDateofBirth]),SELECTEDVALUE(vw_partySummaryDetails[guestHonorAge]))\n",
+      "Description": null,
+      "FormatString": null
+    },
+    {
+      "TableID": 183937,
+      "Name": "Measure 2",
+      "Expression": "sum(bookingaddons[price])/(count(bookingitems[bookingId]))",
+      "Description": null,
+      "FormatString": null
+    },
+    {
+      "TableID": 183937,
+      "Name": "Measure 3",
+      "Expression": null,
+      "Description": null,
+      "FormatString": null
+    },
+    {
+      "TableID": 183937,
+      "Name": "Add-on Sales by Host (Final - DQ Safe)",
+      "Expression": "\nVAR CurrentAddOn = MAX(bookingaddons[addOnName])\nVAR CurrentHost  = MAX(bookingaddons[Host Display Name])\n\nRETURN\nSWITCH(\n    TRUE(),\n\n    -- 1. Cell: add-on + host intersection\n    HASONEVALUE(bookingaddons[addOnName]) && HASONEVALUE(bookingaddons[Host Display Name]),\n        CALCULATE(\n            SUM(bookingaddons[price]),\n            bookingaddons[addOnName] = CurrentAddOn,\n            bookingaddons[Host Display Name] = CurrentHost\n        ),\n\n    -- 2. Row Total: only add-on is unique\n    HASONEVALUE(bookingaddons[addOnName]) && NOT HASONEVALUE(bookingaddons[Host Display Name]),\n        CALCULATE(\n            SUM(bookingaddons[price]),\n            bookingaddons[addOnName] = CurrentAddOn\n        ),\n\n    -- 3. Column Total: only host is unique\n    NOT HASONEVALUE(bookingaddons[addOnName]) && HASONEVALUE(bookingaddons[Host Display Name]),\n        CALCULATE(\n            SUM(bookingaddons[price]),\n            bookingaddons[Host Display Name] = CurrentHost\n        ),\n\n    -- 4. Grand Total\n    NOT HASONEVALUE(bookingaddons[addOnName]) && NOT HASONEVALUE(bookingaddons[Host Display Name]),\n        SUM(bookingaddons[price]),\n\n    BLANK()\n)",
+      "Description": null,
+      "FormatString": null
+    }
+  ],
+  "relationships": [],
+  "columns": []
+}

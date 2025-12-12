@@ -1,0 +1,632 @@
+{
+  "reportName": "FEC Management Dashboard",
+  "datasetId": "a2bc7733-838a-42a5-982d-817a994b3038",
+  "pages": [
+    {
+      "name": "ExecutiveOverview",
+      "displayName": "Executive Overview",
+      "visuals": [
+        {
+          "type": "card",
+          "title": "Total Revenue",
+          "description": "Total revenue across all transactions",
+          "dataRoles": {
+            "values": [
+              "[Transactions].[Total Revenue]"
+            ]
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 200,
+            "height": 120
+          }
+        },
+        {
+          "type": "card",
+          "title": "Total Transactions",
+          "description": "Count of all transactions",
+          "dataRoles": {
+            "values": [
+              "[Transactions].[Total Transactions]"
+            ]
+          },
+          "position": {
+            "x": 220,
+            "y": 0,
+            "width": 200,
+            "height": 120
+          }
+        },
+        {
+          "type": "card",
+          "title": "Average Transaction Value",
+          "description": "Average transaction amount",
+          "dataRoles": {
+            "values": [
+              "[Transactions].[Average Transaction Value]"
+            ]
+          },
+          "position": {
+            "x": 440,
+            "y": 0,
+            "width": 200,
+            "height": 120
+          }
+        },
+        {
+          "type": "columnChart",
+          "title": "Revenue by Day of Week",
+          "description": "Revenue breakdown by day",
+          "dataRoles": {
+            "category": [
+              "[Calendar].[DayOfWeek]"
+            ],
+            "values": [
+              "[Transactions].[Total Revenue]"
+            ]
+          },
+          "position": {
+            "x": 660,
+            "y": 0,
+            "width": 620,
+            "height": 240
+          }
+        },
+        {
+          "type": "lineChart",
+          "title": "Revenue Trend",
+          "description": "Daily revenue trend over time",
+          "dataRoles": {
+            "category": [
+              "[Calendar].[Date]"
+            ],
+            "values": [
+              "[Transactions].[Total Revenue]"
+            ]
+          },
+          "position": {
+            "x": 0,
+            "y": 140,
+            "width": 640,
+            "height": 280
+          }
+        },
+        {
+          "type": "columnChart",
+          "title": "Top 5 Activities by Revenue",
+          "description": "Highest revenue generating activities",
+          "dataRoles": {
+            "category": [
+              "[Transactions].[ActivityType]"
+            ],
+            "values": [
+              "[Transactions].[Total Revenue]"
+            ]
+          },
+          "position": {
+            "x": 0,
+            "y": 440,
+            "width": 1280,
+            "height": 280
+          }
+        }
+      ]
+    },
+    {
+      "name": "RevenueAnalysis",
+      "displayName": "Revenue Analysis",
+      "visuals": [
+        {
+          "type": "donutChart",
+          "title": "Revenue by Activity Category",
+          "description": "Revenue distribution across categories",
+          "dataRoles": {
+            "category": [
+              "[Activities].[Category]"
+            ],
+            "values": [
+              "[Transactions].[Total Revenue]"
+            ]
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 400,
+            "height": 300
+          }
+        },
+        {
+          "type": "lineChart",
+          "title": "Revenue by Hour of Day",
+          "description": "Revenue distribution throughout the day",
+          "dataRoles": {
+            "category": [
+              "[Transactions].[Hour of Day]"
+            ],
+            "values": [
+              "[Transactions].[Total Revenue]"
+            ]
+          },
+          "position": {
+            "x": 420,
+            "y": 0,
+            "width": 860,
+            "height": 300
+          }
+        },
+        {
+          "type": "card",
+          "title": "Revenue per Square Foot",
+          "description": "Revenue efficiency by space",
+          "dataRoles": {
+            "values": [
+              "[Activities].[Revenue per Square Foot]"
+            ]
+          },
+          "position": {
+            "x": 0,
+            "y": 320,
+            "width": 200,
+            "height": 120
+          }
+        },
+        {
+          "type": "card",
+          "title": "Year-over-Year Growth",
+          "description": "YoY revenue growth percentage",
+          "dataRoles": {
+            "values": [
+              "[Transactions].[YoY Growth]"
+            ]
+          },
+          "position": {
+            "x": 220,
+            "y": 320,
+            "width": 200,
+            "height": 120
+          }
+        },
+        {
+          "type": "lineChart",
+          "title": "Monthly Revenue Trend",
+          "description": "Revenue trend by month with forecasting",
+          "dataRoles": {
+            "category": [
+              "[Calendar].[Month]"
+            ],
+            "values": [
+              "[Transactions].[Total Revenue]"
+            ]
+          },
+          "position": {
+            "x": 440,
+            "y": 320,
+            "width": 840,
+            "height": 200
+          }
+        },
+        {
+          "type": "table",
+          "title": "Revenue by Activity Detail",
+          "description": "Detailed activity performance table",
+          "dataRoles": {
+            "values": [
+              "[Transactions].[ActivityType]",
+              "[Transactions].[Total Revenue]",
+              "[Transactions].[Total Transactions]",
+              "[Transactions].[Average Transaction Value]"
+            ]
+          },
+          "position": {
+            "x": 0,
+            "y": 540,
+            "width": 1280,
+            "height": 180
+          }
+        }
+      ]
+    },
+    {
+      "name": "CustomerAnalytics",
+      "displayName": "Customer Analytics",
+      "visuals": [
+        {
+          "type": "card",
+          "title": "Total Customers",
+          "description": "Total unique customers",
+          "dataRoles": {
+            "values": [
+              "[Customers].[Total Customers]"
+            ]
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 200,
+            "height": 120
+          }
+        },
+        {
+          "type": "card",
+          "title": "New Customers This Month",
+          "description": "New customer acquisitions this month",
+          "dataRoles": {
+            "values": [
+              "[Customers].[New Customers This Month]"
+            ]
+          },
+          "position": {
+            "x": 220,
+            "y": 0,
+            "width": 200,
+            "height": 120
+          }
+        },
+        {
+          "type": "card",
+          "title": "Average Party Size",
+          "description": "Average number in party",
+          "dataRoles": {
+            "values": [
+              "[Transactions].[Average Party Size]"
+            ]
+          },
+          "position": {
+            "x": 440,
+            "y": 0,
+            "width": 200,
+            "height": 120
+          }
+        },
+        {
+          "type": "card",
+          "title": "Customer Lifetime Value",
+          "description": "Average lifetime value per customer",
+          "dataRoles": {
+            "values": [
+              "[Customers].[Customer Lifetime Value]"
+            ]
+          },
+          "position": {
+            "x": 660,
+            "y": 0,
+            "width": 200,
+            "height": 120
+          }
+        },
+        {
+          "type": "lineChart",
+          "title": "Customer Acquisition Trend",
+          "description": "New customer acquisition over time",
+          "dataRoles": {
+            "category": [
+              "[Calendar].[Date]"
+            ],
+            "values": [
+              "[Customers].[New Customers Daily]"
+            ]
+          },
+          "position": {
+            "x": 0,
+            "y": 140,
+            "width": 860,
+            "height": 300
+          }
+        },
+        {
+          "type": "columnChart",
+          "title": "Birthday Month Distribution",
+          "description": "Customer birthdays by month",
+          "dataRoles": {
+            "category": [
+              "[Customers].[BirthdayMonth]"
+            ],
+            "values": [
+              "[Customers].[Total Customers]"
+            ]
+          },
+          "position": {
+            "x": 880,
+            "y": 140,
+            "width": 400,
+            "height": 300
+          }
+        },
+        {
+          "type": "table",
+          "title": "Customer Insights",
+          "description": "Detailed customer metrics",
+          "dataRoles": {
+            "values": [
+              "[Customers].[Name]",
+              "[Customers].[Total Spent]",
+              "[Customers].[Visit Count]",
+              "[Customers].[Last Visit Date]"
+            ]
+          },
+          "position": {
+            "x": 0,
+            "y": 460,
+            "width": 1280,
+            "height": 260
+          }
+        }
+      ]
+    },
+    {
+      "name": "OperationsDashboard",
+      "displayName": "Operations Dashboard",
+      "visuals": [
+        {
+          "type": "gauge",
+          "title": "Labor Cost % of Revenue",
+          "description": "Labor cost as percentage of revenue",
+          "dataRoles": {
+            "values": [
+              "[Labor].[Labor Cost Percentage]"
+            ]
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 300,
+            "height": 240
+          }
+        },
+        {
+          "type": "card",
+          "title": "Total Labor Hours",
+          "description": "Total hours worked",
+          "dataRoles": {
+            "values": [
+              "[Labor].[Total Labor Hours]"
+            ]
+          },
+          "position": {
+            "x": 320,
+            "y": 0,
+            "width": 200,
+            "height": 120
+          }
+        },
+        {
+          "type": "card",
+          "title": "Revenue per Labor Hour",
+          "description": "Revenue efficiency per hour",
+          "dataRoles": {
+            "values": [
+              "[Labor].[Revenue per Labor Hour]"
+            ]
+          },
+          "position": {
+            "x": 540,
+            "y": 0,
+            "width": 200,
+            "height": 120
+          }
+        },
+        {
+          "type": "lineChart",
+          "title": "Labor Cost Trend",
+          "description": "Labor cost over time",
+          "dataRoles": {
+            "category": [
+              "[Calendar].[Date]"
+            ],
+            "values": [
+              "[Labor].[Daily Labor Cost]"
+            ]
+          },
+          "position": {
+            "x": 760,
+            "y": 0,
+            "width": 520,
+            "height": 240
+          }
+        },
+        {
+          "type": "columnChart",
+          "title": "Transactions by Day Part",
+          "description": "Transaction volume by time of day",
+          "dataRoles": {
+            "category": [
+              "[Transactions].[Day Part]"
+            ],
+            "values": [
+              "[Transactions].[Total Transactions]"
+            ]
+          },
+          "position": {
+            "x": 0,
+            "y": 260,
+            "width": 640,
+            "height": 260
+          }
+        },
+        {
+          "type": "table",
+          "title": "Activity Utilization %",
+          "description": "Activity performance and utilization",
+          "dataRoles": {
+            "values": [
+              "[Activities].[ActivityName]",
+              "[Activities].[Utilization Percentage]",
+              "[Activities].[Revenue per Sq Ft]",
+              "[Activities].[Total Transactions]"
+            ]
+          },
+          "position": {
+            "x": 660,
+            "y": 260,
+            "width": 620,
+            "height": 260
+          }
+        },
+        {
+          "type": "columnChart",
+          "title": "Labor Hours by Day",
+          "description": "Staff scheduling analysis",
+          "dataRoles": {
+            "category": [
+              "[Calendar].[DayOfWeek]"
+            ],
+            "values": [
+              "[Labor].[Total Labor Hours]"
+            ]
+          },
+          "position": {
+            "x": 0,
+            "y": 540,
+            "width": 640,
+            "height": 180
+          }
+        },
+        {
+          "type": "card",
+          "title": "Labor Efficiency Score",
+          "description": "Overall labor efficiency metric",
+          "dataRoles": {
+            "values": [
+              "[Labor].[Labor Efficiency Score]"
+            ]
+          },
+          "position": {
+            "x": 660,
+            "y": 540,
+            "width": 200,
+            "height": 120
+          }
+        }
+      ]
+    }
+  ],
+  "newMeasuresNeeded": [
+    {
+      "name": "Total Revenue",
+      "table": "Transactions",
+      "dax": "SUM(Transactions[Amount])",
+      "description": "Total revenue across all transactions"
+    },
+    {
+      "name": "Total Transactions",
+      "table": "Transactions",
+      "dax": "COUNTROWS(Transactions)",
+      "description": "Total count of transactions"
+    },
+    {
+      "name": "Average Transaction Value",
+      "table": "Transactions",
+      "dax": "AVERAGEX(Transactions, Transactions[Amount])",
+      "description": "Average transaction amount"
+    },
+    {
+      "name": "Hour of Day",
+      "table": "Transactions",
+      "dax": "HOUR(Transactions[Date])",
+      "description": "Hour component of transaction time"
+    },
+    {
+      "name": "Revenue per Square Foot",
+      "table": "Activities",
+      "dax": "DIVIDE(SUM(Transactions[Amount]), SUM(Activities[SquareFootage]))",
+      "description": "Revenue efficiency by space utilization"
+    },
+    {
+      "name": "YoY Growth",
+      "table": "Transactions",
+      "dax": "VAR CurrentYearRevenue = CALCULATE([Total Revenue], YEAR(Calendar[Date]) = YEAR(TODAY())) VAR PreviousYearRevenue = CALCULATE([Total Revenue], YEAR(Calendar[Date]) = YEAR(TODAY()) - 1) RETURN DIVIDE(CurrentYearRevenue - PreviousYearRevenue, PreviousYearRevenue)",
+      "description": "Year-over-year revenue growth percentage"
+    },
+    {
+      "name": "Total Customers",
+      "table": "Customers",
+      "dax": "DISTINCTCOUNT(Customers[CustomerID])",
+      "description": "Count of unique customers"
+    },
+    {
+      "name": "New Customers This Month",
+      "table": "Customers",
+      "dax": "CALCULATE(DISTINCTCOUNT(Customers[CustomerID]), MONTH(Customers[JoinDate]) = MONTH(TODAY()) && YEAR(Customers[JoinDate]) = YEAR(TODAY()))",
+      "description": "New customers acquired this month"
+    },
+    {
+      "name": "Average Party Size",
+      "table": "Transactions",
+      "dax": "AVERAGEX(VALUES(Transactions[TransactionID]), COUNTROWS(RELATEDTABLE(Transactions)))",
+      "description": "Average number of people per transaction"
+    },
+    {
+      "name": "Customer Lifetime Value",
+      "table": "Customers",
+      "dax": "DIVIDE([Total Revenue], [Total Customers])",
+      "description": "Average revenue per customer"
+    },
+    {
+      "name": "New Customers Daily",
+      "table": "Customers",
+      "dax": "CALCULATE(DISTINCTCOUNT(Customers[CustomerID]), Customers[JoinDate] = MAX(Calendar[Date]))",
+      "description": "New customers per day"
+    },
+    {
+      "name": "Total Spent",
+      "table": "Customers",
+      "dax": "SUMX(RELATEDTABLE(Transactions), Transactions[Amount])",
+      "description": "Total amount spent per customer"
+    },
+    {
+      "name": "Visit Count",
+      "table": "Customers",
+      "dax": "COUNTROWS(RELATEDTABLE(Transactions))",
+      "description": "Number of visits per customer"
+    },
+    {
+      "name": "Last Visit Date",
+      "table": "Customers",
+      "dax": "MAX(RELATEDTABLE(Transactions)[Date])",
+      "description": "Most recent visit date"
+    },
+    {
+      "name": "Labor Cost Percentage",
+      "table": "Labor",
+      "dax": "DIVIDE([Daily Labor Cost], [Total Revenue]) * 100",
+      "description": "Labor cost as percentage of revenue"
+    },
+    {
+      "name": "Total Labor Hours",
+      "table": "Labor",
+      "dax": "SUM(Labor[HoursWorked])",
+      "description": "Total hours worked"
+    },
+    {
+      "name": "Revenue per Labor Hour",
+      "table": "Labor",
+      "dax": "DIVIDE([Total Revenue], [Total Labor Hours])",
+      "description": "Revenue efficiency per labor hour"
+    },
+    {
+      "name": "Daily Labor Cost",
+      "table": "Labor",
+      "dax": "SUMX(Labor, Labor[HoursWorked] * Labor[HourlyCost])",
+      "description": "Total daily labor cost"
+    },
+    {
+      "name": "Day Part",
+      "table": "Transactions",
+      "dax": "VAR HourOfDay = HOUR(Transactions[Date]) RETURN SWITCH(TRUE(), HourOfDay < 12, \"Morning\", HourOfDay < 17, \"Afternoon\", HourOfDay < 21, \"Evening\", \"Night\")",
+      "description": "Time period of day for transactions"
+    },
+    {
+      "name": "Utilization Percentage",
+      "table": "Activities",
+      "dax": "VAR ActivityTransactions = COUNTROWS(RELATEDTABLE(Transactions)) VAR TotalTransactions = COUNTROWS(ALL(Transactions)) RETURN DIVIDE(ActivityTransactions, TotalTransactions) * 100",
+      "description": "Activity utilization as percentage of total"
+    },
+    {
+      "name": "Labor Efficiency Score",
+      "table": "Labor",
+      "dax": "VAR OptimalRatio = 0.25 VAR CurrentRatio = [Labor Cost Percentage] / 100 RETURN (1 - ABS(CurrentRatio - OptimalRatio) / OptimalRatio) * 100",
+      "description": "Labor efficiency score based on optimal ratios"
+    }
+  ]
+}

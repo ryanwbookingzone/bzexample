@@ -1,0 +1,14 @@
+python-dotenv
+livekit-agents
+livekit-plugins-openai
+llama-index-core
+llama-index-vector-stores-qdrant
+qdrant-client
+httpx
+openai-whisper
+torch
+numpy
+sentence-transformers
+beautifulsoup4
+llama-index-readers-web
+

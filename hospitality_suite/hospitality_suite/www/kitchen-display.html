@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Kitchen Display System - Hospitality ONE</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+			background: #1a1a1a;
+			color: #fff;
+			overflow-x: hidden;
+		}
+
+		.kds-header {
+			background: #2d2d2d;
+			padding: 20px;
+			border-bottom: 3px solid #4CAF50;
+		}
+
+		.kds-header h1 {
+			font-size: 32px;
+			margin-bottom: 8px;
+		}
+
+		.kds-header .outlet-name {
+			font-size: 18px;
+			color: #aaa;
+		}
+
+		.stations-container {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+			gap: 20px;
+			padding: 20px;
+		}
+
+		.station-card {
+			background: #2d2d2d;
+			border-radius: 8px;
+			padding: 20px;
+			border-left: 4px solid #4CAF50;
+		}
+
+		.station-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 20px;
+			padding-bottom: 10px;
+			border-bottom: 2px solid #444;
+		}
+
+		.station-name {
+			font-size: 24px;
+			font-weight: 700;
+			color: #4CAF50;
+		}
+
+		.station-count {
+			background: #4CAF50;
+			color: white;
+			padding: 4px 12px;
+			border-radius: 12px;
+			font-weight: 600;
+		}
+
+		.order-card {
+			background: #1e1e1e;
+			border-radius: 6px;
+			padding: 16px;
+			margin-bottom: 12px;
+			border-left: 4px solid #FF9800;
+			transition: all 0.3s;
+		}
+
+		.order-card.new {
+			border-left-color: #FF9800;
+			animation: pulse 2s infinite;
+		}
+
+		.order-card.in-progress {
+			border-left-color: #2196F3;
+		}
+
+		.order-card.ready {
+			border-left-color: #4CAF50;
+		}
+
+		@keyframes pulse {
+			0%, 100% { opacity: 1; }
+			50% { opacity: 0.7; }
+		}
+
+		.order-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 12px;
+		}
+
+		.order-number {
+			font-size: 20px;
+			font-weight: 700;
+			color: #4CAF50;
+		}
+
+		.order-time {
+			font-size: 14px;
+			color: #aaa;
+		}
+
+		.order-items {
+			margin-top: 12px;
+		}
+
+		.order-item {
+			display: flex;
+			justify-content: space-between;
+			align-items: flex-start;
+			padding: 8px 0;
+			border-bottom: 1px solid #333;
+		}
+
+		.order-item:last-child {
+			border-bottom: none;
+		}
+
+		.item-details {
+			flex: 1;
+		}
+
+		.item-name {
+			font-weight: 600;
+			margin-bottom: 4px;
+		}
+
+		.item-modifiers {
+			font-size: 12px;
+			color: #aaa;
+			margin-left: 12px;
+		}
+
+		.item-special {
+			font-size: 12px;
+			color: #FF9800;
+			margin-top: 4px;
+			font-style: italic;
+		}
+
+		.item-quantity {
+			background: #444;
+			padding: 4px 8px;
+			border-radius: 4px;
+			font-weight: 700;
+			margin-left: 12px;
+		}
+
+		.order-footer {
+			margin-top: 12px;
+			padding-top: 12px;
+			border-top: 1px solid #333;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+
+		.fire-time {
+			font-size: 14px;
+			color: #FF9800;
+		}
+
+		.ready-time {
+			font-size: 14px;
+			color: #4CAF50;
+		}
+
+		.status-badge {
+			padding: 4px 12px;
+			border-radius: 12px;
+			font-size: 12px;
+			font-weight: 600;
+		}
+
+		.status-new {
+			background: #FF9800;
+			color: white;
+		}
+
+		.status-in-progress {
+			background: #2196F3;
+			color: white;
+		}
+
+		.status-ready {
+			background: #4CAF50;
+			color: white;
+		}
+	</style>
+</head>
+<body>
+	<div class="kds-header">
+		<h1>🍳 Kitchen Display System</h1>
+		<div class="outlet-name" id="outlet-name">Loading...</div>
+	</div>
+
+	<div class="stations-container" id="stations-container">
+		<!-- Stations will be loaded here -->
+	</div>
+
+	<script>
+		// Sample KDS data
+		const stations = [
+			{
+				name: 'Grill Station',
+				code: 'GRILL',
+				orders: [
+					{
+						orderNumber: 'ORD-1001',
+						orderTime: '12:15 PM',
+						fireTime: '12:20 PM',
+						status: 'new',
+						items: [
+							{name: 'Grilled Chicken', quantity: 2, modifiers: ['Well Done'], special: 'No butter'},
+							{name: 'Ribeye Steak', quantity: 1, modifiers: ['Medium Rare'], special: ''}
+						]
+					},
+					{
+						orderNumber: 'ORD-1002',
+						orderTime: '12:10 PM',
+						fireTime: '12:15 PM',
+						status: 'in-progress',
+						items: [
+							{name: 'Grilled Salmon', quantity: 1, modifiers: ['Lemon'], special: ''}
+						]
+					}
+				]
+			},
+			{
+				name: 'Fry Station',
+				code: 'FRY',
+				orders: [
+					{
+						orderNumber: 'ORD-1003',
+						orderTime: '12:18 PM',
+						fireTime: '12:22 PM',
+						status: 'new',
+						items: [
+							{name: 'French Fries', quantity: 2, modifiers: ['Extra Crispy'], special: ''},
+							{name: 'Onion Rings', quantity: 1, modifiers: [], special: ''}
+						]
+					},
+					{
+						orderNumber: 'ORD-1004',
+						orderTime: '12:12 PM',
+						fireTime: '12:16 PM',
+						status: 'ready',
+						items: [
+							{name: 'Chicken Wings', quantity: 1, modifiers: ['Buffalo Sauce'], special: 'Extra sauce on side'}
+						]
+					}
+				]
+			},
+			{
+				name: 'Salad Station',
+				code: 'SALAD',
+				orders: [
+					{
+						orderNumber: 'ORD-1005',
+						orderTime: '12:20 PM',
+						fireTime: '12:23 PM',
+						status: 'new',
+						items: [
+							{name: 'Caesar Salad', quantity: 1, modifiers: ['No Croutons', 'Extra Dressing'], special: 'Dressing on side'},
+							{name: 'Garden Salad', quantity: 1, modifiers: ['No Onions'], special: ''}
+						]
+					}
+				]
+			},
+			{
+				name: 'Pizza Station',
+				code: 'PIZZA',
+				orders: [
+					{
+						orderNumber: 'ORD-1006',
+						orderTime: '12:14 PM',
+						fireTime: '12:18 PM',
+						status: 'in-progress',
+						items: [
+							{name: 'Margherita Pizza', quantity: 1, modifiers: ['Large', 'Thin Crust'], special: 'Extra basil'},
+							{name: 'Pepperoni Pizza', quantity: 1, modifiers: ['Medium'], special: ''}
+						]
+					}
+				]
+			}
+		];
+
+		function renderStations() {
+			const container = document.getElementById('stations-container');
+			container.innerHTML = stations.map(station => `
+				<div class="station-card">
+					<div class="station-header">
+						<div class="station-name">${station.name}</div>
+						<div class="station-count">${station.orders.length}</div>
+					</div>
+					<div class="orders-list">
+						${station.orders.map(order => `
+							<div class="order-card ${order.status}">
+								<div class="order-header">
+									<div>
+										<div class="order-number">${order.orderNumber}</div>
+										<div class="order-time">Ordered: ${order.orderTime}</div>
+									</div>
+									<div class="status-badge status-${order.status}">
+										${order.status === 'new' ? 'NEW' : order.status === 'in-progress' ? 'IN PROGRESS' : 'READY'}
+									</div>
+								</div>
+								<div class="order-items">
+									${order.items.map(item => `
+										<div class="order-item">
+											<div class="item-details">
+												<div class="item-name">${item.name}</div>
+												${item.modifiers.length > 0 ? `<div class="item-modifiers">${item.modifiers.join(', ')}</div>` : ''}
+												${item.special ? `<div class="item-special">⚠️ ${item.special}</div>` : ''}
+											</div>
+											<div class="item-quantity">x${item.quantity}</div>
+										</div>
+									`).join('')}
+								</div>
+								<div class="order-footer">
+									<div class="fire-time">🔥 Fire: ${order.fireTime}</div>
+									${order.status === 'ready' ? `<div class="ready-time">✅ Ready</div>` : ''}
+								</div>
+							</div>
+						`).join('')}
+					</div>
+				</div>
+			`).join('');
+		}
+
+		// Update outlet name
+		document.getElementById('outlet-name').textContent = 'Dave & Buster\'s Times Square • ' + new Date().toLocaleTimeString();
+
+		// Render stations
+		renderStations();
+
+		// Auto-refresh every 5 seconds
+		setInterval(() => {
+			document.getElementById('outlet-name').textContent = 'Dave & Buster\'s Times Square • ' + new Date().toLocaleTimeString();
+			renderStations();
+		}, 5000);
+	</script>
+</body>
+</html>
+

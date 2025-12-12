@@ -1,0 +1,20 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Entertainment_Demo_Data"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Entertainment_Demo_Data
+ref table DateTableTemplate_89e28038-d8c3-448e-847e-134a5af34709
+ref table LocalDateTable_a2f14c99-c2e9-4e4a-933b-6b4aa5bc21a8
+
+ref cultureInfo en-US
+

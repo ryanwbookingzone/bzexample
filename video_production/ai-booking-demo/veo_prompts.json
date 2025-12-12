@@ -1,0 +1,66 @@
+[
+  {
+    "scene_number": 1,
+    "scene_name": "Introduction",
+    "duration": "15 seconds",
+    "veo_prompt": "Professional software interface demonstration:\n\nShow BookingZone dashboard with AI button highlighted\n\nStyle: Modern UI, clean design, smooth cursor movements\nColor scheme: Purple and blue gradients (BookingZone brand)\nQuality: 1080p, crystal clear text\nCamera: Slow zoom in\nLighting: Bright, professional\nMood: Engaging, helpful, modern\n\nText on screen: \"Welcome to BookingZone AI Booking - the fastest way to create reservations\"\n\nShow: BookingZone software interface with clear UI elements, realistic mouse cursor, smooth animations",
+    "narration": "Welcome to BookingZone AI Booking - the fastest way to create reservations",
+    "notes": "Use this prompt in ReelMind.ai or Google AI Studio for Veo 3 generation"
+  },
+  {
+    "scene_number": 2,
+    "scene_name": "AI Button Click",
+    "duration": "10 seconds",
+    "veo_prompt": "Professional software interface demonstration:\n\nUser clicks purple AI assistant button, chat window opens\n\nStyle: Modern UI, clean design, smooth cursor movements\nColor scheme: Purple and blue gradients (BookingZone brand)\nQuality: 1080p, crystal clear text\nCamera: Focus on cursor, slight zoom\nLighting: Bright, professional\nMood: Engaging, helpful, modern\n\nText on screen: \"Simply click the AI assistant button to get started\"\n\nShow: BookingZone software interface with clear UI elements, realistic mouse cursor, smooth animations",
+    "narration": "Simply click the AI assistant button to get started",
+    "notes": "Use this prompt in ReelMind.ai or Google AI Studio for Veo 3 generation"
+  },
+  {
+    "scene_number": 3,
+    "scene_name": "Natural Language Command",
+    "duration": "15 seconds",
+    "veo_prompt": "Professional software interface demonstration:\n\nUser types \"Book a party for 10 kids this Saturday at 2pm\"\n\nStyle: Modern UI, clean design, smooth cursor movements\nColor scheme: Purple and blue gradients (BookingZone brand)\nQuality: 1080p, crystal clear text\nCamera: Static with smooth panning\nLighting: Bright, professional\nMood: Engaging, helpful, modern\n\nText on screen: \"Tell the AI what you need in plain English, just like talking to a person\"\n\nShow: BookingZone software interface with clear UI elements, realistic mouse cursor, smooth animations",
+    "narration": "Tell the AI what you need in plain English, just like talking to a person",
+    "notes": "Use this prompt in ReelMind.ai or Google AI Studio for Veo 3 generation"
+  },
+  {
+    "scene_number": 4,
+    "scene_name": "AI Understanding",
+    "duration": "15 seconds",
+    "veo_prompt": "Professional software interface demonstration:\n\nAI processes request, shows understanding with checkmarks\n\nStyle: Modern UI, clean design, smooth cursor movements\nColor scheme: Purple and blue gradients (BookingZone brand)\nQuality: 1080p, crystal clear text\nCamera: Static with smooth panning\nLighting: Bright, professional\nMood: Engaging, helpful, modern\n\nText on screen: \"The AI instantly understands your date, time, and guest count\"\n\nShow: BookingZone software interface with clear UI elements, realistic mouse cursor, smooth animations",
+    "narration": "The AI instantly understands your date, time, and guest count",
+    "notes": "Use this prompt in ReelMind.ai or Google AI Studio for Veo 3 generation"
+  },
+  {
+    "scene_number": 5,
+    "scene_name": "Availability Check",
+    "duration": "10 seconds",
+    "veo_prompt": "Professional software interface demonstration:\n\nSystem checks calendar, shows available slots\n\nStyle: Modern UI, clean design, smooth cursor movements\nColor scheme: Purple and blue gradients (BookingZone brand)\nQuality: 1080p, crystal clear text\nCamera: Static with smooth panning\nLighting: Bright, professional\nMood: Engaging, helpful, modern\n\nText on screen: \"It automatically checks availability and prevents conflicts\"\n\nShow: BookingZone software interface with clear UI elements, realistic mouse cursor, smooth animations",
+    "narration": "It automatically checks availability and prevents conflicts",
+    "notes": "Use this prompt in ReelMind.ai or Google AI Studio for Veo 3 generation"
+  },
+  {
+    "scene_number": 6,
+    "scene_name": "Booking Confirmation",
+    "duration": "15 seconds",
+    "veo_prompt": "Professional software interface demonstration:\n\nBooking created, confirmation shown with booking details\n\nStyle: Modern UI, clean design, smooth cursor movements\nColor scheme: Purple and blue gradients (BookingZone brand)\nQuality: 1080p, crystal clear text\nCamera: Static with slight zoom out\nLighting: Bright, professional\nMood: Engaging, helpful, modern\n\nText on screen: \"Your booking is created instantly with all details confirmed\"\n\nShow: BookingZone software interface with clear UI elements, realistic mouse cursor, smooth animations",
+    "narration": "Your booking is created instantly with all details confirmed",
+    "notes": "Use this prompt in ReelMind.ai or Google AI Studio for Veo 3 generation"
+  },
+  {
+    "scene_number": 7,
+    "scene_name": "Calendar View",
+    "duration": "10 seconds",
+    "veo_prompt": "Professional software interface demonstration:\n\nBooking appears in calendar view, highlighted\n\nStyle: Modern UI, clean design, smooth cursor movements\nColor scheme: Purple and blue gradients (BookingZone brand)\nQuality: 1080p, crystal clear text\nCamera: Static with smooth panning\nLighting: Bright, professional\nMood: Engaging, helpful, modern\n\nText on screen: \"See your new booking immediately in the calendar\"\n\nShow: BookingZone software interface with clear UI elements, realistic mouse cursor, smooth animations",
+    "narration": "See your new booking immediately in the calendar",
+    "notes": "Use this prompt in ReelMind.ai or Google AI Studio for Veo 3 generation"
+  },
+  {
+    "scene_number": 8,
+    "scene_name": "Call to Action",
+    "duration": "10 seconds",
+    "veo_prompt": "Professional software interface demonstration:\n\nShow \"Try AI Booking Now\" button with BookingZone logo\n\nStyle: Modern UI, clean design, smooth cursor movements\nColor scheme: Purple and blue gradients (BookingZone brand)\nQuality: 1080p, crystal clear text\nCamera: Static with slight zoom out\nLighting: Bright, professional\nMood: Engaging, helpful, modern\n\nText on screen: \"Start booking smarter with AI today\"\n\nShow: BookingZone software interface with clear UI elements, realistic mouse cursor, smooth animations",
+    "narration": "Start booking smarter with AI today",
+    "notes": "Use this prompt in ReelMind.ai or Google AI Studio for Veo 3 generation"
+  }
+]

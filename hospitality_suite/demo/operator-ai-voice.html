@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Operator - Voice-First AI Assistant</title>
+	<script src="https://cdn.tailwindcss.com"></script>
+	<style>
+		@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+		
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: 'Inter', sans-serif;
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			min-height: 100vh;
+			overflow: hidden;
+		}
+
+		.voice-container {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			min-height: 100vh;
+			padding: 20px;
+			position: relative;
+		}
+
+		.greeting {
+			text-align: center;
+			color: white;
+			margin-bottom: 40px;
+			animation: fadeIn 0.8s ease-in;
+		}
+
+		.greeting h1 {
+			font-size: 56px;
+			font-weight: 800;
+			margin-bottom: 16px;
+			text-shadow: 0 4px 12px rgba(0,0,0,0.2);
+		}
+
+		.greeting p {
+			font-size: 24px;
+			font-weight: 300;
+			opacity: 0.95;
+		}
+
+		/* Main Voice Button */
+		.voice-main-button {
+			width: 180px;
+			height: 180px;
+			border-radius: 50%;
+			background: white;
+			border: none;
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+			transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+			position: relative;
+			z-index: 10;
+		}
+
+		.voice-main-button:hover {
+			transform: scale(1.08);
+			box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+		}
+
+		.voice-main-button.listening {
+			animation: pulseListening 1.5s infinite;
+			background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+		}
+
+		.voice-main-button.processing {
+			animation: spin 2s linear infinite;
+			background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+		}
+
+		@keyframes pulseListening {
+			0%, 100% {
+				transform: scale(1);
+				box-shadow: 0 20px 60px rgba(239, 68, 68, 0.5);
+			}
+			50% {
+				transform: scale(1.1);
+				box-shadow: 0 30px 80px rgba(239, 68, 68, 0.7);
+			}
+		}
+
+		@keyframes spin {
+			from { transform: rotate(0deg); }
+			to { transform: rotate(360deg); }
+		}
+
+		@keyframes fadeIn {
+			from { opacity: 0; transform: translateY(20px); }
+			to { opacity: 1; transform: translateY(0); }
+		}
+
+		.mic-icon {
+			font-size: 64px;
+			color: #667eea;
+		}
+
+		.voice-main-button.listening .mic-icon {
+			color: white;
+		}
+
+		.voice-main-button.processing .mic-icon {
+			color: white;
+		}
+
+		/* Quick Actions */
+		.quick-actions {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			gap: 16px;
+			margin-top: 48px;
+			max-width: 800px;
+			width: 100%;
+			animation: fadeIn 1s ease-in 0.3s backwards;
+		}
+
+		.quick-action {
+			background: rgba(255, 255, 255, 0.15);
+			backdrop-filter: blur(10px);
+			border: 2px solid rgba(255, 255, 255, 0.2);
+			border-radius: 16px;
+			padding: 24px;
+			color: white;
+			text-align: center;
+			cursor: pointer;
+			transition: all 0.3s;
+		}
+
+		.quick-action:hover {
+			background: rgba(255, 255, 255, 0.25);
+			transform: translateY(-4px);
+			box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+		}
+
+		.quick-action-icon {
+			font-size: 32px;
+			margin-bottom: 8px;
+		}
+
+		.quick-action-label {
+			font-size: 14px;
+			font-weight: 600;
+		}
+
+		/* Conversation Panel */
+		.conversation-panel {
+			position: fixed;
+			bottom: 0;
+			left: 0;
+			right: 0;
+			background: white;
+			border-radius: 32px 32px 0 0;
+			padding: 32px;
+			max-height: 60vh;
+			transform: translateY(100%);
+			transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+			box-shadow: 0 -10px 60px rgba(0,0,0,0.3);
+			overflow-y: auto;
+		}
+
+		.conversation-panel.active {
+			transform: translateY(0);
+		}
+
+		.conversation-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 24px;
+			padding-bottom: 16px;
+			border-bottom: 2px solid #f3f4f6;
+		}
+
+		.conversation-header h3 {
+			font-size: 24px;
+			font-weight: 700;
+			color: #1f2937;
+		}
+
+		.close-conversation {
+			background: #f3f4f6;
+			border: none;
+			width: 40px;
+			height: 40px;
+			border-radius: 50%;
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 24px;
+			color: #6b7280;
+			transition: all 0.2s;
+		}
+
+		.close-conversation:hover {
+			background: #e5e7eb;
+			color: #1f2937;
+		}
+
+		.messages {
+			display: flex;
+			flex-direction: column;
+			gap: 16px;
+			margin-bottom: 24px;
+		}
+
+		.message {
+			display: flex;
+			gap: 12px;
+			animation: slideIn 0.3s ease-out;
+		}
+
+		@keyframes slideIn {
+			from {
+				opacity: 0;
+				transform: translateY(10px);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		.message.user {
+			flex-direction: row-reverse;
+		}
+
+		.message-avatar {
+			width: 40px;
+			height: 40px;
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-weight: 600;
+			flex-shrink: 0;
+		}
+
+		.message.user .message-avatar {
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			color: white;
+		}
+
+		.message.assistant .message-avatar {
+			background: #f3f4f6;
+			color: #1f2937;
+		}
+
+		.message-content {
+			background: #f3f4f6;
+			padding: 16px 20px;
+			border-radius: 20px;
+			max-width: 70%;
+			font-size: 15px;
+			line-height: 1.6;
+		}
+
+		.message.user .message-content {
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			color: white;
+			border-radius: 20px 20px 4px 20px;
+		}
+
+		.message.assistant .message-content {
+			border-radius: 20px 20px 20px 4px;
+		}
+
+		/* Suggestions */
+		.suggestions {
+			display: flex;
+			gap: 12px;
+			flex-wrap: wrap;
+			margin-top: 16px;
+		}
+
+		.suggestion-chip {
+			background: rgba(102, 126, 234, 0.1);
+			border: 2px solid rgba(102, 126, 234, 0.3);
+			color: #667eea;
+			padding: 10px 20px;
+			border-radius: 24px;
+			font-size: 14px;
+			font-weight: 600;
+			cursor: pointer;
+			transition: all 0.2s;
+		}
+
+		.suggestion-chip:hover {
+			background: rgba(102, 126, 234, 0.2);
+			border-color: #667eea;
+			transform: translateY(-2px);
+		}
+
+		/* Transcript Display */
+		.transcript {
+			position: fixed;
+			bottom: 200px;
+			left: 50%;
+			transform: translateX(-50%);
+			background: white;
+			padding: 16px 32px;
+			border-radius: 24px;
+			box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+			font-size: 18px;
+			color: #1f2937;
+			font-weight: 500;
+			opacity: 0;
+			pointer-events: none;
+			transition: all 0.3s;
+		}
+
+		.transcript.active {
+			opacity: 1;
+		}
+
+		/* Status Message */
+		.status-message {
+			position: fixed;
+			top: 32px;
+			left: 50%;
+			transform: translateX(-50%);
+			background: rgba(255, 255, 255, 0.95);
+			backdrop-filter: blur(10px);
+			padding: 16px 32px;
+			border-radius: 16px;
+			box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+			font-size: 16px;
+			font-weight: 600;
+			color: #1f2937;
+			opacity: 0;
+			pointer-events: none;
+			transition: all 0.3s;
+		}
+
+		.status-message.active {
+			opacity: 1;
+		}
+
+		/* Data Cards */
+		.data-cards {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+			gap: 16px;
+			margin-top: 24px;
+		}
+
+		.data-card {
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			border-radius: 16px;
+			padding: 24px;
+			color: white;
+			text-align: center;
+		}
+
+		.data-card-value {
+			font-size: 36px;
+			font-weight: 800;
+			margin-bottom: 8px;
+		}
+
+		.data-card-label {
+			font-size: 14px;
+			opacity: 0.9;
+			font-weight: 500;
+		}
+
+		/* Responsive */
+		@media (max-width: 768px) {
+			.greeting h1 {
+				font-size: 40px;
+			}
+
+			.quick-actions {
+				grid-template-columns: repeat(2, 1fr);
+			}
+
+			.voice-main-button {
+				width: 140px;
+				height: 140px;
+			}
+
+			.mic-icon {
+				font-size: 48px;
+			}
+		}
+	</style>
+</head>
+<body>
+	<div class="voice-container">
+		<!-- Greeting -->
+		<div class="greeting">
+			<h1>👋 Hey Sarah!</h1>
+			<p id="greeting-message">Tap the mic to get started</p>
+		</div>
+
+		<!-- Main Voice Button -->
+		<button id="voice-button" class="voice-main-button" aria-label="Voice Assistant">
+			<div class="mic-icon">🎤</div>
+		</button>
+
+		<!-- Quick Actions -->
+		<div class="quick-actions">
+			<div class="quick-action" onclick="quickAction('Show today\'s performance')">
+				<div class="quick-action-icon">📊</div>
+				<div class="quick-action-label">Today's Numbers</div>
+			</div>
+			<div class="quick-action" onclick="quickAction('Upload new video')">
+				<div class="quick-action-icon">📹</div>
+				<div class="quick-action-label">Upload Video</div>
+			</div>
+			<div class="quick-action" onclick="quickAction('What should I focus on today?')">
+				<div class="quick-action-icon">💡</div>
+				<div class="quick-action-label">AI Suggestions</div>
+			</div>
+			<div class="quick-action" onclick="quickAction('Show recent bookings')">
+				<div class="quick-action-icon">📅</div>
+				<div class="quick-action-label">Bookings</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Transcript Display -->
+	<div id="transcript" class="transcript"></div>
+
+	<!-- Status Message -->
+	<div id="status-message" class="status-message"></div>
+
+	<!-- Conversation Panel -->
+	<div id="conversation-panel" class="conversation-panel">
+		<div class="conversation-header">
+			<h3>Conversation with Alex</h3>
+			<button id="close-conversation" class="close-conversation">×</button>
+		</div>
+		<div id="messages" class="messages"></div>
+		<div id="suggestions" class="suggestions"></div>
+		<div id="data-display"></div>
+	</div>
+
+	<script>
+		// Voice Assistant Class
+		class VoiceFirstAssistant {
+			constructor() {
+				this.sessionId = this.generateSessionId();
+				this.recognition = null;
+				this.isListening = false;
+				this.conversationHistory = [];
+				this.apiBaseUrl = 'http://localhost:5000/api/v1/ai';
+				
+				this.init();
+			}
+
+			generateSessionId() {
+				return 'session_' + Math.random().toString(36).substr(2, 9) + '_' + Date.now();
+			}
+
+			init() {
+				// Setup Web Speech API
+				if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+					const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+					this.recognition = new SpeechRecognition();
+					this.recognition.continuous = false;
+					this.recognition.interimResults = true;
+					this.recognition.lang = 'en-US';
+
+					this.recognition.onstart = () => this.onListeningStart();
+					this.recognition.onresult = (e) => this.onSpeechResult(e);
+					this.recognition.onerror = (e) => this.onSpeechError(e);
+					this.recognition.onend = () => this.onListeningEnd();
+				}
+
+				// Setup event listeners
+				document.getElementById('voice-button').addEventListener('click', () => this.toggleListening());
+				document.getElementById('close-conversation').addEventListener('click', () => this.closeConversation());
+
+				// Load proactive insights
+				this.loadProactiveInsights();
+			}
+
+			toggleListening() {
+				if (this.isListening) {
+					this.stopListening();
+				} else {
+					this.startListening();
+				}
+			}
+
+			startListening() {
+				if (!this.recognition) {
+					this.showStatus('Voice recognition not supported. Please use a modern browser.', 'error');
+					return;
+				}
+
+				try {
+					this.recognition.start();
+				} catch (error) {
+					console.error('Error starting recognition:', error);
+					this.showStatus('Could not start voice recognition', 'error');
+				}
+			}
+
+			stopListening() {
+				if (this.recognition && this.isListening) {
+					this.recognition.stop();
+				}
+			}
+
+			onListeningStart() {
+				this.isListening = true;
+				const button = document.getElementById('voice-button');
+				button.classList.add('listening');
+				this.showStatus('🎤 Listening...', 'info');
+			}
+
+			onListeningEnd() {
+				this.isListening = false;
+				const button = document.getElementById('voice-button');
+				button.classList.remove('listening');
+				button.classList.remove('processing');
+				this.hideStatus();
+			}
+
+			onSpeechResult(event) {
+				let interimTranscript = '';
+				let finalTranscript = '';
+
+				for (let i = event.resultIndex; i < event.results.length; i++) {
+					const transcript = event.results[i][0].transcript;
+					if (event.results[i].isFinal) {
+						finalTranscript += transcript;
+					} else {
+						interimTranscript += transcript;
+					}
+				}
+
+				// Show transcript
+				if (interimTranscript) {
+					this.showTranscript(interimTranscript);
+				}
+
+				// Process final transcript
+				if (finalTranscript) {
+					this.showTranscript(finalTranscript);
+					this.processCommand(finalTranscript);
+				}
+			}
+
+			onSpeechError(event) {
+				console.error('Speech recognition error:', event.error);
+				this.isListening = false;
+				const button = document.getElementById('voice-button');
+				button.classList.remove('listening');
+				
+				if (event.error !== 'no-speech') {
+					this.showStatus('Error: ' + event.error, 'error');
+				}
+			}
+
+			showTranscript(text) {
+				const transcript = document.getElementById('transcript');
+				transcript.textContent = text;
+				transcript.classList.add('active');
+				
+				setTimeout(() => {
+					transcript.classList.remove('active');
+				}, 3000);
+			}
+
+			showStatus(message, type = 'info') {
+				const status = document.getElementById('status-message');
+				status.textContent = message;
+				status.classList.add('active');
+				
+				setTimeout(() => {
+					status.classList.remove('active');
+				}, 3000);
+			}
+
+			hideStatus() {
+				const status = document.getElementById('status-message');
+				status.classList.remove('active');
+			}
+
+			async processCommand(command) {
+				// Show processing state
+				const button = document.getElementById('voice-button');
+				button.classList.add('processing');
+				this.showStatus('🤔 Thinking...', 'info');
+
+				// Add user message to conversation
+				this.addMessage('user', command);
+				this.openConversation();
+
+				try {
+					// Call AI API
+					const response = await fetch(`${this.apiBaseUrl}/voice-command`, {
+						method: 'POST',
+						headers: {
+							'Content-Type': 'application/json'
+						},
+						body: JSON.stringify({
+							transcript: command,
+							sessionId: this.sessionId,
+							venueContext: {
+								venueName: 'TopBowl Entertainment',
+								venueType: 'bowling_arcade',
+								location: 'Los Angeles'
+							}
+						})
+					});
+
+					if (!response.ok) {
+						throw new Error('API request failed');
+					}
+
+					const data = await response.json();
+
+					// Add assistant response
+					this.addMessage('assistant', data.response);
+
+					// Show suggestions
+					if (data.suggestions && data.suggestions.length > 0) {
+						this.showSuggestions(data.suggestions);
+					}
+
+					// Execute actions
+					if (data.actions && data.actions.length > 0) {
+						this.executeActions(data.actions);
+					}
+
+					// Speak response (optional)
+					this.speak(data.response);
+
+				} catch (error) {
+					console.error('Error processing command:', error);
+					this.addMessage('assistant', "I'm having trouble connecting right now. Please check your internet connection.");
+				} finally {
+					button.classList.remove('processing');
+					this.hideStatus();
+				}
+			}
+
+			addMessage(role, content) {
+				const messagesContainer = document.getElementById('messages');
+				const messageEl = document.createElement('div');
+				messageEl.className = `message ${role}`;
+				
+				const avatar = document.createElement('div');
+				avatar.className = 'message-avatar';
+				avatar.textContent = role === 'user' ? 'S' : '🤖';
+				
+				const contentEl = document.createElement('div');
+				contentEl.className = 'message-content';
+				contentEl.textContent = content;
+				
+				messageEl.appendChild(avatar);
+				messageEl.appendChild(contentEl);
+				messagesContainer.appendChild(messageEl);
+				
+				// Scroll to bottom
+				messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+				// Store in history
+				this.conversationHistory.push({ role, content });
+			}
+
+			showSuggestions(suggestions) {
+				const suggestionsContainer = document.getElementById('suggestions');
+				suggestionsContainer.innerHTML = '';
+				
+				suggestions.forEach(suggestion => {
+					const chip = document.createElement('div');
+					chip.className = 'suggestion-chip';
+					chip.textContent = suggestion;
+					chip.onclick = () => this.processCommand(suggestion);
+					suggestionsContainer.appendChild(chip);
+				});
+			}
+
+			openConversation() {
+				const panel = document.getElementById('conversation-panel');
+				panel.classList.add('active');
+			}
+
+			closeConversation() {
+				const panel = document.getElementById('conversation-panel');
+				panel.classList.remove('active');
+			}
+
+			speak(text) {
+				if ('speechSynthesis' in window) {
+					const utterance = new SpeechSynthesisUtterance(text);
+					utterance.rate = 1.0;
+					utterance.pitch = 1.0;
+					utterance.volume = 0.8;
+					window.speechSynthesis.speak(utterance);
+				}
+			}
+
+			executeActions(actions) {
+				actions.forEach(action => {
+					if (action.type === 'show_analytics' && action.data) {
+						this.displayAnalytics(action.data);
+					} else if (action.type === 'show_bookings' && action.data) {
+						this.displayBookings(action.data);
+					} else if (action.type === 'show_revenue' && action.data) {
+						this.displayRevenue(action.data);
+					}
+				});
+			}
+
+			displayAnalytics(data) {
+				const display = document.getElementById('data-display');
+				display.innerHTML = `
+					<div class="data-cards">
+						<div class="data-card">
+							<div class="data-card-value">${data.views_today || '1,247'}</div>
+							<div class="data-card-label">Views Today</div>
+						</div>
+						<div class="data-card">
+							<div class="data-card-value">${data.bookings_today || '23'}</div>
+							<div class="data-card-label">Bookings Today</div>
+						</div>
+						<div class="data-card">
+							<div class="data-card-value">${Math.round((data.conversion_rate || 0.067) * 100)}%</div>
+							<div class="data-card-label">Conversion Rate</div>
+						</div>
+					</div>
+				`;
+			}
+
+			displayRevenue(data) {
+				const display = document.getElementById('data-display');
+				display.innerHTML = `
+					<div class="data-cards">
+						<div class="data-card">
+							<div class="data-card-value">$${(data.today || 5420).toLocaleString()}</div>
+							<div class="data-card-label">Today's Revenue</div>
+						</div>
+						<div class="data-card">
+							<div class="data-card-value">$${(data.week_to_date || 32150).toLocaleString()}</div>
+							<div class="data-card-label">Week to Date</div>
+						</div>
+						<div class="data-card">
+							<div class="data-card-value">+${Math.round((data.growth_vs_last_week || 0.18) * 100)}%</div>
+							<div class="data-card-label">Growth vs Last Week</div>
+						</div>
+					</div>
+				`;
+			}
+
+			async loadProactiveInsights() {
+				try {
+					const response = await fetch(`${this.apiBaseUrl}/insights?venueId=1`);
+					if (response.ok) {
+						const data = await response.json();
+						if (data.insights && data.insights.length > 0) {
+							// Show proactive notification
+							setTimeout(() => {
+								const insight = data.insights[0];
+								this.addMessage('assistant', `💡 ${insight.message}`);
+								this.openConversation();
+							}, 2000);
+						}
+					}
+				} catch (error) {
+					console.error('Error loading insights:', error);
+				}
+			}
+		}
+
+		// Quick Action Helper
+		function quickAction(command) {
+			if (window.assistant) {
+				window.assistant.processCommand(command);
+			}
+		}
+
+		// Initialize on page load
+		window.addEventListener('DOMContentLoaded', () => {
+			window.assistant = new VoiceFirstAssistant();
+			
+			// Update greeting based on time
+			const hour = new Date().getHours();
+			let greeting = 'Good morning';
+			if (hour >= 12 && hour < 17) greeting = 'Good afternoon';
+			if (hour >= 17) greeting = 'Good evening';
+			
+			document.getElementById('greeting-message').textContent = `${greeting}! Tap the mic or use quick actions below`;
+		});
+	</script>
+</body>
+</html>
+

@@ -1,0 +1,140 @@
+report AI Dashboard 2025-11-27T06-28-14
+  datasetReference = Epicor_Import
+
+page "Executive Summary"
+  displayName = "Executive Summary"
+  width = 1280
+  height = 720
+
+  visual "card_0"
+    type = card
+    title = "Total Revenue"
+    position
+      x = 0
+      y = 0
+      width = 200
+      height = 100
+    dataRoles
+      values
+        - measure: Total Revenue
+
+  visual "card_1"
+    type = card
+    title = "Total Cost"
+    position
+      x = 220
+      y = 0
+      width = 200
+      height = 100
+    dataRoles
+      values
+        - measure: Total Cost
+
+  visual "card_2"
+    type = card
+    title = "Profit Margin %"
+    position
+      x = 440
+      y = 0
+      width = 200
+      height = 100
+    dataRoles
+      values
+        - measure: Profit Margin %
+
+  visual "clusteredBarChart_3"
+    type = clusteredBarChart
+    title = "Revenue by Month"
+    position
+      x = 0
+      y = 120
+      width = 600
+      height = 400
+    dataRoles
+      category = Date[Month]
+      values
+        - measure: Total Revenue
+
+  visual "lineChart_4"
+    type = lineChart
+    title = "Revenue Trend"
+    position
+      x = 620
+      y = 120
+      width = 600
+      height = 400
+    dataRoles
+      category = Date[Date]
+      values
+        - measure: Total Revenue
+        - measure: Total Cost
+
+  visual "pieChart_5"
+    type = pieChart
+    title = "Revenue Distribution"
+    position
+      x = 0
+      y = 540
+      width = 400
+      height = 300
+      legend = Category
+
+  visual "table_6"
+    type = table
+    title = "Top 10 Items"
+    position
+      x = 420
+      y = 540
+      width = 800
+      height = 300
+      columns
+        - Item Name
+        - Total Revenue
+        - Total Cost
+        - Profit Margin %
+
+
+page "Operational Metrics"
+  displayName = "Operational Metrics"
+  width = 1280
+  height = 720
+
+  visual "gauge_0"
+    type = gauge
+    title = "Completion Rate"
+    position
+      x = 0
+      y = 0
+      width = 300
+      height = 200
+    dataRoles
+      values
+        - measure: Completion Rate %
+
+  visual "clusteredColumnChart_1"
+    type = clusteredColumnChart
+    title = "Orders by Status"
+    position
+      x = 320
+      y = 0
+      width = 600
+      height = 400
+    dataRoles
+      category = Status
+      values
+        - measure: Order Count
+
+  visual "matrix_2"
+    type = matrix
+    title = "Performance Matrix"
+    position
+      x = 0
+      y = 420
+      width = 1200
+      height = 400
+      columns
+        - Month
+      rows = Category
+      columns = Month
+
+

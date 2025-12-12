@@ -1,0 +1,214 @@
+{
+  "video_id": "quick-start",
+  "title": "5-Minute Quick Start",
+  "description": "Get started with BookingZone in 5 minutes",
+  "target_duration": "5:00",
+  "script": "```\n[00:00] SCENE 1: First Login Walkthrough\nVISUAL: BookingZone Login Screen with BookingZone Logo prominently displayed. Background image of a welcoming hotel lobby or a bustling entertainment venue.\nNARRATION: \"Welcome to BookingZone! Let's get you up and running in just 5 minutes. First, let's log in. You should have received your credentials in a welcome email.\"\nON-SCREEN TEXT: \"Login with your Credentials\"\nACTIONS: Cursor hovers over the username field, then clicks. Types in a sample username (\"demo_user\"). Cursor hovers over the password field, then clicks. Types in a sample password (\"Welcome123\"). Cursor moves to and clicks the \"Login\" button.\nBACKGROUND MUSIC: (Energetic, Corporate - Upbeat and positive, starts quietly and builds slightly)\n\n[00:15] SCENE 2: Dashboard Quick Tour\nVISUAL: BookingZone Dashboard. Show widgets like occupancy rates, upcoming events, revenue summaries.\nNARRATION: \"Great! You're in. This is your BookingZone Dashboard, your central hub for everything. At a glance, you can see key performance indicators like occupancy rates, upcoming events, and revenue summaries. These widgets are customizable, so you can tailor the dashboard to show what matters most to you.\"\nON-SCREEN TEXT: \"Your Central Hub\", \"Key Performance Indicators (KPIs)\", \"Customizable Widgets\"\nACTIONS: Cursor moves around the dashboard, highlighting each widget (occupancy rate, upcoming events, revenue summaries). Cursor hovers over the 'Customize' button (but doesn't click).\nBACKGROUND MUSIC: (Energetic, Corporate - Upbeat and positive, continues)\n\n[00:30] TRANSITION: Smooth zoom into the Booking section of the navigation menu.\n\n[00:32] SCENE 3: Creating Your First Booking\nVISUAL: Booking screen. Show available rooms or venue spaces, date selection, guest details.\nNARRATION: \"Now, let's create your first booking. Click on 'Bookings' in the main menu. Choose a date on the calendar. Now, select the room or venue space the customer wants to book.\"\nON-SCREEN TEXT: \"Bookings: Simple and Fast\", \"Select Date & Space\"\nACTIONS: Cursor clicks on the \"Bookings\" menu item. Cursor clicks on a date on the calendar (e.g., next Friday). Cursor clicks on an available room or venue space (e.g., \"Deluxe Room 101\").\nBACKGROUND MUSIC: (Energetic, Corporate - Upbeat and positive, continues)\n\n[00:45] VISUAL: Booking form appears. Fields for Name, Contact Information, and any special requests.\nNARRATION: \"Enter the customer's details \u2013 name, contact information, and any special requests they may have. Review the booking details to ensure everything is correct. Finally, click 'Confirm Booking'.\"\nON-SCREEN TEXT: \"Enter Customer Details\", \"Confirm Your Booking\"\nACTIONS: Cursor moves to the name field and a sample name (\"John Doe\") is typed.  Cursor moves to the phone number field and a sample number (\"555-123-4567\") is typed. Cursor scrolls down to the 'Confirm Booking' button and clicks it.\nBACKGROUND MUSIC: (Energetic, Corporate - Upbeat and positive, continues)\n\n[01:15] VISUAL: Confirmation screen showing the booking details and a booking reference number.\nNARRATION: \"Fantastic! Your booking is confirmed. You'll see a booking reference number. You can easily print or email the confirmation to the customer.\"\nON-SCREEN TEXT: \"Booking Confirmed!\", \"Reference Number: [Example Number]\"\nACTIONS: Cursor hovers over the \"Print Confirmation\" button (but doesn't click).\nBACKGROUND MUSIC: (Energetic, Corporate - Upbeat and positive, continues)\n\n[01:30] TRANSITION: Smooth pan to the POS section of the navigation menu.\n\n[01:32] SCENE 4: Processing a POS Sale\nVISUAL: Point of Sale (POS) interface. Showing items for sale, payment options.\nNARRATION: \"Next, let's process a quick point-of-sale transaction. Navigate to the 'POS' section. Select the items the customer is purchasing, like a drink from the bar, or a souvenir from the gift shop.\"\nON-SCREEN TEXT: \"Process Transactions Quickly\", \"Select Items for Sale\"\nACTIONS: Cursor clicks on the \"POS\" menu item. Cursor clicks on an item (e.g., \"Bottle of Water\"). Cursor clicks on another item (e.g., \"Hotel Keychain\").\nBACKGROUND MUSIC: (Energetic, Corporate - Upbeat and positive, continues)\n\n[01:45] VISUAL: Cart showing selected items and total amount. Payment options: Cash, Credit Card, Room Charge.\nNARRATION: \"Review the order and the total amount due. Choose a payment method \u2013 cash, credit card, or room charge. For this example, let's choose 'Cash'.\"\nON-SCREEN TEXT: \"Choose Payment Method\", \"Cash, Credit Card, Room Charge\"\nACTIONS: Cursor hovers over and clicks the \"Cash\" payment option.\nBACKGROUND MUSIC: (Energetic, Corporate - Upbeat and positive, continues)\n\n[02:00] VISUAL: Screen prompting for the amount received from the customer.\nNARRATION: \"Enter the amount the customer paid. BookingZone will automatically calculate the change due.\"\nON-SCREEN TEXT: \"Enter Amount Received\", \"Automatic Change Calculation\"\nACTIONS: Cursor clicks the amount field and types \"20.00\". The change due is automatically displayed. Cursor clicks \"Complete Transaction\".\nBACKGROUND MUSIC: (Energetic, Corporate - Upbeat and positive, continues)\n\n[02:15] VISUAL: Confirmation screen showing the transaction details and a \"Print Receipt\" option.\nNARRATION: \"Transaction complete! You can now print a receipt for the customer.\"\nON-SCREEN TEXT: \"Transaction Complete!\", \"Print Receipt\"\nACTIONS: Cursor hovers over the \"Print Receipt\" button (but doesn't click).\nBACKGROUND MUSIC: (Energetic, Corporate - Upbeat and positive, continues)\n\n[02:30] TRANSITION: Smooth crossfade to the Reports section of the navigation menu.\n\n[02:32] SCENE 5: Viewing Reports\nVISUAL: Reports section. Showing different report types: occupancy, revenue, sales.\nNARRATION: \"Finally, let's take a look at reports. Click on the 'Reports' section. Here, you can access a variety of reports to track your business performance \u2013 occupancy reports, revenue reports, sales reports, and more.\"\nON-SCREEN TEXT: \"Track Your Business Performance\", \"Occupancy, Revenue, Sales\"\nACTIONS: Cursor clicks on the \"Reports\" menu item. The screen displays a list of available reports. Cursor highlights \"Occupancy Report,\" then \"Revenue Report\".\nBACKGROUND MUSIC: (Energetic, Corporate - Upbeat and positive, continues)\n\n[02:45] VISUAL: Sample Occupancy Report. Showing occupancy rates by day, week, or month.\nNARRATION: \"Let's open a sample occupancy report. You can customize the date range and other parameters to get the insights you need.\"\nON-SCREEN TEXT: \"Customize Date Range\", \"Gain Valuable Insights\"\nACTIONS: Cursor clicks on \"Occupancy Report\". The report is displayed. Cursor hovers over the date range selection field.\nBACKGROUND MUSIC: (Energetic, Corporate - Upbeat and positive, continues)\n\n[03:00] VISUAL: Date range selection interface.\nNARRATION: \"Select the date range you want to view.\"\nON-SCREEN TEXT: \"Select Date Range\"\nACTIONS: Cursor clicks to select a date range (e.g. 'Last Month').\nBACKGROUND MUSIC: (Energetic, Corporate - Upbeat and positive, continues)\n\n[03:15] VISUAL: Showing the filtered Occupancy Report.\nNARRATION: \"The report will update automatically. You can download or print these reports for further analysis.\"\nON-SCREEN TEXT: \"Download or Print\"\nACTIONS: Cursor highlights the download and print buttons on the screen.\nBACKGROUND MUSIC: (Energetic, Corporate - Upbeat and positive, continues)\n\n[03:30] VISUAL: Zoom out slowly from the Reports section to the main dashboard.\nNARRATION: \"And that's it! You've now covered the basics of BookingZone in just 5 minutes. You're ready to start managing your bookings, processing sales, and analyzing your business performance.\"\nON-SCREEN TEXT: \"You're Ready to Go!\", \"Manage Bookings, Process Sales, Analyze Data\"\nACTIONS: Cursor moves to the user profile icon in the top right corner and hovers.\nBACKGROUND MUSIC: (Energetic, Corporate - Upbeat and positive, becomes slightly quieter)\n\n[03:45] VISUAL: User profile menu opens up to reveal the 'Logout' option.\nNARRATION: \"When you're finished, remember to log out securely.\"\nON-SCREEN TEXT: \"Logout Securely\"\nACTIONS: Cursor clicks the 'Logout' button.\nBACKGROUND MUSIC: (Energetic, Corporate - Upbeat and positive, fades slightly more)\n\n[03:55] VISUAL: BookingZone Login Screen.\nNARRATION: \"This is just a quick overview. Be sure to check out our other tutorials for more in-depth training on specific features.\"\nON-SCREEN TEXT: \"Explore More Tutorials!\", \"Unlock Full Potential\"\nACTIONS: None. Static shot of the login screen.\nBACKGROUND MUSIC: (Energetic, Corporate - Upbeat and positive, fades out)\n\n[04:10] VISUAL: End screen with BookingZone logo, website address, and support contact information.\nNARRATION: \"Thanks for watching! If you have any questions, please visit our website or contact our support team.\"\nON-SCREEN TEXT: \"BookingZone - Your Solution for [Hotel/Venue Type]\", \"www.bookingzone.com\", \"support@bookingzone.com\"\nACTIONS: None. Static shot of the end screen.\nBACKGROUND MUSIC: (Calm, Corporate - Soft, instrumental music)\n\n[05:00] VISUAL: Fade to Black\n```",
+  "total_scenes": 21,
+  "scenes": [
+    {
+      "scene_number": 1,
+      "scene_name": "First Login Walkthrough",
+      "timestamp": "00:00",
+      "veo_prompt": "Create a professional software tutorial video showing:\nBookingZone Login Screen with BookingZone Logo prominently displayed. Background image of a welcoming hotel lobby or a bustling entertainment venue.\nCursor hovers over the username field, then clicks. Types in a sample username (\"demo_user\"). Cursor hovers over the password field, then clicks. Types in a sample password (\"Welcome123\"). Cursor moves to and clicks the \"Login\" button.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with First Login Walkthrough",
+      "narration": "\"Welcome to BookingZone! Let's get you up and running in just 5 minutes. First, let's log in. You should have received your credentials in a welcome email.\"",
+      "on_screen_text": "\"Login with your Credentials\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 2,
+      "scene_name": "Dashboard Quick Tour",
+      "timestamp": "00:15",
+      "veo_prompt": "Create a professional software tutorial video showing:\nBookingZone Dashboard. Show widgets like occupancy rates, upcoming events, revenue summaries.\nCursor moves around the dashboard, highlighting each widget (occupancy rate, upcoming events, revenue summaries). Cursor hovers over the 'Customize' button (but doesn't click).\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Dashboard Quick Tour",
+      "narration": "\"Great! You're in. This is your BookingZone Dashboard, your central hub for everything. At a glance, you can see key performance indicators like occupancy rates, upcoming events, and revenue summaries. These widgets are customizable, so you can tailor the dashboard to show what matters most to you.\"",
+      "on_screen_text": "\"Your Central Hub\", \"Key Performance Indicators (KPIs)\", \"Customizable Widgets\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 3,
+      "scene_name": "",
+      "timestamp": "00:30",
+      "veo_prompt": "Create a professional software tutorial video showing:\n\n\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "",
+      "on_screen_text": "",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 4,
+      "scene_name": "Creating Your First Booking",
+      "timestamp": "00:32",
+      "veo_prompt": "Create a professional software tutorial video showing:\nBooking screen. Show available rooms or venue spaces, date selection, guest details.\nCursor clicks on the \"Bookings\" menu item. Cursor clicks on a date on the calendar (e.g., next Friday). Cursor clicks on an available room or venue space (e.g., \"Deluxe Room 101\").\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Creating Your First Booking",
+      "narration": "\"Now, let's create your first booking. Click on 'Bookings' in the main menu. Choose a date on the calendar. Now, select the room or venue space the customer wants to book.\"",
+      "on_screen_text": "\"Bookings: Simple and Fast\", \"Select Date & Space\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 5,
+      "scene_name": "",
+      "timestamp": "00:45",
+      "veo_prompt": "Create a professional software tutorial video showing:\n\nCursor moves to the name field and a sample name (\"John Doe\") is typed.  Cursor moves to the phone number field and a sample number (\"555-123-4567\") is typed. Cursor scrolls down to the 'Confirm Booking' button and clicks it.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"Enter the customer's details \u2013 name, contact information, and any special requests they may have. Review the booking details to ensure everything is correct. Finally, click 'Confirm Booking'.\"",
+      "on_screen_text": "\"Enter Customer Details\", \"Confirm Your Booking\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 6,
+      "scene_name": "",
+      "timestamp": "01:15",
+      "veo_prompt": "Create a professional software tutorial video showing:\n\nCursor hovers over the \"Print Confirmation\" button (but doesn't click).\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"Fantastic! Your booking is confirmed. You'll see a booking reference number. You can easily print or email the confirmation to the customer.\"",
+      "on_screen_text": "\"Booking Confirmed!\", \"Reference Number: [Example Number]\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 7,
+      "scene_name": "",
+      "timestamp": "01:30",
+      "veo_prompt": "Create a professional software tutorial video showing:\n\n\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "",
+      "on_screen_text": "",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 8,
+      "scene_name": "Processing a POS Sale",
+      "timestamp": "01:32",
+      "veo_prompt": "Create a professional software tutorial video showing:\nPoint of Sale (POS) interface. Showing items for sale, payment options.\nCursor clicks on the \"POS\" menu item. Cursor clicks on an item (e.g., \"Bottle of Water\"). Cursor clicks on another item (e.g., \"Hotel Keychain\").\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Processing a POS Sale",
+      "narration": "\"Next, let's process a quick point-of-sale transaction. Navigate to the 'POS' section. Select the items the customer is purchasing, like a drink from the bar, or a souvenir from the gift shop.\"",
+      "on_screen_text": "\"Process Transactions Quickly\", \"Select Items for Sale\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 9,
+      "scene_name": "",
+      "timestamp": "01:45",
+      "veo_prompt": "Create a professional software tutorial video showing:\n\nCursor hovers over and clicks the \"Cash\" payment option.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"Review the order and the total amount due. Choose a payment method \u2013 cash, credit card, or room charge. For this example, let's choose 'Cash'.\"",
+      "on_screen_text": "\"Choose Payment Method\", \"Cash, Credit Card, Room Charge\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 10,
+      "scene_name": "",
+      "timestamp": "02:00",
+      "veo_prompt": "Create a professional software tutorial video showing:\n\nCursor clicks the amount field and types \"20.00\". The change due is automatically displayed. Cursor clicks \"Complete Transaction\".\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"Enter the amount the customer paid. BookingZone will automatically calculate the change due.\"",
+      "on_screen_text": "\"Enter Amount Received\", \"Automatic Change Calculation\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 11,
+      "scene_name": "",
+      "timestamp": "02:15",
+      "veo_prompt": "Create a professional software tutorial video showing:\n\nCursor hovers over the \"Print Receipt\" button (but doesn't click).\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"Transaction complete! You can now print a receipt for the customer.\"",
+      "on_screen_text": "\"Transaction Complete!\", \"Print Receipt\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 12,
+      "scene_name": "",
+      "timestamp": "02:30",
+      "veo_prompt": "Create a professional software tutorial video showing:\n\n\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "",
+      "on_screen_text": "",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 13,
+      "scene_name": "Viewing Reports",
+      "timestamp": "02:32",
+      "veo_prompt": "Create a professional software tutorial video showing:\nReports section. Showing different report types: occupancy, revenue, sales.\nCursor clicks on the \"Reports\" menu item. The screen displays a list of available reports. Cursor highlights \"Occupancy Report,\" then \"Revenue Report\".\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Viewing Reports",
+      "narration": "\"Finally, let's take a look at reports. Click on the 'Reports' section. Here, you can access a variety of reports to track your business performance \u2013 occupancy reports, revenue reports, sales reports, and more.\"",
+      "on_screen_text": "\"Track Your Business Performance\", \"Occupancy, Revenue, Sales\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 14,
+      "scene_name": "",
+      "timestamp": "02:45",
+      "veo_prompt": "Create a professional software tutorial video showing:\n\nCursor clicks on \"Occupancy Report\". The report is displayed. Cursor hovers over the date range selection field.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"Let's open a sample occupancy report. You can customize the date range and other parameters to get the insights you need.\"",
+      "on_screen_text": "\"Customize Date Range\", \"Gain Valuable Insights\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 15,
+      "scene_name": "",
+      "timestamp": "03:00",
+      "veo_prompt": "Create a professional software tutorial video showing:\n\nCursor clicks to select a date range (e.g. 'Last Month').\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"Select the date range you want to view.\"",
+      "on_screen_text": "\"Select Date Range\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 16,
+      "scene_name": "",
+      "timestamp": "03:15",
+      "veo_prompt": "Create a professional software tutorial video showing:\n\nCursor highlights the download and print buttons on the screen.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"The report will update automatically. You can download or print these reports for further analysis.\"",
+      "on_screen_text": "\"Download or Print\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 17,
+      "scene_name": "",
+      "timestamp": "03:30",
+      "veo_prompt": "Create a professional software tutorial video showing:\n\nCursor moves to the user profile icon in the top right corner and hovers.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"And that's it! You've now covered the basics of BookingZone in just 5 minutes. You're ready to start managing your bookings, processing sales, and analyzing your business performance.\"",
+      "on_screen_text": "\"You're Ready to Go!\", \"Manage Bookings, Process Sales, Analyze Data\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 18,
+      "scene_name": "",
+      "timestamp": "03:45",
+      "veo_prompt": "Create a professional software tutorial video showing:\n\nCursor clicks the 'Logout' button.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"When you're finished, remember to log out securely.\"",
+      "on_screen_text": "\"Logout Securely\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 19,
+      "scene_name": "",
+      "timestamp": "03:55",
+      "veo_prompt": "Create a professional software tutorial video showing:\n\nNone. Static shot of the login screen.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"This is just a quick overview. Be sure to check out our other tutorials for more in-depth training on specific features.\"",
+      "on_screen_text": "\"Explore More Tutorials!\", \"Unlock Full Potential\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 20,
+      "scene_name": "",
+      "timestamp": "04:10",
+      "veo_prompt": "Create a professional software tutorial video showing:\n\nNone. Static shot of the end screen.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"Thanks for watching! If you have any questions, please visit our website or contact our support team.\"",
+      "on_screen_text": "\"BookingZone - Your Solution for [Hotel/Venue Type]\", \"www.bookingzone.com\", \"support@bookingzone.com\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 21,
+      "scene_name": "",
+      "timestamp": "05:00",
+      "veo_prompt": "Create a professional software tutorial video showing:\n\n\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "",
+      "on_screen_text": "",
+      "duration": "8s"
+    }
+  ],
+  "post_production": {
+    "voice_over": "Generate using Gemini 3 voice synthesis",
+    "background_music": "Corporate upbeat (60% volume)",
+    "transitions": "Smooth fade (0.5s)",
+    "branding": "BookingZone logo watermark (bottom right)",
+    "colors": "Purple/Blue gradient theme",
+    "end_screen": "Subscribe + Next video suggestions"
+  },
+  "export_settings": {
+    "resolution": "1920x1080",
+    "fps": 60,
+    "format": "MP4",
+    "codec": "H.264",
+    "bitrate": "8 Mbps"
+  }
+}

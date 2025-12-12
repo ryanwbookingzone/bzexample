@@ -1,0 +1,104 @@
+[
+  {
+    "scene": 1,
+    "name": "Introduction to AI Assistant Button",
+    "prompt": "Create a professional software tutorial video showing:\nScreen recording of the hotel/venue management software dashboard. The AI Assistant button is highlighted with a pulsating glow effect.\nCursor slowly moves towards the AI Assistant button, highlighting it, then clicks.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Introduction to AI Assistant Button",
+    "narration": "\"Welcome to AI Booking Magic! In this tutorial, we'll explore how our integrated AI assistant revolutionizes your booking process, saving you time and enhancing guest satisfaction. Let's start with where to find our AI friend.\""
+  },
+  {
+    "scene": 2,
+    "name": "Natural Language Booking",
+    "prompt": "Create a professional software tutorial video showing:\nThe AI Assistant chat window opens. A text field is visible at the bottom.\nCursor clicks in the text field. Typing animation displays: \"Book a party for 10 kids\". The cursor then clicks the send button.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Natural Language Booking",
+    "narration": "\"Gone are the days of rigid booking forms! Now, you can use natural language. Let's try booking a kids' party. Just type what you need, as if you're talking to a real person.\""
+  },
+  {
+    "scene": 3,
+    "name": "AI Understanding Dates and Times",
+    "prompt": "Create a professional software tutorial video showing:\nThe AI assistant replies: \"Okay! Let's find availability for a party of 10 kids. What date and time are you thinking of?\"\nCursor hovers over the AI's response, highlighting the phrase \"What date and time are you thinking of?\". Then, the cursor clicks in the text field again.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with AI Understanding Dates and Times",
+    "narration": "\"See? The AI understands the request. It intelligently asks for the missing information \u2013 date and time. This eliminates back-and-forth communication.\""
+  },
+  {
+    "scene": 4,
+    "name": "Automatic Availability Checking",
+    "prompt": "Create a professional software tutorial video showing:\nTyping animation: \"Saturday afternoon around 2 PM\". The AI assistant replies: \"Checking availability for Saturday afternoon around 2 PM for a party of 10 kids...\" Then, a loading animation appears momentarily.\nThe cursor shows a small clock icon during the loading animation to visually represent the checking process.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Automatic Availability Checking",
+    "narration": "\"Now, watch the AI work its magic. It automatically checks for available party rooms, staffing, and any other relevant resources, based on the time and number of guests.\""
+  },
+  {
+    "scene": 5,
+    "name": "Guest Preferences and Special Requests",
+    "prompt": "Create a professional software tutorial video showing:\nThe AI assistant displays available time slots: \"Available time slots: Saturday 2 PM - 4 PM, Saturday 3 PM - 5 PM\". Below, the AI asks: \"Any special requests or preferences for the party?\"\nThe cursor highlights the available time slots. Then it clicks in the text field again. Typing animation: \"Can we get a room with a bouncy castle?\".\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Guest Preferences and Special Requests",
+    "narration": "\"The AI presents the available options. But what if the customer has special requests? No problem! The AI can handle that too.\""
+  },
+  {
+    "scene": 6,
+    "name": "Instant Booking Confirmation",
+    "prompt": "Create a professional software tutorial video showing:\nThe AI assistant replies: \"Okay! I've reserved the bouncy castle room for your party of 10 kids on Saturday from 2 PM to 4 PM. Confirmation number: ABC123XYZ. You'll receive a confirmation email shortly.\" A confirmation message also pops up on the screen.\nThe cursor hovers over the confirmation number. The confirmation message fades in and out smoothly.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Instant Booking Confirmation",
+    "narration": "\"Just like that, the booking is confirmed! The AI has automatically assigned a suitable room and sent out a confirmation email. No manual data entry, no potential for errors.\""
+  },
+  {
+    "scene": 7,
+    "name": "Modifying Bookings with AI",
+    "prompt": "Create a professional software tutorial video showing:\nAI Assistant chat window.\nCursor clicks in the text field. Typing animation: \"Can we add 2 more kids to the booking ABC123XYZ?\". Then the cursor clicks the send button.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Modifying Bookings with AI",
+    "narration": "\"Things change! And our AI makes modifications a breeze. Let's say the customer wants to add 2 more kids to the party.\""
+  },
+  {
+    "scene": 8,
+    "name": "Modifying Bookings with AI",
+    "prompt": "Create a professional software tutorial video showing:\nThe AI assistant replies: \"Updating your booking ABC123XYZ to include 12 kids. Checking for any additional charges...\" The AI then displays: \"Update complete! Your booking now includes 12 kids. An additional $20 charge has been added. A new confirmation email has been sent.\"\nThe cursor highlights the additional charge amount.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Modifying Bookings with AI",
+    "narration": "\"The AI automatically checks for resource availability and adjusts the booking accordingly. It even handles any associated charges and resends the confirmation.\""
+  },
+  {
+    "scene": 9,
+    "name": "Pro Tips for AI Commands",
+    "prompt": "Create a professional software tutorial video showing:\nScreen recording showing various AI commands. The AI Assistant chat window displays examples: \"Show me all bookings for John Smith\", \"Find available rooms for a wedding on July 15th\", \"Reschedule booking DEF456UVW to next Tuesday at 10 AM\".\nThe cursor highlights each example command as it's mentioned in the narration. A visual animation shows a lightbulb turning on for each Pro Tip.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Pro Tips for AI Commands",
+    "narration": "\"Now for some pro tips! The more specific you are with your commands, the faster and more accurate the AI will be. Here are some examples of effective commands to get the most out of our AI assistant. Remember to use clear and concise language, including relevant details like names, dates, and booking IDs.\""
+  },
+  {
+    "scene": 10,
+    "name": "Pro Tips for AI Commands",
+    "prompt": "Create a professional software tutorial video showing:\nScreen recording showing more AI command examples: \"Block room 202 for maintenance until Friday\", \"What is the occupancy rate for next week?\", \"Send a reminder email to booking GHI789RST 24 hours before arrival\".\nThe cursor highlights each example command as it's mentioned in the narration. A subtle animation emphasizes the word \"Experiment\".\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Pro Tips for AI Commands",
+    "narration": "\"The AI can also handle administrative tasks like blocking rooms, generating reports, and sending reminders. Don't be afraid to experiment with different commands to see what the AI can do for you.\""
+  },
+  {
+    "scene": 11,
+    "name": "Real Customer Examples - Scenario 1 (Overbooking Situation)",
+    "prompt": "Create a professional software tutorial video showing:\nText overlay on the screen, simulating an employee conversation: \"Help! I accidentally overbooked a room. What do I do?\" followed by the AI Assistant window: \"Checking for alternative rooms for booking JKL012MNO... Found available room 305 with similar amenities. Moving booking JKL012MNO to room 305.\"\nText \"conversation\" appears on screen, then the AI window shows the quick solution.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Real Customer Examples - Scenario 1 (Overbooking Situation)",
+    "narration": "\"Let's look at some real-world examples. Imagine you accidentally overbooked a room. What now? Simply tell the AI!\""
+  },
+  {
+    "scene": 12,
+    "name": "Real Customer Examples - Scenario 2 (Dietary Restrictions)",
+    "prompt": "Create a professional software tutorial video showing:\nText overlay: \"A guest has a severe nut allergy. How do I flag this for the kitchen and room service?\" followed by the AI Assistant window: \"Adding a note to booking PQR345STU: 'Severe nut allergy - inform kitchen and room service'. Notified relevant departments.\"\nText \"conversation\" appears on screen, then the AI window shows the quick solution.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Real Customer Examples - Scenario 2 (Dietary Restrictions)",
+    "narration": "\"Or, what if a guest has a severe allergy? The AI can instantly flag the booking and notify the relevant departments.\""
+  },
+  {
+    "scene": 13,
+    "name": "Real Customer Examples - Scenario 3 (Last Minute Upgrade Request)",
+    "prompt": "Create a professional software tutorial video showing:\nText overlay: \"A guest wants to upgrade to a suite at the last minute. Is this possible?\" followed by the AI Assistant window: \"Checking suite availability... Suite 501 is available. Upgrading booking VWX678YZ to Suite 501. An additional charge of $100 will apply. A new confirmation email has been sent.\"\nText \"conversation\" appears on screen, then the AI window shows the quick solution.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Real Customer Examples - Scenario 3 (Last Minute Upgrade Request)",
+    "narration": "\"Finally, let's say a guest requests a last-minute upgrade. The AI can check availability and process the upgrade seamlessly.\""
+  },
+  {
+    "scene": 14,
+    "name": "Review of Benefits",
+    "prompt": "Create a professional software tutorial video showing:\nA montage of key features discussed throughout the video (natural language booking, automated availability checking, instant confirmation, easy modification).\nA dynamic visual display showcasing the key features.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Review of Benefits",
+    "narration": "\"As you can see, our AI assistant offers significant benefits: it streamlines the booking process, improves efficiency, reduces errors, and enhances the guest experience. From answering questions to handling complex bookings, the AI is ready to assist you and your team.\""
+  },
+  {
+    "scene": 15,
+    "name": "Conclusion and Call to Action",
+    "prompt": "Create a professional software tutorial video showing:\nScreen recording of the software dashboard. The AI Assistant button is once again highlighted.\nCursor moves to the AI Assistant button and hovers for a moment.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Conclusion and Call to Action",
+    "narration": "\"Thank you for watching our AI Booking Magic tutorial! We encourage you to explore the AI assistant and discover how it can transform your daily operations. If you have any questions, please refer to our online help center or contact our support team.\""
+  },
+  {
+    "scene": 16,
+    "name": "End Screen",
+    "prompt": "Create a professional software tutorial video showing:\nCompany logo and contact information (website, email, phone number).\n\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with End Screen",
+    "narration": "(Voiceover, optional) \"Learn more at [website address]\""
+  },
+  {
+    "scene": 17,
+    "name": "",
+    "prompt": "Create a professional software tutorial video showing:\n\n\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+    "narration": ""
+  }
+]

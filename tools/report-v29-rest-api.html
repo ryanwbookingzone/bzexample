@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Report Generator - v29 REST API</title>
+    
+    <!-- APPROACH 3: Skip the authoring library entirely, use Power BI REST API directly -->
+    <script src="/tools/powerbi.min.js"></script>
+    <script src="/tools/powerbi-models.min.js"></script>
+
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; padding: 20px; background: #f4f4f4; }
+        #status { background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        #report-container { height: 80vh; width: 100%; background: #fff; border: 1px solid #ccc; }
+        .log { font-family: monospace; color: #333; border-bottom: 1px solid #eee; padding: 2px 0; font-size: 12px; }
+        .success { color: green; font-weight: bold; }
+        .error { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div id="status">
+        <h2>🤖 v29 - REST API Direct Approach (No Authoring Lib)</h2>
+        <div id="logs">Initializing...</div>
+    </div>
+    <div id="report-container"></div>
+
+    <script>
+        const logsDiv = document.getElementById('logs');
+        function log(message, type = '') {
+            const p = document.createElement('p');
+            p.className = 'log ' + type;
+            p.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logsDiv.appendChild(p);
+            console.log(`[v29] ${message}`);
+        }
+
+        log('🚀 Starting v29 (REST API Direct)...');
+        log('⚠️ This approach creates the report using Power BI REST API, NOT the JS SDK authoring lib');
+
+        async function createReportViaRestAPI(token, workspaceId, datasetId) {
+            // Create a blank report using REST API
+            const createUrl = `https://api.powerbi.com/v1.0/myorg/groups/${workspaceId}/reports`;
+            
+            const reportDef = {
+                name: "AI Generated Dashboard",
+                datasetId: datasetId
+            };
+            
+            try {
+                log('📡 Calling Power BI REST API to create report...');
+                const response = await fetch(createUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(reportDef)
+                });
+                
+                if (!response.ok) {
+                    const error = await response.text();
+                    log(`❌ REST API Error: ${response.status} - ${error}`, 'error');
+                    return null;
+                }
+                
+                const report = await response.json();
+                log(`✅ Report created via REST API! ID: ${report.id}`, 'success');
+                return report;
+            } catch (e) {
+                log(`❌ REST API Failed: ${e.message}`, 'error');
+                return null;
+            }
+        }
+
+        async function embedExistingReport(token, workspaceId, reportId) {
+            log('📊 Embedding the created report...');
+            
+            const embedUrl = `https://app.powerbi.com/reportEmbed?reportId=${reportId}&groupId=${workspaceId}`;
+            const embedContainer = document.getElementById('report-container');
+            
+            const config = {
+                type: 'report',
+                tokenType: 0, // Aad
+                accessToken: token,
+                embedUrl: embedUrl,
+                id: reportId,
+                permissions: powerbi.models.Permissions.All,
+                viewMode: powerbi.models.ViewMode.Edit,
+                settings: { filterPaneEnabled: true, navContentPaneEnabled: true }
+            };
+            
+            try {
+                const report = powerbi.embed(embedContainer, config);
+                log('✅ Report embedded!', 'success');
+                
+                report.on('loaded', () => {
+                    log('✅ Report loaded. User can now edit manually.', 'success');
+                    log('💡 Note: Visual creation requires manual editing or separate API calls');
+                });
+                
+                report.on('error', (event) => {
+                    log(`❌ Embed Error: ${event.detail.message}`, 'error');
+                });
+            } catch (e) {
+                log(`❌ Embed Error: ${e.message}`, 'error');
+            }
+        }
+
+        async function init() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const token = urlParams.get('token');
+            const datasetId = urlParams.get('datasetId');
+            const workspaceId = urlParams.get('workspaceId');
+
+            if (!token || !datasetId || !workspaceId) {
+                log('❌ Missing params.', 'error');
+                return;
+            }
+
+            // Create report via REST API
+            const report = await createReportViaRestAPI(token, workspaceId, datasetId);
+            
+            if (report) {
+                // Embed the created report
+                await embedExistingReport(token, workspaceId, report.id);
+            }
+        }
+
+        setTimeout(init, 1000);
+    </script>
+</body>
+</html>
+

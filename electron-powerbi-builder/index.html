@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Power BI Dashboard Builder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>⚡ Power BI Dashboard Builder</h1>
+      <p>NO RESTRICTIONS! Full automation access!</p>
+    </header>
+
+    <div class="control-panel">
+      <section class="navigation">
+        <h2>🌐 Navigation</h2>
+        <button id="btnNavigate" class="btn btn-primary">
+          Open Power BI Service
+        </button>
+        <button id="btnRefresh" class="btn btn-primary">
+          🔄 Refresh Page
+        </button>
+        <div id="navStatus" class="status"></div>
+      </section>
+
+      <section class="actions">
+        <h2>🎯 Quick Actions</h2>
+        
+        <button id="btnClickSearch" class="btn btn-action">
+          🔍 Click Data Pane Search
+        </button>
+        
+        <button id="btnExpandTable" class="btn btn-action">
+          📂 Expand "bookingitems" Table
+        </button>
+        
+        <div class="input-group">
+          <input type="text" id="fieldSearch" placeholder="Enter field name..." value="created_at">
+          <button id="btnSearchField" class="btn btn-action">
+            🔎 Search Field
+          </button>
+        </div>
+        
+        <div id="actionStatus" class="status"></div>
+      </section>
+
+      <section class="automation">
+        <h2>🚀 Full Automation</h2>
+        
+        <button id="btnCreateLineChart" class="btn btn-success">
+          📈 Create Line Chart (Auto)
+        </button>
+        
+        <button id="btnCreateBarChart" class="btn btn-success">
+          📊 Create Bar Chart (Auto)
+        </button>
+        
+        <button id="btnCreateCards" class="btn btn-success">
+          🎴 Create 4 KPI Cards (Auto)
+        </button>
+        
+        <div id="autoStatus" class="status"></div>
+      </section>
+
+      <section class="logs">
+        <h2>📋 Activity Log</h2>
+        <div id="logContainer" class="log-container"></div>
+        <button id="btnClearLogs" class="btn btn-secondary">
+          🗑️ Clear Logs
+        </button>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    // Navigation
+    document.getElementById('btnNavigate').addEventListener('click', async () => {
+      log('🌐 Navigating to Power BI...');
+      const result = await window.powerbi.navigateToPowerBI();
+      updateStatus('navStatus', result);
+    });
+
+    document.getElementById('btnRefresh').addEventListener('click', async () => {
+      log('🔄 Refreshing page...');
+      const result = await window.powerbi.refreshPage();
+      updateStatus('navStatus', result);
+    });
+
+    // Quick Actions
+    document.getElementById('btnClickSearch').addEventListener('click', async () => {
+      log('🔍 Clicking Data pane search...');
+      const result = await window.powerbi.clickDataPaneSearch();
+      updateStatus('actionStatus', result);
+    });
+
+    document.getElementById('btnExpandTable').addEventListener('click', async () => {
+      log('📂 Expanding bookingitems table...');
+      const result = await window.powerbi.expandTable('bookingitems');
+      updateStatus('actionStatus', result);
+    });
+
+    document.getElementById('btnSearchField').addEventListener('click', async () => {
+      const fieldName = document.getElementById('fieldSearch').value;
+      log(`🔎 Searching for field: ${fieldName}...`);
+      const result = await window.powerbi.searchField(fieldName);
+      updateStatus('actionStatus', result);
+    });
+
+    // Full Automation
+    document.getElementById('btnCreateLineChart').addEventListener('click', async () => {
+      log('📈 Creating Line Chart automatically...');
+      updateStatus('autoStatus', { success: true, message: 'Starting automation...' });
+      
+      const result = await window.powerbi.createLineChartAuto();
+      updateStatus('autoStatus', result);
+    });
+
+    document.getElementById('btnCreateBarChart').addEventListener('click', async () => {
+      log('📊 Creating Bar Chart automatically...');
+      updateStatus('autoStatus', { success: false, message: 'Not implemented yet!' });
+    });
+
+    document.getElementById('btnCreateCards').addEventListener('click', async () => {
+      log('🎴 Creating 4 KPI Cards automatically...');
+      updateStatus('autoStatus', { success: false, message: 'Not implemented yet!' });
+    });
+
+    // Logs
+    document.getElementById('btnClearLogs').addEventListener('click', () => {
+      document.getElementById('logContainer').innerHTML = '';
+    });
+
+    function log(message) {
+      const timestamp = new Date().toLocaleTimeString();
+      const logEntry = document.createElement('div');
+      logEntry.className = 'log-entry';
+      logEntry.textContent = `[${timestamp}] ${message}`;
+      document.getElementById('logContainer').appendChild(logEntry);
+      document.getElementById('logContainer').scrollTop = document.getElementById('logContainer').scrollHeight;
+    }
+
+    function updateStatus(elementId, result) {
+      const statusDiv = document.getElementById(elementId);
+      statusDiv.className = `status ${result.success ? 'success' : 'error'}`;
+      statusDiv.textContent = result.message;
+      log(result.success ? `✅ ${result.message}` : `❌ ${result.message}`);
+    }
+
+    // Initial log
+    log('✅ Power BI Dashboard Builder ready!');
+    log('👉 Click "Open Power BI Service" to start');
+  </script>
+</body>
+</html>
+
+

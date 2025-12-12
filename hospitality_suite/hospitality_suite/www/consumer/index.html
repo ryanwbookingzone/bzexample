@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Hospitality ONE - Book Your Experience</title>
+	<link rel="stylesheet" href="/assets/hospitality_suite/css/consumer.css">
+</head>
+<body>
+	<!-- Voice Assistant Button -->
+	<div id="voice-assistant" class="voice-assistant">
+		<button id="voice-button" class="voice-button" aria-label="Voice Assistant">
+			<svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+				<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+				<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+				<line x1="12" y1="19" x2="12" y2="23"></line>
+				<line x1="8" y1="23" x2="16" y2="23"></line>
+			</svg>
+		</button>
+		<div id="voice-panel" class="voice-panel hidden">
+			<div class="voice-header">
+				<h3>Voice Assistant</h3>
+				<button class="close-btn" id="close-voice-panel">×</button>
+			</div>
+			<div id="voice-conversation" class="voice-conversation"></div>
+			<div class="voice-input">
+				<input type="text" id="voice-input-text" placeholder="Type or speak your request...">
+				<button id="voice-send-btn">Send</button>
+			</div>
+		</div>
+	</div>
+
+	<!-- Main Header -->
+	<header class="main-header">
+		<div class="container">
+			<div class="logo">
+				<h1>Hospitality ONE</h1>
+			</div>
+			<nav class="main-nav">
+				<a href="#bookings">My Bookings</a>
+				<a href="#marketplace">Marketplace</a>
+				<a href="#profile">Profile</a>
+			</nav>
+		</div>
+	</header>
+
+	<!-- Hero Section -->
+	<section class="hero-section">
+		<div class="container">
+			<h2 class="hero-title">Book Your Perfect Experience</h2>
+			<p class="hero-subtitle">Hotels, Restaurants, Entertainment, Activities - All in One Place</p>
+			
+			<!-- Voice Search -->
+			<div class="voice-search-container">
+				<div class="search-box">
+					<input type="text" id="main-search" placeholder="Say 'I want to book...' or type your request">
+					<button id="voice-search-btn" class="voice-search-btn">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+							<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+							<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+						</svg>
+					</button>
+				</div>
+				<div id="voice-status" class="voice-status hidden">
+					<span class="status-text">Listening...</span>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Service Categories -->
+	<section class="service-categories">
+		<div class="container">
+			<h3>What would you like to book?</h3>
+			<div class="category-grid" id="category-grid">
+				<!-- Categories will be loaded dynamically -->
+			</div>
+		</div>
+	</section>
+
+	<!-- Marketplace Section -->
+	<section class="marketplace-section" id="marketplace">
+		<div class="container">
+			<h3>Explore Our Marketplace</h3>
+			<div class="marketplace-filters">
+				<button class="filter-btn active" data-filter="all">All</button>
+				<button class="filter-btn" data-filter="hotels">Hotels</button>
+				<button class="filter-btn" data-filter="restaurants">Restaurants</button>
+				<button class="filter-btn" data-filter="entertainment">Entertainment</button>
+				<button class="filter-btn" data-filter="activities">Activities</button>
+			</div>
+			<div class="vendor-grid" id="vendor-grid">
+				<!-- Vendors will be loaded dynamically -->
+			</div>
+		</div>
+	</section>
+
+	<!-- Booking Flow Modal -->
+	<div id="booking-modal" class="modal hidden">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h3 id="modal-title">Create Booking</h3>
+				<button class="close-btn" id="close-modal">×</button>
+			</div>
+			<div class="modal-body" id="modal-body">
+				<!-- Booking form will be loaded here -->
+			</div>
+		</div>
+	</div>
+
+	<!-- Visual Context Display -->
+	<div id="visual-context" class="visual-context hidden">
+		<!-- Visual components appear here during voice conversations -->
+	</div>
+
+	<script src="/assets/hospitality_suite/js/consumer.js"></script>
+</body>
+</html>
+

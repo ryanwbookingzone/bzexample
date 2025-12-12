@@ -1,0 +1,99 @@
+```
+[00:00] SCENE 1: POS Interface Overview
+VISUAL: Screen recording of the POS system interface. The interface should be clean and modern, showcasing the main sections like item categories, search bar, transaction area, and totals display.
+NARRATION: "Welcome to the Point-of-Sale system tutorial! In this video, we'll cover the basics of using our POS system, from ringing up sales to generating daily reports. This system is designed to streamline transactions and improve efficiency for front desk staff, managers, and operations personnel."
+ON-SCREEN TEXT: "POS System Basics - Your Quick Start Guide"
+ACTIONS: Cursor highlights each section of the POS interface as it's mentioned in the narration (Item Categories, Search Bar, Transaction Area, Totals Display).
+BACKGROUND MUSIC: Upbeat, corporate music begins.
+
+[00:15] SCENE 2: Adding Items to Cart
+VISUAL: The screen shows items being selected from the item categories to add to the transaction. Example items could include "Single Room Night," "Cocktail," "Popcorn," etc.
+NARRATION: "Adding items to a transaction is simple. You can either browse by category, like 'Rooms,' 'Beverages,' or 'Concessions,' or use the search bar at the top to quickly find a specific item."
+ON-SCREEN TEXT: "Adding Items: Browse Categories or Use Search"
+ACTIONS: Cursor navigates to a category (e.g., "Beverages"), clicks on "Cocktail," and then navigates to "Concessions" and clicks on "Popcorn." The items appear in the transaction area. Cursor then moves to the search bar, types "Single Room Night," and clicks the search result.
+BACKGROUND MUSIC: Continues, slightly softens.
+
+[00:45] SCENE 3: Adjusting Quantity and Item Details
+VISUAL: Focus on the transaction area showing the items added previously. The quantity of one item is being increased.
+NARRATION: "Need more than one of something? Adjust the quantity directly in the transaction area. You can also modify item details, such as adding notes or selecting specific options, like room upgrades."
+ON-SCREEN TEXT: "Adjust Quantity & Add Notes"
+ACTIONS: Cursor clicks the "+" button next to "Cocktail" to increase the quantity to 2. Then, cursor clicks on "Single Room Night," opening a pop-up window for adding notes (e.g., "Ocean View Preferred"). The note is typed in and the window is closed.
+BACKGROUND MUSIC: Remains soft and upbeat.
+
+[01:20] SCENE 4: Applying Discounts
+VISUAL: Screen shows a discount code being entered and applied to the transaction.
+NARRATION: "Discounts can be easily applied to transactions. Click the 'Apply Discount' button and enter the discount code or select a predefined discount from the list. The discount will automatically be calculated and reflected in the total."
+ON-SCREEN TEXT: "Applying Discounts: Enter Code or Select from List"
+ACTIONS: Cursor clicks the "Apply Discount" button. A pop-up appears with a field to enter a discount code and a dropdown menu of predefined discounts. The cursor types in a discount code ("STAFF10") and clicks "Apply." The discount is reflected in the transaction area.
+BACKGROUND MUSIC: Maintains a consistent level.
+
+[01:55] SCENE 5: Payment Processing - Cash
+VISUAL: Screen shows the cash payment screen. The amount tendered is entered, and the change due is displayed.
+NARRATION: "Let's process a cash payment. Click the 'Cash' button. Enter the amount the customer tendered. The system will automatically calculate the change due. Once confirmed, click 'Complete Transaction'."
+ON-SCREEN TEXT: "Cash Payment: Enter Amount Tendered, Calculate Change"
+ACTIONS: Cursor clicks the "Cash" button. A new screen appears with fields for entering the cash amount. The cursor clicks on the number pad and enters "100.00". The change due is displayed. The cursor clicks "Complete Transaction."
+BACKGROUND MUSIC: Continues to play.
+ON-SCREEN TEXT: "Transaction Complete!"
+
+[02:40] SCENE 6: Payment Processing - Card
+VISUAL: The card payment screen. It shows a visual representation of swiping or inserting a card.
+NARRATION: "For card payments, click the 'Card' button. Follow the on-screen prompts to swipe, insert, or tap the card. Once the payment is authorized, the transaction will complete automatically."
+ON-SCREEN TEXT: "Card Payment: Swipe, Insert, or Tap Card"
+ACTIONS: Cursor clicks the "Card" button. A graphic appears showing a card being swiped/inserted/tapped on a card reader (simulated for demo purposes). After a brief pause (simulating payment processing), the screen shows "Payment Approved." The cursor clicks "Complete Transaction."
+BACKGROUND MUSIC: Maintains a consistent level.
+ON-SCREEN TEXT: "Transaction Complete!"
+
+[03:20] SCENE 7: Printing Receipts
+VISUAL: The screen shows the option to print a receipt after a transaction has been completed.
+NARRATION: "After each transaction, you have the option to print a receipt. The system will automatically generate a receipt with all the transaction details. You can also choose to email the receipt to the customer."
+ON-SCREEN TEXT: "Printing Receipts: Print or Email Option"
+ACTIONS: After completing the previous transaction, the screen displays buttons for "Print Receipt" and "Email Receipt." The cursor hovers over the "Print Receipt" button, then moves to the "Email Receipt" button and clicks it. A pop-up appears to enter the customer's email address. The cursor types in "customer@example.com" and clicks "Send."
+BACKGROUND MUSIC: Continues to play.
+
+[04:00] SCENE 8: Handling Returns and Voids
+VISUAL: Shows the "Returns/Voids" section of the POS system. A search bar is used to find a previous transaction.
+NARRATION: "Mistakes happen. To process a return or void a transaction, navigate to the 'Returns/Voids' section. You can search for the transaction by transaction ID or customer name."
+ON-SCREEN TEXT: "Returns & Voids: Search by Transaction ID or Customer"
+ACTIONS: Cursor navigates to the "Returns/Voids" section (usually a separate tab or button). The cursor clicks in the search bar and types in a sample transaction ID ("12345"). The transaction appears.
+BACKGROUND MUSIC: Music becomes slightly calmer and more focused.
+
+[04:35] SCENE 9: Processing a Return
+VISUAL: The previously found transaction is displayed, and an item is selected for return.
+NARRATION: "Once you've found the transaction, select the item(s) the customer is returning. You can specify the return quantity. The system will calculate the refund amount."
+ON-SCREEN TEXT: "Processing a Return: Select Items and Specify Quantity"
+ACTIONS: Cursor clicks on the "Return" checkbox next to "Cocktail (Quantity: 2)". The return quantity defaults to 2. A field allows modifying the return quantity to 1. The cursor changes the return quantity to 1. The refund amount is displayed.
+BACKGROUND MUSIC: Continues playing.
+
+[05:10] SCENE 10: Completing a Return
+VISUAL: Shows the refund being processed – either back to the card or as cash.
+NARRATION: "Choose the refund method – either back to the original card or as cash. Follow the on-screen prompts to complete the return. The system will generate a return receipt."
+ON-SCREEN TEXT: "Choose Refund Method: Card or Cash"
+ACTIONS: The screen displays options for "Refund to Card" and "Refund as Cash." The cursor clicks "Refund as Cash." A confirmation message appears. The cursor clicks "Confirm." A return receipt is displayed.
+BACKGROUND MUSIC: Remains calm.
+
+[05:45] SCENE 11: Voiding a Transaction
+VISUAL: Returning to the initial transaction after exiting the Returns screen.
+NARRATION: "To void a transaction entirely, select the 'Void Transaction' option. Keep in mind that voiding a transaction is typically only possible within a certain time frame, depending on your system's configuration."
+ON-SCREEN TEXT: "Voiding a Transaction: Available Within a Limited Timeframe"
+ACTIONS: The cursor clicks a back button to return to the initial transaction display. The cursor then selects the "Void Transaction" button. A confirmation message appears stating "Are you sure you want to void transaction 12345?" with "Yes" and "No" options.
+BACKGROUND MUSIC: Maintains a steady, calm pace.
+
+[06:15] SCENE 12: Daily Sales Reports
+VISUAL: Screen shows the "Reports" section, specifically the daily sales report.
+NARRATION: "Finally, let's look at daily sales reports. This report provides a summary of all sales, returns, voids, and payment methods used during the day. This information is crucial for tracking revenue and managing inventory."
+ON-SCREEN TEXT: "Daily Sales Reports: Track Revenue & Manage Inventory"
+ACTIONS: Cursor navigates to the "Reports" section. The cursor clicks on "Daily Sales Report." A detailed report is displayed, showing the breakdown of sales, returns, voids, and payment types. The cursor scrolls through the report to highlight different sections.
+BACKGROUND MUSIC: Begins to fade slightly.
+
+[06:45] SCENE 13: Review and Conclusion
+VISUAL: A static screen displaying the video title and a summary of the topics covered.
+NARRATION: "And that's it! You've now mastered the basics of our POS system. We covered adding items to a cart, applying discounts, processing payments, handling returns and voids, and generating daily sales reports. If you have any questions, please refer to our comprehensive online help documentation or contact our support team. Thanks for watching!"
+ON-SCREEN TEXT: "POS System Basics: Recap - Adding Items, Discounts, Payments, Returns/Voids, Daily Reports. For more help, visit [website address]."
+ACTIONS: No cursor movement.
+BACKGROUND MUSIC: Fades out completely.
+
+[07:15] END SCREEN
+VISUAL: Company logo, website address, and support contact information.
+NARRATION: (None)
+ON-SCREEN TEXT: "Thank You! [Company Name] - [Website Address] - Support: [Phone Number] / [Email Address]"
+```

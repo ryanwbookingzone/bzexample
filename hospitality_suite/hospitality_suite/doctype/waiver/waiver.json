@@ -1,0 +1,156 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-01-30 13:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "waiver_name",
+  "waiver_code",
+  "waiver_type",
+  "active",
+  "column_break_5",
+  "outlet",
+  "service_category",
+  "validity_days",
+  "section_break_9",
+  "waiver_template",
+  "section_break_11",
+  "require_guardian_signature",
+  "minor_age_threshold",
+  "section_break_14",
+  "signatures"
+ ],
+ "fields": [
+  {
+   "fieldname": "waiver_name",
+   "fieldtype": "Data",
+   "label": "Waiver Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "waiver_code",
+   "fieldtype": "Data",
+   "label": "Waiver Code",
+   "unique": 1
+  },
+  {
+   "fieldname": "waiver_type",
+   "fieldtype": "Select",
+   "label": "Waiver Type",
+   "options": "General\nMinor\nEvent Specific\nActivity Specific\nCOVID-19\nLiability Release",
+   "default": "General",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "outlet",
+   "fieldtype": "Link",
+   "label": "Outlet",
+   "options": "Outlet",
+   "description": "Leave blank for all outlets"
+  },
+  {
+   "fieldname": "service_category",
+   "fieldtype": "Select",
+   "label": "Service Category",
+   "options": "\nBowling\nArcade\nLaser Tag\nTrampoline\nAxe Throwing\nAll Activities",
+   "description": "Which activities require this waiver"
+  },
+  {
+   "default": "365",
+   "fieldname": "validity_days",
+   "fieldtype": "Int",
+   "label": "Validity (days)",
+   "description": "How long the waiver is valid after signing"
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Waiver Content"
+  },
+  {
+   "fieldname": "waiver_template",
+   "fieldtype": "Text Editor",
+   "label": "Waiver Template (HTML)",
+   "reqd": 1,
+   "description": "HTML template for waiver document"
+  },
+  {
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break",
+   "label": "Minor Policy"
+  },
+  {
+   "default": "0",
+   "fieldname": "require_guardian_signature",
+   "fieldtype": "Check",
+   "label": "Require Guardian Signature for Minors"
+  },
+  {
+   "default": "18",
+   "depends_on": "eval:doc.require_guardian_signature",
+   "fieldname": "minor_age_threshold",
+   "fieldtype": "Int",
+   "label": "Minor Age Threshold"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_14",
+   "fieldtype": "Section Break",
+   "label": "Signature History"
+  },
+  {
+   "fieldname": "signatures",
+   "fieldtype": "Table",
+   "label": "Signatures",
+   "options": "Waiver Signature",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-01-30 13:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hospitality Suite",
+ "name": "Waiver",
+ "naming_rule": "By fieldname",
+ "autoname": "field:waiver_code",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Operator"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
+

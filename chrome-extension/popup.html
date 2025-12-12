@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Power BI Dashboard Builder</title>
+  <style>
+    body {
+      width: 350px;
+      padding: 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    
+    h1 {
+      font-size: 20px;
+      margin: 0 0 20px 0;
+      text-align: center;
+    }
+    
+    .button {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 6px;
+      background: white;
+      color: #667eea;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    
+    .button:active {
+      transform: translateY(0);
+    }
+    
+    .status {
+      margin-top: 15px;
+      padding: 10px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 6px;
+      font-size: 12px;
+      min-height: 60px;
+    }
+    
+    .input-group {
+      margin: 10px 0;
+    }
+    
+    .input-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 12px;
+    }
+    
+    .input-group input {
+      width: 100%;
+      padding: 8px;
+      border: none;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    
+    .section {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.3);
+    }
+  </style>
+</head>
+<body>
+  <h1>⚡ Power BI Dashboard Builder</h1>
+  
+  <div class="input-group">
+    <label>Table Name:</label>
+    <input type="text" id="tableName" value="bookingitems" placeholder="e.g. bookingitems">
+  </div>
+  
+  <div class="input-group">
+    <label>Field Name:</label>
+    <input type="text" id="fieldName" value="created_at" placeholder="e.g. created_at">
+  </div>
+  
+  <button class="button" id="clickSearch">🔍 Click Data Pane Search</button>
+  <button class="button" id="expandTable">📂 Expand Table</button>
+  <button class="button" id="searchField">🔎 Search Field</button>
+  <button class="button" id="dragField">🎯 Drag Field to Canvas</button>
+  
+  <div class="section">
+    <button class="button" id="createLineChart" style="background: #ffd700; color: #667eea;">
+      📈 Create Line Chart (Auto)
+    </button>
+  </div>
+  
+  <div class="status" id="status">
+    ✅ Ready! Make sure you're on a Power BI report page.
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
+
+

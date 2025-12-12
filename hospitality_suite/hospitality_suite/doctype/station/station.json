@@ -1,0 +1,176 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-02-01 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "station_name",
+  "station_code",
+  "station_type",
+  "outlet",
+  "column_break_5",
+  "status",
+  "capacity",
+  "service_area",
+  "section_break_9",
+  "assigned_employee",
+  "shift_start",
+  "shift_end",
+  "section_break_13",
+  "equipment",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "station_name",
+   "fieldtype": "Data",
+   "label": "Station Name",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "e.g., Front Desk #1, Skate Rental Counter, Redemption Station A"
+  },
+  {
+   "fieldname": "station_code",
+   "fieldtype": "Data",
+   "label": "Station Code",
+   "unique": 1,
+   "description": "Short code for reporting: FD1, SKT1, RDM1"
+  },
+  {
+   "fieldname": "station_type",
+   "fieldtype": "Select",
+   "label": "Station Type",
+   "options": "Front Desk\nSkate Rental\nFood Counter\nBeverage Bar\nRedemption Counter\nArcade Desk\nParty Room Desk\nCashier\nMobile Cart\nKiosk",
+   "default": "Front Desk",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "outlet",
+   "fieldtype": "Link",
+   "label": "Outlet",
+   "options": "Outlet",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Which venue/location is this station at?"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Active\nInactive\nMaintenance",
+   "default": "Active",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "capacity",
+   "fieldtype": "Int",
+   "label": "Capacity (customers/hour)",
+   "default": 20,
+   "description": "How many customers can this station serve per hour?"
+  },
+  {
+   "fieldname": "service_area",
+   "fieldtype": "Select",
+   "label": "Service Area",
+   "options": "Skating\nBowling\nArcade\nFood & Beverage\nRedemption\nParty Rooms\nGeneral",
+   "default": "General"
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Current Shift Assignment"
+  },
+  {
+   "fieldname": "assigned_employee",
+   "fieldtype": "Link",
+   "label": "Assigned Employee",
+   "options": "Employee",
+   "description": "Who is currently working at this station?"
+  },
+  {
+   "fieldname": "shift_start",
+   "fieldtype": "Datetime",
+   "label": "Shift Start Time"
+  },
+  {
+   "fieldname": "shift_end",
+   "fieldtype": "Datetime",
+   "label": "Shift End Time"
+  },
+  {
+   "fieldname": "section_break_13",
+   "fieldtype": "Section Break",
+   "label": "Equipment & Notes"
+  },
+  {
+   "fieldname": "equipment",
+   "fieldtype": "Table",
+   "label": "Equipment",
+   "options": "Station Equipment",
+   "description": "POS terminals, printers, scanners, etc."
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text Editor",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-02-01 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Entertainment",
+ "name": "Station",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Venue Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 0,
+   "read": 1,
+   "report": 1,
+   "role": "Employee",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "title_field": "station_name"
+}
+

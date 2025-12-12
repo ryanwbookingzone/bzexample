@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookingZone Tutorial Videos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+        
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .video-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+        
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            background: #000;
+        }
+        
+        video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .video-info {
+            padding: 20px;
+        }
+        
+        .video-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .video-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .duration {
+            background: #f0f0f0;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+        
+        .stats {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .instructions {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .instructions h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .instructions ul {
+            list-style-position: inside;
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+        }
+        
+        .alert {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            color: #856404;
+        }
+        
+        .alert-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        @media (max-width: 768px) {
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 BookingZone Tutorial Videos</h1>
+            <p class="subtitle">Professional video tutorials for your team</p>
+        </header>
+        
+        <div class="alert">
+            <div class="alert-title">📁 Video Location</div>
+            <p>Videos are located in: <strong>C:\Users\ryanw\Downloads\bookingzone\generated_videos\</strong></p>
+            <p style="margin-top: 10px;">If videos don't appear below, copy this HTML file into the generated_videos folder and open it.</p>
+        </div>
+        
+        <div class="stats">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value">6</div>
+                    <div class="stat-label">Total Videos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">2:55</div>
+                    <div class="stat-label">Total Duration</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">1080p</div>
+                    <div class="stat-label">Full HD</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">30fps</div>
+                    <div class="stat-label">Smooth Playback</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="video-grid">
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <video controls>
+                        <source src="generated_videos/Welcome_to_BookingZone.mp4" type="video/mp4">
+                        <source src="Welcome_to_BookingZone.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="video-info">
+                    <div class="video-title">Welcome to BookingZone</div>
+                    <div class="video-meta">
+                        <span>Platform Introduction</span>
+                        <span class="duration">0:30</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <video controls>
+                        <source src="generated_videos/AI_Booking_Assistant.mp4" type="video/mp4">
+                        <source src="AI_Booking_Assistant.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="video-info">
+                    <div class="video-title">AI Booking Assistant</div>
+                    <div class="video-meta">
+                        <span>Natural Language Booking</span>
+                        <span class="duration">0:35</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <video controls>
+                        <source src="generated_videos/Dashboard_Overview.mp4" type="video/mp4">
+                        <source src="Dashboard_Overview.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="video-info">
+                    <div class="video-title">Dashboard Overview</div>
+                    <div class="video-meta">
+                        <span>Command Center Tour</span>
+                        <span class="duration">0:25</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <video controls>
+                        <source src="generated_videos/Quick_Start_Guide.mp4" type="video/mp4">
+                        <source src="Quick_Start_Guide.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="video-info">
+                    <div class="video-title">Quick Start Guide</div>
+                    <div class="video-meta">
+                        <span>First Steps</span>
+                        <span class="duration">0:30</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <video controls>
+                        <source src="generated_videos/Front_Desk_Essentials.mp4" type="video/mp4">
+                        <source src="Front_Desk_Essentials.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="video-info">
+                    <div class="video-title">Front Desk Essentials</div>
+                    <div class="video-meta">
+                        <span>Check-in & Guest Management</span>
+                        <span class="duration">0:30</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <video controls>
+                        <source src="generated_videos/POS_Quick_Tour.mp4" type="video/mp4">
+                        <source src="POS_Quick_Tour.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="video-info">
+                    <div class="video-title">POS Quick Tour</div>
+                    <div class="video-meta">
+                        <span>Fast Transaction Processing</span>
+                        <span class="duration">0:25</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h2>🚀 Next Steps</h2>
+            <ul>
+                <li><strong>Review:</strong> Watch each video to ensure quality meets your standards</li>
+                <li><strong>Upload:</strong> Upload videos to Vimeo Pro ($20/month) or YouTube (free)</li>
+                <li><strong>Embed:</strong> Add video embeds to your Help Center at /help</li>
+                <li><strong>Share:</strong> Distribute links to your team and customers</li>
+                <li><strong>Update:</strong> Regenerate videos anytime by running the Python script again</li>
+            </ul>
+            
+            <h2 style="margin-top: 30px;">💡 Pro Tips</h2>
+            <ul>
+                <li><strong>Add Narration:</strong> Get ElevenLabs API key for professional voice narration ($0.30/video)</li>
+                <li><strong>Custom Visuals:</strong> Add OpenAI API key for AI-generated custom visuals ($0.40/video)</li>
+                <li><strong>Batch Upload:</strong> Use Vimeo's upload API to automate video hosting</li>
+                <li><strong>Auto-Captions:</strong> Enable automatic captions on YouTube or Vimeo</li>
+                <li><strong>Analytics:</strong> Track views, completion rates, and user engagement</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
+
+
+

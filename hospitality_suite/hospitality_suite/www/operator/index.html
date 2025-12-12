@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Hospitality ONE - Operator Dashboard</title>
+	<link rel="stylesheet" href="/assets/hospitality_suite/css/operator.css">
+</head>
+<body>
+	<!-- Voice Assistant for Operators -->
+	<div id="operator-voice-assistant" class="voice-assistant">
+		<button id="operator-voice-button" class="voice-button" aria-label="Voice Assistant">
+			<svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+				<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+				<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+				<line x1="12" y1="19" x2="12" y2="23"></line>
+				<line x1="8" y1="23" x2="16" y2="23"></line>
+			</svg>
+		</button>
+		<div id="operator-voice-panel" class="voice-panel hidden">
+			<div class="voice-header">
+				<h3>Operator Voice Assistant</h3>
+				<button class="close-btn" id="close-operator-voice-panel">×</button>
+			</div>
+			<div id="operator-voice-conversation" class="voice-conversation"></div>
+			<div class="voice-input">
+				<input type="text" id="operator-voice-input-text" placeholder="Say 'Check in customer...' or type command...">
+				<button id="operator-voice-send-btn">Send</button>
+			</div>
+		</div>
+	</div>
+
+	<!-- Sidebar Navigation -->
+	<aside class="sidebar">
+		<div class="sidebar-header">
+			<h2>Hospitality ONE</h2>
+			<p class="sidebar-subtitle">Operator Dashboard</p>
+		</div>
+		<nav class="sidebar-nav">
+			<a href="#dashboard" class="nav-item active" data-page="dashboard">
+				<span class="nav-icon">📊</span>
+				<span class="nav-label">Dashboard</span>
+			</a>
+			<a href="#bookings" class="nav-item" data-page="bookings">
+				<span class="nav-icon">📅</span>
+				<span class="nav-label">Bookings</span>
+			</a>
+			<a href="#check-in" class="nav-item" data-page="check-in">
+				<span class="nav-icon">✅</span>
+				<span class="nav-label">Check-In</span>
+			</a>
+			<a href="#customers" class="nav-item" data-page="customers">
+				<span class="nav-icon">👥</span>
+				<span class="nav-label">Customers</span>
+			</a>
+			<a href="#revenue" class="nav-item" data-page="revenue">
+				<span class="nav-icon">💰</span>
+				<span class="nav-label">Revenue</span>
+			</a>
+			<a href="#outlets" class="nav-item" data-page="outlets">
+				<span class="nav-icon">🏢</span>
+				<span class="nav-label">Outlets</span>
+			</a>
+			<a href="#marketplace" class="nav-item" data-page="marketplace">
+				<span class="nav-icon">🛒</span>
+				<span class="nav-label">Marketplace</span>
+			</a>
+			<a href="#settings" class="nav-item" data-page="settings">
+				<span class="nav-icon">⚙️</span>
+				<span class="nav-label">Settings</span>
+			</a>
+		</nav>
+	</aside>
+
+	<!-- Main Content Area -->
+	<main class="main-content">
+		<!-- Top Bar -->
+		<header class="top-bar">
+			<div class="top-bar-left">
+				<h1 id="page-title">Dashboard</h1>
+			</div>
+			<div class="top-bar-right">
+				<div class="search-box">
+					<input type="text" id="global-search" placeholder="Search bookings, customers...">
+					<button id="voice-search-btn" class="voice-search-btn">🎤</button>
+				</div>
+				<div class="user-menu">
+					<span class="user-name">Operator</span>
+					<div class="user-avatar">👤</div>
+				</div>
+			</div>
+		</header>
+
+		<!-- Page Content -->
+		<div class="page-content" id="page-content">
+			<!-- Dashboard Page -->
+			<div id="dashboard-page" class="page active">
+				<div class="stats-grid">
+					<div class="stat-card">
+						<div class="stat-icon">📅</div>
+						<div class="stat-info">
+							<div class="stat-value" id="today-bookings">0</div>
+							<div class="stat-label">Today's Bookings</div>
+						</div>
+					</div>
+					<div class="stat-card">
+						<div class="stat-icon">✅</div>
+						<div class="stat-info">
+							<div class="stat-value" id="check-ins-pending">0</div>
+							<div class="stat-label">Pending Check-Ins</div>
+						</div>
+					</div>
+					<div class="stat-card">
+						<div class="stat-icon">💰</div>
+						<div class="stat-info">
+							<div class="stat-value" id="today-revenue">$0</div>
+							<div class="stat-label">Today's Revenue</div>
+						</div>
+					</div>
+					<div class="stat-card">
+						<div class="stat-icon">👥</div>
+						<div class="stat-info">
+							<div class="stat-value" id="active-customers">0</div>
+							<div class="stat-label">Active Customers</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="dashboard-sections">
+					<div class="section-card">
+						<h3>Upcoming Bookings</h3>
+						<div id="upcoming-bookings-list" class="bookings-list">
+							<!-- Bookings loaded dynamically -->
+						</div>
+					</div>
+					<div class="section-card">
+						<h3>Recent Activity</h3>
+						<div id="recent-activity-list" class="activity-list">
+							<!-- Activity loaded dynamically -->
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Bookings Page -->
+			<div id="bookings-page" class="page">
+				<div class="page-header">
+					<h2>All Bookings</h2>
+					<button class="btn-primary" onclick="operatorApp.createBooking()">+ New Booking</button>
+				</div>
+				<div class="filters-bar">
+					<select id="booking-status-filter">
+						<option value="all">All Status</option>
+						<option value="Pending">Pending</option>
+						<option value="Confirmed">Confirmed</option>
+						<option value="Checked In">Checked In</option>
+						<option value="Completed">Completed</option>
+						<option value="Cancelled">Cancelled</option>
+					</select>
+					<input type="date" id="booking-date-filter" placeholder="Filter by date">
+					<input type="text" id="booking-search" placeholder="Search bookings...">
+				</div>
+				<div id="bookings-table-container" class="table-container">
+					<!-- Bookings table loaded dynamically -->
+				</div>
+			</div>
+
+			<!-- Check-In Page -->
+			<div id="check-in-page" class="page">
+				<div class="page-header">
+					<h2>Check-In</h2>
+					<p class="page-subtitle">Say "Check in customer [name]" or scan QR code</p>
+				</div>
+				<div class="check-in-container">
+					<div class="check-in-form">
+						<input type="text" id="check-in-search" placeholder="Search customer or booking number..." class="large-input">
+						<div id="check-in-results" class="check-in-results">
+							<!-- Results appear here -->
+						</div>
+					</div>
+					<div class="check-in-queue">
+						<h3>Check-In Queue</h3>
+						<div id="check-in-queue-list" class="queue-list">
+							<!-- Queue items loaded dynamically -->
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Customers Page -->
+			<div id="customers-page" class="page">
+				<div class="page-header">
+					<h2>Customers</h2>
+					<button class="btn-primary" onclick="operatorApp.createCustomer()">+ New Customer</button>
+				</div>
+				<div id="customers-table-container" class="table-container">
+					<!-- Customers table loaded dynamically -->
+				</div>
+			</div>
+
+			<!-- Revenue Page -->
+			<div id="revenue-page" class="page">
+				<div class="page-header">
+					<h2>Revenue Analytics</h2>
+					<select id="revenue-period">
+						<option value="today">Today</option>
+						<option value="week">This Week</option>
+						<option value="month">This Month</option>
+						<option value="year">This Year</option>
+					</select>
+				</div>
+				<div class="revenue-charts">
+					<div class="chart-card">
+						<h3>Revenue Trend</h3>
+						<canvas id="revenue-chart"></canvas>
+					</div>
+					<div class="chart-card">
+						<h3>Revenue by Service Type</h3>
+						<canvas id="revenue-by-service-chart"></canvas>
+					</div>
+				</div>
+			</div>
+
+			<!-- Outlets Page -->
+			<div id="outlets-page" class="page">
+				<div class="page-header">
+					<h2>Outlets</h2>
+					<button class="btn-primary" onclick="operatorApp.createOutlet()">+ New Outlet</button>
+				</div>
+				<div id="outlets-grid" class="outlets-grid">
+					<!-- Outlets loaded dynamically -->
+				</div>
+			</div>
+
+			<!-- Marketplace Page -->
+			<div id="marketplace-page" class="page">
+				<div class="page-header">
+					<h2>Marketplace Management</h2>
+					<button class="btn-primary" onclick="operatorApp.addVendor()">+ Add Vendor</button>
+				</div>
+				<div class="marketplace-tabs">
+					<button class="tab-btn active" data-tab="vendors">Vendors</button>
+					<button class="tab-btn" data-tab="orders">Orders</button>
+					<button class="tab-btn" data-tab="analytics">Analytics</button>
+				</div>
+				<div id="marketplace-content" class="marketplace-content">
+					<!-- Marketplace content loaded dynamically -->
+				</div>
+			</div>
+
+			<!-- Settings Page -->
+			<div id="settings-page" class="page">
+				<div class="page-header">
+					<h2>Settings</h2>
+				</div>
+				<div class="settings-sections">
+					<div class="settings-section">
+						<h3>Voice Settings</h3>
+						<div class="setting-item">
+							<label>Voice Assistant Enabled</label>
+							<input type="checkbox" id="voice-enabled" checked>
+						</div>
+						<div class="setting-item">
+							<label>Voice Language</label>
+							<select id="voice-language">
+								<option value="en-US">English (US)</option>
+								<option value="es-ES">Spanish</option>
+								<option value="fr-FR">French</option>
+							</select>
+						</div>
+					</div>
+					<div class="settings-section">
+						<h3>Notifications</h3>
+						<div class="setting-item">
+							<label>Email Notifications</label>
+							<input type="checkbox" id="email-notifications" checked>
+						</div>
+						<div class="setting-item">
+							<label>SMS Notifications</label>
+							<input type="checkbox" id="sms-notifications">
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<!-- Visual Context Display (for voice interactions) -->
+	<div id="operator-visual-context" class="visual-context hidden">
+		<!-- Visual components appear here during voice conversations -->
+	</div>
+
+	<script src="/assets/hospitality_suite/js/operator.js"></script>
+</body>
+</html>
+

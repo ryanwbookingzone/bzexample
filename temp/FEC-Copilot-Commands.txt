@@ -1,0 +1,53 @@
+# FEC Dashboard Enhancement - Copilot Commands
+# Copy and paste these into Power BI Copilot to enhance your dashboard
+
+================================================================================
+
+## PAGE 1: Executive Overview
+
+1. "Create a card visual showing total revenue from bookingitems table using SUM of total_amount, format as currency"
+2. "Create a card showing count of distinct booking IDs from bookingitems table"
+3. "Create a card for average booking value using AVERAGE of total_amount"
+4. "Show revenue trend over time as a line chart using created_at and total_amount"
+5. "Create a bar chart of revenue by account name from account_management table"
+
+## PAGE 2: Booking Analytics
+
+6. "Show bookings by day of week as column chart using created_at"
+7. "Create line chart of bookings by hour of day"
+8. "Display booking status as donut chart showing count and percentage"
+9. "Show booking source distribution as funnel chart"
+10. "Create area chart of monthly booking trend"
+
+## PAGE 3: Customer Insights
+
+11. "Create donut chart comparing new vs returning customers"
+12. "Show customer lifetime value as scatter plot with number of bookings vs total revenue"
+13. "Create table of top 20 customers by revenue with booking count and average value"
+14. "Display party size distribution as histogram using guest count"
+
+## PAGE 4: Activity Performance
+
+15. "Create 4 gauge visuals for activity utilization (Bowling, Arcade, Laser Tag, Mini Golf)"
+16. "Show revenue by activity category as treemap"
+17. "Create matrix showing activity booking frequency by day of week with heat map"
+
+## ENHANCEMENTS
+
+18. "Add a date range slicer for last 90 days as default"
+19. "Add location slicer from account_management"
+20. "Enable cross-filtering between all visuals on each page"
+21. "Add drill-through from summary visuals to detail pages"
+22. "Apply conditional formatting to revenue metrics (green for positive, red for negative)"
+23. "Add custom tooltips showing additional metrics on hover"
+24. "Configure interactions so slicers affect all visuals"
+
+================================================================================
+
+## FORMATTING TIPS:
+
+- Use #00A4EF (blue) for primary visuals
+- Use #FF6B35 (orange) for accent/urgency
+- Font: Segoe UI, 11pt for labels
+- Enable data labels on key visuals
+- Add gridlines for better readability

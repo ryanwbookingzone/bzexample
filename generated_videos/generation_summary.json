@@ -1,0 +1,38 @@
+[
+  {
+    "id": "complete-tour",
+    "title": "Complete Platform Tour",
+    "status": "success",
+    "scenes": 27
+  },
+  {
+    "id": "ai-magic",
+    "title": "AI Booking Magic",
+    "status": "success",
+    "scenes": 17
+  },
+  {
+    "id": "daily-workflow",
+    "title": "Daily Operations Workflow",
+    "status": "success",
+    "scenes": 42
+  },
+  {
+    "id": "quick-start",
+    "title": "5-Minute Quick Start",
+    "status": "success",
+    "scenes": 21
+  },
+  {
+    "id": "pos-basics",
+    "title": "POS System Basics",
+    "status": "success",
+    "scenes": 14
+  },
+  {
+    "id": "front-desk-checkin",
+    "title": "Front Desk Check-In Masterclass",
+    "status": "success",
+    "scenes": 34
+  }
+]

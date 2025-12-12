@@ -1,0 +1,323 @@
+{
+  "name": "ReportSection2",
+  "displayName": "Revenue Analysis",
+  "width": 1280,
+  "height": 720,
+  "visualContainers": [
+    {
+      "x": 20,
+      "y": 20,
+      "z": 1000,
+      "width": 1240,
+      "height": 300,
+      "config": {
+        "name": "lineChart1",
+        "layouts": [
+          {
+            "id": 0,
+            "position": {
+              "x": 20,
+              "y": 20,
+              "z": 1000,
+              "width": 1240,
+              "height": 300
+            }
+          }
+        ],
+        "singleVisual": {
+          "visualType": "lineChart",
+          "projections": {
+            "Category": [
+              {
+                "queryRef": "Entertainment_Demo_Data.BookingDate"
+              }
+            ],
+            "Y": [
+              {
+                "queryRef": "Entertainment_Demo_Data.Total Revenue"
+              }
+            ]
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "e",
+                "Entity": "Entertainment_Demo_Data",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "e"
+                    }
+                  },
+                  "Property": "BookingDate"
+                },
+                "Name": "Entertainment_Demo_Data.BookingDate"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "e"
+                    }
+                  },
+                  "Property": "Total Revenue"
+                },
+                "Name": "Entertainment_Demo_Data.Total Revenue"
+              }
+            ]
+          },
+          "vcObjects": {
+            "title": [
+              {
+                "properties": {
+                  "text": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'Revenue Trend Over Time'"
+                      }
+                    }
+                  },
+                  "show": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "true"
+                      }
+                    }
+                  },
+                  "fontSize": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "18D"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "x": 20,
+      "y": 340,
+      "z": 2000,
+      "width": 600,
+      "height": 360,
+      "config": {
+        "name": "donutChart1",
+        "layouts": [
+          {
+            "id": 0,
+            "position": {
+              "x": 20,
+              "y": 340,
+              "z": 2000,
+              "width": 600,
+              "height": 360
+            }
+          }
+        ],
+        "singleVisual": {
+          "visualType": "donutChart",
+          "projections": {
+            "Category": [
+              {
+                "queryRef": "Entertainment_Demo_Data.VenueType"
+              }
+            ],
+            "Y": [
+              {
+                "queryRef": "Entertainment_Demo_Data.Total Revenue"
+              }
+            ]
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "e",
+                "Entity": "Entertainment_Demo_Data",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "e"
+                    }
+                  },
+                  "Property": "VenueType"
+                },
+                "Name": "Entertainment_Demo_Data.VenueType"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "e"
+                    }
+                  },
+                  "Property": "Total Revenue"
+                },
+                "Name": "Entertainment_Demo_Data.Total Revenue"
+              }
+            ]
+          },
+          "vcObjects": {
+            "title": [
+              {
+                "properties": {
+                  "text": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'Revenue Distribution'"
+                      }
+                    }
+                  },
+                  "show": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "true"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "x": 640,
+      "y": 340,
+      "z": 2001,
+      "width": 620,
+      "height": 360,
+      "config": {
+        "name": "table1",
+        "layouts": [
+          {
+            "id": 0,
+            "position": {
+              "x": 640,
+              "y": 340,
+              "z": 2001,
+              "width": 620,
+              "height": 360
+            }
+          }
+        ],
+        "singleVisual": {
+          "visualType": "tableEx",
+          "projections": {
+            "Values": [
+              {
+                "queryRef": "Entertainment_Demo_Data.VenueType"
+              },
+              {
+                "queryRef": "Entertainment_Demo_Data.Total Revenue"
+              },
+              {
+                "queryRef": "Entertainment_Demo_Data.Total Bookings"
+              },
+              {
+                "queryRef": "Entertainment_Demo_Data.Average Revenue"
+              }
+            ]
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "e",
+                "Entity": "Entertainment_Demo_Data",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "e"
+                    }
+                  },
+                  "Property": "VenueType"
+                },
+                "Name": "Entertainment_Demo_Data.VenueType"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "e"
+                    }
+                  },
+                  "Property": "Total Revenue"
+                },
+                "Name": "Entertainment_Demo_Data.Total Revenue"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "e"
+                    }
+                  },
+                  "Property": "Total Bookings"
+                },
+                "Name": "Entertainment_Demo_Data.Total Bookings"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "e"
+                    }
+                  },
+                  "Property": "Average Revenue"
+                },
+                "Name": "Entertainment_Demo_Data.Average Revenue"
+              }
+            ]
+          },
+          "vcObjects": {
+            "title": [
+              {
+                "properties": {
+                  "text": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'Venue Performance Summary'"
+                      }
+                    }
+                  },
+                  "show": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "true"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "filters": "[]",
+  "objects": {}
+}
+

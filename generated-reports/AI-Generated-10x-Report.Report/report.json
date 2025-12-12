@@ -1,0 +1,143 @@
+{
+  "version": "5.0",
+  "compatibilityLevel": 1567,
+  "sections": [
+    {
+      "name": "ReportSection1",
+      "displayName": "Executive Dashboard",
+      "width": 1280,
+      "height": 720,
+      "visualContainers": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 300,
+          "height": 150,
+          "z": 0,
+          "config": "{\"name\":\"card_1764125732775_0.8085569777812931\",\"singleVisual\":{\"visualType\":\"card\",\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Total Revenue'\"}}}}}],\"general\":[{\"properties\":{\"responsive\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}"
+        },
+        {
+          "x": 320,
+          "y": 0,
+          "width": 300,
+          "height": 150,
+          "z": 0,
+          "config": "{\"name\":\"card_1764125732775_0.4560656893914181\",\"singleVisual\":{\"visualType\":\"card\",\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Total Orders'\"}}}}}],\"general\":[{\"properties\":{\"responsive\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}"
+        },
+        {
+          "x": 640,
+          "y": 0,
+          "width": 300,
+          "height": 150,
+          "z": 0,
+          "config": "{\"name\":\"card_1764125732775_0.8711734289396011\",\"singleVisual\":{\"visualType\":\"card\",\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Avg Order Value'\"}}}}}],\"general\":[{\"properties\":{\"responsive\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}"
+        },
+        {
+          "x": 960,
+          "y": 0,
+          "width": 300,
+          "height": 150,
+          "z": 0,
+          "config": "{\"name\":\"card_1764125732775_0.10192676718369076\",\"singleVisual\":{\"visualType\":\"card\",\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'YoY Growth'\"}}}}}],\"general\":[{\"properties\":{\"responsive\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}"
+        },
+        {
+          "x": 0,
+          "y": 170,
+          "width": 620,
+          "height": 270,
+          "z": 0,
+          "config": "{\"name\":\"lineChart_1764125732775\",\"singleVisual\":{\"visualType\":\"lineChart\",\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Revenue Trend'\"}}}}}]}}}"
+        },
+        {
+          "x": 640,
+          "y": 170,
+          "width": 620,
+          "height": 270,
+          "z": 0,
+          "config": "{\"name\":\"barChart_1764125732775\",\"singleVisual\":{\"visualType\":\"barChart\",\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Top 10 Customers'\"}}}}}]}}}"
+        },
+        {
+          "x": 0,
+          "y": 460,
+          "width": 400,
+          "height": 260,
+          "z": 0,
+          "config": "{\"name\":\"donutChart_1764125732775\",\"singleVisual\":{\"visualType\":\"donutChart\",\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Revenue by Category'\"}}}}}]}}}"
+        },
+        {
+          "x": 420,
+          "y": 460,
+          "width": 840,
+          "height": 260,
+          "z": 0,
+          "config": "{\"name\":\"tableEx_1764125732775\",\"singleVisual\":{\"visualType\":\"tableEx\",\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Recent Orders'\"}}}}}]}}}"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection2",
+      "displayName": "Sales Analysis",
+      "width": 1280,
+      "height": 720,
+      "visualContainers": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 850,
+          "height": 350,
+          "z": 0,
+          "config": "{\"name\":\"lineClusteredColumnCombo_1764125732775\",\"singleVisual\":{\"visualType\":\"lineClusteredColumnComboChart\",\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Sales vs Target'\"}}}}}]}}}"
+        },
+        {
+          "x": 870,
+          "y": 0,
+          "width": 410,
+          "height": 350,
+          "z": 0,
+          "config": "{\"name\":\"map_1764125732775\",\"singleVisual\":{\"visualType\":\"map\",\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Sales by Region'\"}}}}}]}}}"
+        },
+        {
+          "x": 0,
+          "y": 370,
+          "width": 1280,
+          "height": 350,
+          "z": 0,
+          "config": "{\"name\":\"pivotTable_1764125732775\",\"singleVisual\":{\"visualType\":\"pivotTable\",\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Sales Details'\"}}}}}]}}}"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection3",
+      "displayName": "Customer Insights",
+      "width": 1280,
+      "height": 720,
+      "visualContainers": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 640,
+          "height": 350,
+          "z": 0,
+          "config": "{\"name\":\"scatterChart_1764125732775\",\"singleVisual\":{\"visualType\":\"scatterChart\",\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Customer Value Analysis'\"}}}}}]}}}"
+        },
+        {
+          "x": 660,
+          "y": 0,
+          "width": 620,
+          "height": 350,
+          "z": 0,
+          "config": "{\"name\":\"funnel_1764125732775\",\"singleVisual\":{\"visualType\":\"funnel\",\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Sales Funnel'\"}}}}}]}}}"
+        },
+        {
+          "x": 0,
+          "y": 370,
+          "width": 1280,
+          "height": 350,
+          "z": 0,
+          "config": "{\"name\":\"treemap_1764125732775\",\"singleVisual\":{\"visualType\":\"treemap\",\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Product Performance'\"}}}}}]}}}"
+        }
+      ]
+    }
+  ],
+  "config": "{\"version\":\"5.53\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY24SU06\",\"version\":\"5.53\",\"type\":2}}}"
+}

@@ -1,0 +1,231 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:room_number",
+ "creation": "2025-11-18 14:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "room_number",
+  "room_type",
+  "floor",
+  "building",
+  "col_break_1",
+  "status",
+  "housekeeping_status",
+  "section_break_details",
+  "max_occupancy",
+  "max_adults",
+  "max_children",
+  "col_break_details",
+  "bed_type",
+  "view",
+  "smoking_allowed",
+  "accessible",
+  "section_break_features",
+  "square_feet",
+  "connecting_room",
+  "col_break_features",
+  "has_balcony",
+  "has_kitchenette",
+  "section_break_notes",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "room_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Room Number",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "room_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Room Type",
+   "options": "Room Type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "floor",
+   "fieldtype": "Int",
+   "label": "Floor"
+  },
+  {
+   "fieldname": "building",
+   "fieldtype": "Data",
+   "label": "Building"
+  },
+  {
+   "fieldname": "col_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Available",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Available\nOccupied\nOut of Order\nMaintenance"
+  },
+  {
+   "default": "Vacant Clean",
+   "fieldname": "housekeeping_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Housekeeping Status",
+   "options": "Vacant Clean\nVacant Dirty\nOccupied Clean\nOccupied Dirty\nDo Not Disturb\nInspection"
+  },
+  {
+   "fieldname": "section_break_details",
+   "fieldtype": "Section Break",
+   "label": "Room Details"
+  },
+  {
+   "default": "2",
+   "fieldname": "max_occupancy",
+   "fieldtype": "Int",
+   "label": "Max Occupancy"
+  },
+  {
+   "default": "2",
+   "fieldname": "max_adults",
+   "fieldtype": "Int",
+   "label": "Max Adults"
+  },
+  {
+   "default": "2",
+   "fieldname": "max_children",
+   "fieldtype": "Int",
+   "label": "Max Children"
+  },
+  {
+   "fieldname": "col_break_details",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bed_type",
+   "fieldtype": "Select",
+   "label": "Bed Type",
+   "options": "King\nQueen\nDouble\nTwin\n2 Queens\n2 Doubles"
+  },
+  {
+   "fieldname": "view",
+   "fieldtype": "Select",
+   "label": "View",
+   "options": "Pool\nGarden\nCity\nOcean\nMountain\nCourtyard"
+  },
+  {
+   "default": "0",
+   "fieldname": "smoking_allowed",
+   "fieldtype": "Check",
+   "label": "Smoking Allowed"
+  },
+  {
+   "default": "0",
+   "fieldname": "accessible",
+   "fieldtype": "Check",
+   "label": "Accessible (ADA)"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_features",
+   "fieldtype": "Section Break",
+   "label": "Features"
+  },
+  {
+   "fieldname": "square_feet",
+   "fieldtype": "Int",
+   "label": "Square Feet"
+  },
+  {
+   "fieldname": "connecting_room",
+   "fieldtype": "Link",
+   "label": "Connecting Room",
+   "options": "Hotel Room"
+  },
+  {
+   "fieldname": "col_break_features",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "has_balcony",
+   "fieldtype": "Check",
+   "label": "Has Balcony"
+  },
+  {
+   "default": "0",
+   "fieldname": "has_kitchenette",
+   "fieldtype": "Check",
+   "label": "Has Kitchenette"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_notes",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-11-18 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hotel",
+ "name": "Hotel Room",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hotel Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Front Desk Agent",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Housekeeping",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}
+

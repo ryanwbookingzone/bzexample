@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Entertainment_Working_Template"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "af6750b8-fb21-4bd2-90ea-8339055409b6"
+  }
+}

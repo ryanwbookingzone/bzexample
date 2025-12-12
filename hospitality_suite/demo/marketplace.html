@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Hospitality ONE - Marketplace</title>
+	<link rel="stylesheet" href="/assets/hospitality_suite/css/marketplace.css">
+</head>
+<body>
+	<!-- Header -->
+	<header class="marketplace-header">
+		<div class="container">
+			<h1>🏨 Hospitality ONE Marketplace</h1>
+			<p>Disney • Bowlero • AMC • Regal • Dave & Buster's • Topgolf • Five Star Parks • And More</p>
+		</div>
+	</header>
+
+	<!-- Filters -->
+	<section class="filters-section">
+		<div class="container">
+			<div class="filter-tabs">
+				<button class="filter-tab active" data-brand="all">All Brands</button>
+				<button class="filter-tab" data-brand="disney">Disney</button>
+				<button class="filter-tab" data-brand="bowlero">Bowlero</button>
+				<button class="filter-tab" data-brand="amc">AMC Theaters</button>
+				<button class="filter-tab" data-brand="regal">Regal</button>
+				<button class="filter-tab" data-brand="dave_busters">Dave & Buster's</button>
+				<button class="filter-tab" data-brand="topgolf">Topgolf</button>
+				<button class="filter-tab" data-brand="five_star">Five Star Parks</button>
+			</div>
+		</div>
+	</section>
+
+	<!-- Marketplace Grid -->
+	<section class="marketplace-grid-section">
+		<div class="container">
+			<div id="marketplace-grid" class="marketplace-grid">
+				<!-- Vendors will be loaded here -->
+			</div>
+		</div>
+	</section>
+
+	<script>
+		// Sample data from major entertainment venues
+		const vendors = [
+			// Disney
+			{
+				id: 1,
+				brand: 'disney',
+				name: 'Walt Disney World Resort',
+				type: 'Theme Park',
+				location: 'Orlando, FL',
+				rating: 4.8,
+				reviews: 125000,
+				image: '🏰',
+				services: ['Magic Kingdom Day Pass', 'EPCOT Day Pass', 'Character Dining', 'VIP Tours'],
+				priceRange: '$109 - $450',
+				description: 'The most magical place on earth. Experience 4 theme parks, 2 water parks, and endless entertainment.'
+			},
+			{
+				id: 2,
+				brand: 'disney',
+				name: 'Disneyland Resort',
+				type: 'Theme Park',
+				location: 'Anaheim, CA',
+				rating: 4.7,
+				reviews: 98000,
+				image: '🎢',
+				services: ['Disneyland Park', 'Disney California Adventure', 'Character Experiences'],
+				priceRange: '$104 - $400',
+				description: 'Where it all began. The original Disney theme park experience.'
+			},
+			// Bowlero
+			{
+				id: 3,
+				brand: 'bowlero',
+				name: 'Bowlero Times Square',
+				type: 'Bowling Center',
+				location: 'New York, NY',
+				rating: 4.5,
+				reviews: 3400,
+				image: '🎳',
+				services: ['Lane Rental', 'Arcade Games', 'Party Packages', 'League Play'],
+				priceRange: '$45 - $299',
+				description: 'Premier bowling experience in the heart of Times Square. 40+ lanes, full bar, and arcade.'
+			},
+			{
+				id: 4,
+				brand: 'bowlero',
+				name: 'Bowlero LA',
+				type: 'Bowling Center',
+				location: 'Los Angeles, CA',
+				rating: 4.6,
+				reviews: 2800,
+				image: '🎳',
+				services: ['Lane Rental', 'Arcade Games', 'Party Packages'],
+				priceRange: '$45 - $299',
+				description: 'Modern bowling center with state-of-the-art lanes and entertainment.'
+			},
+			// AMC Theaters
+			{
+				id: 5,
+				brand: 'amc',
+				name: 'AMC Times Square 42nd Street',
+				type: 'Cinema',
+				location: 'New York, NY',
+				rating: 4.4,
+				reviews: 15600,
+				image: '🎬',
+				services: ['Standard Tickets', 'IMAX', 'Dolby Cinema', 'AMC Stubs'],
+				priceRange: '$15.99 - $22.99',
+				description: '13 screens including IMAX and Dolby Cinema. Premium movie experience in Times Square.'
+			},
+			{
+				id: 6,
+				brand: 'amc',
+				name: 'AMC Century City 15',
+				type: 'Cinema',
+				location: 'Los Angeles, CA',
+				rating: 4.5,
+				reviews: 12300,
+				image: '🎬',
+				services: ['Standard Tickets', 'IMAX', 'Dolby Cinema'],
+				priceRange: '$15.99 - $22.99',
+				description: '15-screen multiplex with premium formats and reclining seats.'
+			},
+			// Regal
+			{
+				id: 7,
+				brand: 'regal',
+				name: 'Regal Union Square',
+				type: 'Cinema',
+				location: 'New York, NY',
+				rating: 4.3,
+				reviews: 8900,
+				image: '🎥',
+				services: ['Standard Tickets', 'RPX', '4DX', 'ScreenX'],
+				priceRange: '$14.99 - $24.99',
+				description: 'Premium cinema experience with RPX, 4DX, and ScreenX formats.'
+			},
+			// Dave & Buster's
+			{
+				id: 8,
+				brand: 'dave_busters',
+				name: "Dave & Buster's Times Square",
+				type: 'Entertainment Center',
+				location: 'New York, NY',
+				rating: 4.2,
+				reviews: 5600,
+				image: '🎮',
+				services: ['Power Cards', 'Eat & Play Combo', 'Private Parties', 'VIP Experience'],
+				priceRange: '$20 - $499',
+				description: 'Eat, drink, play! 200+ arcade games, full restaurant, and sports bar.'
+			},
+			{
+				id: 9,
+				brand: 'dave_busters',
+				name: "Dave & Buster's Hollywood",
+				type: 'Entertainment Center',
+				location: 'Los Angeles, CA',
+				rating: 4.3,
+				reviews: 4200,
+				image: '🎮',
+				services: ['Power Cards', 'Eat & Play Combo', 'Private Parties'],
+				priceRange: '$20 - $499',
+				description: 'Ultimate entertainment destination with games, food, and drinks.'
+			},
+			// Topgolf
+			{
+				id: 10,
+				brand: 'topgolf',
+				name: 'Topgolf Las Vegas',
+				type: 'Golf Entertainment',
+				location: 'Las Vegas, NV',
+				rating: 4.7,
+				reviews: 7800,
+				image: '⛳',
+				services: ['Bay Rental', 'Golf Lessons', 'Private Events', 'Food & Drinks'],
+				priceRange: '$45 - $899',
+				description: 'High-tech driving range with climate-controlled bays, games, and full-service restaurant.'
+			},
+			{
+				id: 11,
+				brand: 'topgolf',
+				name: 'Topgolf Orlando',
+				type: 'Golf Entertainment',
+				location: 'Orlando, FL',
+				rating: 4.6,
+				reviews: 6200,
+				image: '⛳',
+				services: ['Bay Rental', 'Golf Lessons', 'Private Events'],
+				priceRange: '$45 - $899',
+				description: 'Revolutionary golf experience with Toptracer technology and entertainment.'
+			},
+			// Five Star Parks
+			{
+				id: 12,
+				brand: 'five_star',
+				name: 'Five Star RV Resort - Orlando',
+				type: 'RV Park',
+				location: 'Orlando, FL',
+				rating: 4.5,
+				reviews: 3400,
+				image: '🚐',
+				services: ['RV Sites', 'Cabin Rentals', 'Golf Cart Rental', 'Monthly Rates'],
+				priceRange: '$65 - $1200',
+				description: 'Premium RV resort with full hookups, pool, clubhouse, and proximity to theme parks.'
+			},
+			{
+				id: 13,
+				brand: 'five_star',
+				name: 'Five Star RV Resort - Las Vegas',
+				type: 'RV Park',
+				location: 'Las Vegas, NV',
+				rating: 4.4,
+				reviews: 2800,
+				image: '🚐',
+				services: ['RV Sites', 'Cabin Rentals', 'Monthly Rates'],
+				priceRange: '$65 - $1200',
+				description: 'Luxury RV resort near the Las Vegas Strip with premium amenities.'
+			},
+		];
+
+		// Render vendors
+		function renderVendors(brandFilter = 'all') {
+			const filtered = brandFilter === 'all' 
+				? vendors 
+				: vendors.filter(v => v.brand === brandFilter);
+			
+			const grid = document.getElementById('marketplace-grid');
+			grid.innerHTML = filtered.map(v => `
+				<div class="vendor-card" onclick="viewVendor(${v.id})">
+					<div class="vendor-header">
+						<div class="vendor-image">${v.image}</div>
+						<div class="vendor-brand">${getBrandName(v.brand)}</div>
+					</div>
+					<div class="vendor-content">
+						<h3>${v.name}</h3>
+						<p class="vendor-type">${v.type}</p>
+						<p class="vendor-location">📍 ${v.location}</p>
+						<p class="vendor-description">${v.description}</p>
+						<div class="vendor-rating">
+							<span class="stars">${'⭐'.repeat(Math.floor(v.rating))}</span>
+							<span class="rating-value">${v.rating}</span>
+							<span class="reviews">(${v.reviews.toLocaleString()} reviews)</span>
+						</div>
+						<div class="vendor-services">
+							${v.services.slice(0, 3).map(s => `<span class="service-tag">${s}</span>`).join('')}
+						</div>
+						<div class="vendor-footer">
+							<div class="price-range">${v.priceRange}</div>
+							<button class="btn-book">Book Now</button>
+						</div>
+					</div>
+				</div>
+			`).join('');
+		}
+
+		function getBrandName(brand) {
+			const names = {
+				'disney': 'Disney',
+				'bowlero': 'Bowlero',
+				'amc': 'AMC Theaters',
+				'regal': 'Regal Cinemas',
+				'dave_busters': "Dave & Buster's",
+				'topgolf': 'Topgolf',
+				'five_star': 'Five Star Parks'
+			};
+			return names[brand] || brand;
+		}
+
+		function viewVendor(id) {
+			const vendor = vendors.find(v => v.id === id);
+			if (vendor) {
+				alert(`Viewing ${vendor.name}\n\nServices:\n${vendor.services.join('\n')}\n\nPrice Range: ${vendor.priceRange}`);
+			}
+		}
+
+		// Filter tabs
+		document.querySelectorAll('.filter-tab').forEach(tab => {
+			tab.addEventListener('click', () => {
+				document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+				tab.classList.add('active');
+				renderVendors(tab.dataset.brand);
+			});
+		});
+
+		// Initial render
+		renderVendors();
+	</script>
+</body>
+</html>
+

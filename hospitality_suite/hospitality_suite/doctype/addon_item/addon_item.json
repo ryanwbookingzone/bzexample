@@ -1,0 +1,264 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:item_id",
+ "creation": "2025-01-30 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item_id",
+  "item_name",
+  "category",
+  "subcategory",
+  "column_break_5",
+  "active",
+  "priority",
+  "section_break_pricing",
+  "base_price",
+  "time_frame",
+  "column_break_pricing",
+  "tax_percentage",
+  "tax_flat",
+  "section_break_inventory",
+  "track_inventory",
+  "stock",
+  "available",
+  "low_stock_threshold",
+  "section_break_media",
+  "image_url",
+  "video_url",
+  "description",
+  "section_break_availability",
+  "enable_for_all_plans",
+  "outlet",
+  "section_break_tags",
+  "tags",
+  "deal_tags",
+  "seasonal",
+  "season_start",
+  "season_end"
+ ],
+ "fields": [
+  {
+   "fieldname": "item_id",
+   "fieldtype": "Data",
+   "label": "Item ID",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Item Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Category",
+   "options": "Item Group"
+  },
+  {
+   "fieldname": "subcategory",
+   "fieldtype": "Data",
+   "label": "Subcategory"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Active"
+  },
+  {
+   "default": "100",
+   "description": "Lower number = higher priority",
+   "fieldname": "priority",
+   "fieldtype": "Int",
+   "label": "Display Priority"
+  },
+  {
+   "fieldname": "section_break_pricing",
+   "fieldtype": "Section Break",
+   "label": "Pricing"
+  },
+  {
+   "fieldname": "base_price",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Base Price",
+   "reqd": 1
+  },
+  {
+   "default": "ONE_TIME",
+   "fieldname": "time_frame",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Pricing Type",
+   "options": "ONE_TIME\nPER_HOUR\nPER_GAME\nPER_PERSON\nPER_DAY",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_pricing",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tax_percentage",
+   "fieldtype": "Percent",
+   "label": "Tax Percentage"
+  },
+  {
+   "fieldname": "tax_flat",
+   "fieldtype": "Currency",
+   "label": "Flat Tax Amount"
+  },
+  {
+   "fieldname": "section_break_inventory",
+   "fieldtype": "Section Break",
+   "label": "Inventory"
+  },
+  {
+   "default": "0",
+   "fieldname": "track_inventory",
+   "fieldtype": "Check",
+   "label": "Track Inventory"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.track_inventory",
+   "fieldname": "stock",
+   "fieldtype": "Int",
+   "label": "Total Stock"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.track_inventory",
+   "fieldname": "available",
+   "fieldtype": "Int",
+   "label": "Available Quantity",
+   "read_only": 1
+  },
+  {
+   "default": "10",
+   "depends_on": "eval:doc.track_inventory",
+   "fieldname": "low_stock_threshold",
+   "fieldtype": "Int",
+   "label": "Low Stock Alert"
+  },
+  {
+   "fieldname": "section_break_media",
+   "fieldtype": "Section Break",
+   "label": "Media & Description"
+  },
+  {
+   "fieldname": "image_url",
+   "fieldtype": "Attach Image",
+   "label": "Image"
+  },
+  {
+   "fieldname": "video_url",
+   "fieldtype": "Data",
+   "label": "Video URL"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description"
+  },
+  {
+   "fieldname": "section_break_availability",
+   "fieldtype": "Section Break",
+   "label": "Availability"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_for_all_plans",
+   "fieldtype": "Check",
+   "label": "Available for All Packages"
+  },
+  {
+   "description": "Leave blank for all outlets",
+   "fieldname": "outlet",
+   "fieldtype": "Link",
+   "label": "Specific Outlet",
+   "options": "Outlet"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_tags",
+   "fieldtype": "Section Break",
+   "label": "Tags & Deals"
+  },
+  {
+   "description": "food, beverage, equipment, upgrade, souvenir",
+   "fieldname": "tags",
+   "fieldtype": "Small Text",
+   "label": "Tags (comma-separated)"
+  },
+  {
+   "description": "special, popular, new, limited-time",
+   "fieldname": "deal_tags",
+   "fieldtype": "Small Text",
+   "label": "Deal Tags (comma-separated)"
+  },
+  {
+   "default": "0",
+   "fieldname": "seasonal",
+   "fieldtype": "Check",
+   "label": "Seasonal Item"
+  },
+  {
+   "depends_on": "eval:doc.seasonal",
+   "fieldname": "season_start",
+   "fieldtype": "Date",
+   "label": "Season Start"
+  },
+  {
+   "depends_on": "eval:doc.seasonal",
+   "fieldname": "season_end",
+   "fieldtype": "Date",
+   "label": "Season End"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-01-30 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hospitality Suite",
+ "name": "Addon Item",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Operator",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
+

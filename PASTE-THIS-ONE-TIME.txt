@@ -1,0 +1,53 @@
+Create a comprehensive Family Entertainment Center dashboard with the following structure:
+
+PAGE 1 - Executive Overview:
+1. Card visual: SUM of bookingitems[total_amount], currency format, title "Total Revenue YTD"
+2. Card visual: COUNT DISTINCT bookingitems[booking_id], number format, title "Total Bookings"
+3. Card visual: AVERAGE of bookingitems[total_amount], currency format, title "Avg Booking Value"
+4. Card visual: COUNT DISTINCT bookingitemsguests[guest_id], number format, title "Active Customers"
+5. Line chart: X-axis bookingitems[created_at] by month, Y-axis SUM bookingitems[total_amount], title "Revenue Trend"
+6. Bar chart: X-axis account_management[account_name], Y-axis SUM bookingitems[total_amount], title "Revenue by Account", sorted descending
+7. Donut chart: bookingitems[status] with count, title "Booking Status Distribution"
+
+PAGE 2 - Activity & Venue Performance:
+1. Bar chart: bookingitems_categories[category_name], SUM bookingitems[total_amount], title "Revenue by Activity Category"
+2. Table: bookingitems[activity_name], COUNT bookingitems[booking_id], SUM bookingitems[total_amount], title "Activity Performance"
+3. Gauge visual: Average bookingitems[utilization_bowling] as percentage, title "Bowling Utilization %", min 0, max 100, target 80
+4. Gauge visual: Average bookingitems[utilization_arcade] as percentage, title "Arcade Utilization %", min 0, max 100, target 75
+5. Line chart: bookingitems[created_at] by hour, COUNT bookingitems[booking_id], title "Peak Hours Analysis"
+6. Clustered bar chart: bookingitems[created_at] by day of week, SUM bookingitems[total_amount], title "Revenue by Day of Week"
+
+PAGE 3 - Customer Analytics:
+1. Card: COUNT DISTINCT bookingitemsguests[guest_id], title "Total Unique Customers"
+2. Bar chart: TOP 20 bookingitemsguests[guest_name] by SUM bookingitems[total_amount], title "Top Customers by Revenue"
+3. Table: bookingitemsguests[guest_name], bookingitemsguests[guest_email], bookingitemsguests[guest_phone], COUNT bookingitems[booking_id], SUM bookingitems[total_amount], title "Customer Details"
+4. Line chart: bookingitems[created_at] by month, COUNT DISTINCT bookingitemsguests[guest_id], title "New Customer Acquisition"
+5. Scatter chart: X-axis COUNT bookingitems[booking_id] per customer, Y-axis AVG bookingitems[total_amount], title "Customer Frequency vs Value"
+6. Donut chart: bookingitemsguests[guest_type] or customer segment with COUNT, title "Customer Segmentation"
+
+PAGE 4 - Financial Deep Dive:
+1. Waterfall chart: bookingitems[total_amount] broken down by components, title "Revenue Breakdown"
+2. Matrix visual: Rows bookingitems_categories[category_name], Columns bookingitems[created_at] by month, Values SUM bookingitems[total_amount], title "Revenue Matrix by Category & Month"
+3. Line and clustered column chart: X-axis bookingitems[created_at] by month, Column SUM bookingitems[total_amount], Line running total, title "Revenue with Cumulative Total"
+4. Card: SUM bookingitems[discount_amount] or calculated discount field, currency format, title "Total Discounts Given"
+5. Donut chart: bookingitems[payment_method] with SUM bookingitems[total_amount], title "Revenue by Payment Method"
+
+PAGE 5 - Operational Insights:
+1. Card: AVG of (bookingitems[booking_end_time] - bookingitems[booking_start_time]) or duration field, title "Avg Booking Duration"
+2. Stacked bar chart: bookingitems[created_at] by month, COUNT bookingitems[booking_id] stacked by bookingitems[status], title "Booking Status Trend"
+3. Table: Recent 100 bookings - bookingitems[booking_id], bookingitems[created_at], account_management[account_name], bookingitems[total_amount], bookingitems[status], sorted by created_at descending, title "Recent Bookings"
+4. KPI visual: COUNT bookingitems WHERE status = 'Completed' / COUNT all bookingitems as percentage, title "Completion Rate %", target 95%
+5. Funnel chart: booking stages (if available) or status progression showing conversion, title "Booking Conversion Funnel"
+
+PAGE 6 - Marketing & Promotions:
+1. Bar chart: If promotions table exists, show bookings[promo_code] with COUNT and SUM revenue, title "Promo Code Performance"
+2. Line chart: bookingitems[created_at] by week, COUNT bookings with vs without promotions, title "Promotional Impact on Bookings"
+3. Card: Calculated field for revenue with promotions / total revenue, percentage format, title "Promo Revenue %"
+
+PAGE 7 - Alerts & KPIs:
+1. Card with alert: COUNT bookingitems WHERE status = 'Pending' AND created_at > 7 days ago, title "Overdue Pending Bookings", conditional formatting if > 0
+2. Card with alert: TODAY revenue compared to same day last week, show % change, title "Today vs Last Week %", conditional formatting green if positive
+3. Card: COUNT bookingitems WHERE created_at = TODAY, title "Today's Bookings"
+
+Please create all visuals with professional formatting, appropriate colors, and ensure all fields exist in the bookingitems, bookingitemsguests, account_management, and bookingitems_categories tables. Use conditional formatting where appropriate and ensure mobile-responsive layouts.
+

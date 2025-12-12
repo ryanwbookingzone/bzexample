@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Report Generator - v32 Hardcoded Models</title>
+    <script>
+        // Storage Polyfill
+        (function() {
+            function getMemoryStorage() {
+                return {
+                    _data: {},
+                    setItem: function(k,v) { this._data[k] = String(v); },
+                    getItem: function(k) { return this._data.hasOwnProperty(k) ? this._data[k] : null; },
+                    removeItem: function(k) { delete this._data[k]; },
+                    clear: function() { this._data = {}; },
+                    key: function(i) { return Object.keys(this._data)[i] || null; },
+                    get length() { return Object.keys(this._data).length; }
+                };
+            }
+            try {
+                window.localStorage.setItem('test', 'test');
+                window.localStorage.removeItem('test');
+            } catch (e) {
+                Object.defineProperty(window, 'localStorage', { value: getMemoryStorage() });
+                Object.defineProperty(window, 'sessionStorage', { value: getMemoryStorage() });
+            }
+        })();
+    </script>
+
+    <!-- Load Power BI Client ONLY -->
+    <script src="/tools/powerbi.min.js"></script>
+    
+    <script>
+        console.log('[v32] 🔧 HARDCODED MODELS APPROACH - Manually inject models namespace');
+        
+        // CRITICAL FIX: Manually create the models namespace with the values we need
+        if (window.powerbi && !window.powerbi.models) {
+            window.powerbi.models = {
+                // TokenType enum
+                TokenType: {
+                    Embed: 0,
+                    Aad: 1
+                },
+                
+                // EmptyReportId constant
+                EmptyReportId: '00000000-0000-0000-0000-000000000000',
+                
+                // Permissions enum
+                Permissions: {
+                    Read: 0,
+                    ReadWrite: 1,
+                    Copy: 2,
+                    Create: 4,
+                    All: 7
+                },
+                
+                // ViewMode enum
+                ViewMode: {
+                    View: 0,
+                    Edit: 1
+                },
+                
+                // Visual types
+                VisualTypes: {
+                    Card: 'card',
+                    ColumnChart: 'columnChart',
+                    BarChart: 'barChart',
+                    LineChart: 'lineChart',
+                    PieChart: 'pieChart',
+                    Table: 'tableEx',
+                    Matrix: 'pivotTable',
+                    Slicer: 'slicer'
+                }
+            };
+            
+            console.log('[v32] ✅ Models namespace manually created!');
+        }
+    </script>
+    
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 20px; background: #f5f5f5; }
+        #report-container { width: 100%; height: 600px; border: 2px solid #0078d4; border-radius: 8px; background: white; }
+        .status { padding: 15px; margin: 10px 0; border-radius: 5px; font-weight: 600; }
+        .info { background: #e3f2fd; color: #1976d2; }
+        .success { background: #e8f5e9; color: #388e3c; }
+        .error { background: #ffebee; color: #d32f2f; }
+    </style>
+</head>
+<body>
+    <h1>🤖 AI Report Generator - v32 (Hardcoded Models)</h1>
+    <div id="status" class="status info">Initializing...</div>
+    <div id="report-container"></div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const token = urlParams.get('token');
+        const datasetId = urlParams.get('datasetId');
+        const workspaceId = urlParams.get('workspaceId');
+        const tokenType = parseInt(urlParams.get('tokenType') || '0');
+
+        function setStatus(msg, type = 'info') {
+            const el = document.getElementById('status');
+            el.textContent = msg;
+            el.className = `status ${type}`;
+            console.log(`[v32] ${msg}`);
+        }
+
+        async function init() {
+            try {
+                console.log('[v32] 🚀 Starting v32 (Hardcoded Models)...');
+                
+                if (!window.powerbi) {
+                    throw new Error('Power BI client not loaded');
+                }
+                
+                console.log('[v32] ✅ Power BI Client loaded.');
+                console.log('[v32] 📦 powerbi.models exists:', !!window.powerbi.models);
+                console.log('[v32] 📦 EmptyReportId:', window.powerbi.models?.EmptyReportId);
+                console.log('[v32] 📦 TokenType:', window.powerbi.models?.TokenType);
+                console.log('[v32] 📦 Permissions:', window.powerbi.models?.Permissions);
+                
+                setStatus('Creating Report...', 'info');
+                await startEmbed();
+                
+            } catch (err) {
+                setStatus(`Error: ${err.message}`, 'error');
+                console.error('[v32] ❌ Init failed:', err);
+            }
+        }
+
+        async function startEmbed() {
+            const embedContainer = document.getElementById('report-container');
+            
+            const config = {
+                type: 'report',
+                tokenType: tokenType,
+                accessToken: token,
+                embedUrl: `https://app.powerbi.com/reportEmbed?reportId=${powerbi.models.EmptyReportId}&groupId=${workspaceId}`,
+                datasetId: datasetId,
+                permissions: powerbi.models.Permissions.All,
+                viewMode: powerbi.models.ViewMode.Edit,
+                settings: {
+                    filterPaneEnabled: true,
+                    navContentPaneEnabled: true
+                }
+            };
+
+            console.log('[v32] 📋 Embed Config:', config);
+
+            const report = powerbi.createReport(embedContainer, config);
+
+            report.on('loaded', async () => {
+                setStatus('Report Loaded! Attempting to add visual...', 'success');
+                console.log('[v32] ✅ Report loaded successfully');
+                
+                // Try to add a visual (won't work without authoring, but let's see the error)
+                try {
+                    const pages = await report.getPages();
+                    const page = pages[0];
+                    console.log('[v32] 📄 Got first page');
+                    
+                    if (typeof page.createVisual === 'function') {
+                        console.log('[v32] ✅ page.createVisual exists! Authoring works!');
+                        setStatus('SUCCESS! Authoring extensions loaded!', 'success');
+                    } else {
+                        console.log('[v32] ⚠️ page.createVisual not found (authoring not loaded, but embed works)');
+                        setStatus('Report embedded (authoring extensions not available)', 'info');
+                    }
+                } catch (e) {
+                    console.log('[v32] ⚠️ Could not test authoring:', e.message);
+                    setStatus('Report embedded (could not test authoring)', 'info');
+                }
+            });
+
+            report.on('error', (event) => {
+                const error = event.detail;
+                setStatus(`Embed Error: ${error.message}`, 'error');
+                console.error('[v32] ❌ Embed error:', error);
+            });
+        }
+
+        // Wait for DOM and start
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+</body>
+</html>
+

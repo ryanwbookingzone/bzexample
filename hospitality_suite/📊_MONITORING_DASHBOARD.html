@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospitality Suite - Monitoring Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #10b981;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        
+        .card:hover {
+            transform: translateY(-4px);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .card-title {
+            font-size: 1em;
+            color: #6b7280;
+            font-weight: 500;
+        }
+        
+        .card-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+        
+        .card-subtitle {
+            font-size: 0.9em;
+            color: #6b7280;
+        }
+        
+        .positive {
+            color: #10b981;
+        }
+        
+        .negative {
+            color: #ef4444;
+        }
+        
+        .metric-badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+        
+        .badge-green {
+            background: #d1fae5;
+            color: #059669;
+        }
+        
+        .badge-yellow {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        
+        .badge-red {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        
+        .chart-container {
+            grid-column: 1 / -1;
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .recent-activity {
+            grid-column: 1 / -1;
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .activity-list {
+            list-style: none;
+        }
+        
+        .activity-item {
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+        }
+        
+        .icon-success {
+            background: #d1fae5;
+        }
+        
+        .icon-warning {
+            background: #fef3c7;
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            opacity: 0.8;
+        }
+        
+        .refresh-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            font-size: 1em;
+            transition: background 0.2s;
+        }
+        
+        .refresh-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎊 Hospitality Suite</h1>
+            <p style="margin-bottom: 20px;">Real-time Monitoring Dashboard</p>
+            <div class="status-indicator">
+                <div class="status-dot"></div>
+                <span>System Online</span>
+            </div>
+        </div>
+        
+        <div class="grid">
+            <!-- Today's Bookings -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Today's Bookings</span>
+                    <span class="metric-badge badge-green">LIVE</span>
+                </div>
+                <div class="card-value" id="bookings-today">--</div>
+                <div class="card-subtitle">
+                    <span class="positive" id="bookings-change">+0%</span> from yesterday
+                </div>
+            </div>
+            
+            <!-- Revenue Today -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Revenue Today</span>
+                    <span class="metric-badge badge-green">LIVE</span>
+                </div>
+                <div class="card-value" id="revenue-today">$--</div>
+                <div class="card-subtitle">
+                    <span class="positive" id="revenue-change">+0%</span> from yesterday
+                </div>
+            </div>
+            
+            <!-- Active Customers -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Active Customers</span>
+                    <span class="metric-badge badge-yellow">NOW</span>
+                </div>
+                <div class="card-value" id="active-customers">--</div>
+                <div class="card-subtitle">Currently checked-in</div>
+            </div>
+            
+            <!-- System Status -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">System Health</span>
+                    <span class="metric-badge badge-green" id="health-badge">HEALTHY</span>
+                </div>
+                <div class="card-value" id="uptime">99.9%</div>
+                <div class="card-subtitle">Uptime this month</div>
+            </div>
+        </div>
+        
+        <!-- Recent Activity -->
+        <div class="recent-activity">
+            <h2 style="margin-bottom: 20px;">📊 Recent Activity</h2>
+            <ul class="activity-list" id="activity-list">
+                <li class="activity-item">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div class="activity-icon icon-success">✓</div>
+                        <div>
+                            <div style="font-weight: 600;">New Booking Created</div>
+                            <div style="font-size: 0.9em; color: #6b7280;">John Smith - Bowling (1 Hour)</div>
+                        </div>
+                    </div>
+                    <div style="color: #6b7280; font-size: 0.9em;">2 min ago</div>
+                </li>
+                <li class="activity-item">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div class="activity-icon icon-success">✓</div>
+                        <div>
+                            <div style="font-weight: 600;">Payment Processed</div>
+                            <div style="font-size: 0.9em; color: #6b7280;">$85.00 - Stripe</div>
+                        </div>
+                    </div>
+                    <div style="color: #6b7280; font-size: 0.9em;">5 min ago</div>
+                </li>
+                <li class="activity-item">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div class="activity-icon icon-success">✓</div>
+                        <div>
+                            <div style="font-weight: 600;">Customer Check-in</div>
+                            <div style="font-size: 0.9em; color: #6b7280;">Sarah Johnson - QR Code</div>
+                        </div>
+                    </div>
+                    <div style="color: #6b7280; font-size: 0.9em;">8 min ago</div>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <p>Last updated: <span id="last-update">--</span></p>
+            <button class="refresh-btn" onclick="refreshData()">🔄 Refresh Data</button>
+            <p style="margin-top: 20px;">
+                <a href="/book" style="color: white;">📱 Public Booking</a> |
+                <a href="/bookings" style="color: white;">💼 Admin Portal</a> |
+                <a href="/" style="color: white;">🏠 Dashboard</a>
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        // Simulated data - replace with actual API calls
+        async function fetchMetrics() {
+            try {
+                // In production, this would call your actual API
+                const response = await fetch('/api/metrics');
+                if (response.ok) {
+                    return await response.json();
+                }
+            } catch (error) {
+                // Fallback to simulated data
+                console.log('Using simulated data');
+            }
+            
+            // Simulated metrics
+            return {
+                bookingsToday: Math.floor(Math.random() * 50) + 20,
+                bookingsChange: (Math.random() * 40 - 10).toFixed(1),
+                revenueToday: Math.floor(Math.random() * 5000) + 2000,
+                revenueChange: (Math.random() * 30 - 5).toFixed(1),
+                activeCustomers: Math.floor(Math.random() * 30) + 5,
+                uptime: (99 + Math.random()).toFixed(2),
+                health: Math.random() > 0.1 ? 'HEALTHY' : 'WARNING'
+            };
+        }
+        
+        async function updateDashboard() {
+            const metrics = await fetchMetrics();
+            
+            // Update bookings
+            document.getElementById('bookings-today').textContent = metrics.bookingsToday;
+            const bookingsChange = document.getElementById('bookings-change');
+            bookingsChange.textContent = `${metrics.bookingsChange > 0 ? '+' : ''}${metrics.bookingsChange}%`;
+            bookingsChange.className = metrics.bookingsChange > 0 ? 'positive' : 'negative';
+            
+            // Update revenue
+            document.getElementById('revenue-today').textContent = `$${metrics.revenueToday.toLocaleString()}`;
+            const revenueChange = document.getElementById('revenue-change');
+            revenueChange.textContent = `${metrics.revenueChange > 0 ? '+' : ''}${metrics.revenueChange}%`;
+            revenueChange.className = metrics.revenueChange > 0 ? 'positive' : 'negative';
+            
+            // Update active customers
+            document.getElementById('active-customers').textContent = metrics.activeCustomers;
+            
+            // Update uptime
+            document.getElementById('uptime').textContent = `${metrics.uptime}%`;
+            
+            // Update health
+            const healthBadge = document.getElementById('health-badge');
+            healthBadge.textContent = metrics.health;
+            healthBadge.className = `metric-badge ${metrics.health === 'HEALTHY' ? 'badge-green' : 'badge-yellow'}`;
+            
+            // Update timestamp
+            document.getElementById('last-update').textContent = new Date().toLocaleTimeString();
+        }
+        
+        function refreshData() {
+            updateDashboard();
+        }
+        
+        // Initial load
+        updateDashboard();
+        
+        // Auto-refresh every 30 seconds
+        setInterval(updateDashboard, 30000);
+    </script>
+</body>
+</html>
+

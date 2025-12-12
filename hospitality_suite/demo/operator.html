@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Hospitality ONE - Operator Dashboard</title>
+	<script src="https://cdn.tailwindcss.com"></script>
+	<style>
+		@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+		
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: 'Inter', sans-serif;
+			-webkit-font-smoothing: antialiased;
+			-moz-osx-font-smoothing: grayscale;
+		}
+
+		/* Sidebar - Professional Dark Theme */
+		.sidebar {
+			width: 280px;
+			background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+			color: white;
+			position: fixed;
+			height: 100vh;
+			overflow-y: auto;
+			box-shadow: 4px 0 24px rgba(0,0,0,0.1);
+		}
+
+		.sidebar-header {
+			padding: 32px 24px;
+			border-bottom: 1px solid rgba(255,255,255,0.1);
+			background: rgba(0,0,0,0.2);
+		}
+
+		.sidebar-header h2 {
+			font-size: 24px;
+			font-weight: 700;
+			margin-bottom: 4px;
+			background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			background-clip: text;
+		}
+
+		.sidebar-subtitle {
+			font-size: 13px;
+			color: rgba(255,255,255,0.6);
+			font-weight: 500;
+		}
+
+		.sidebar-nav {
+			padding: 16px 0;
+		}
+
+		.nav-item {
+			display: flex;
+			align-items: center;
+			padding: 14px 24px;
+			color: rgba(255,255,255,0.7);
+			text-decoration: none;
+			transition: all 0.2s;
+			cursor: pointer;
+			border-left: 3px solid transparent;
+			font-weight: 500;
+		}
+
+		.nav-item:hover {
+			background: rgba(255,255,255,0.08);
+			color: white;
+			border-left-color: var(--primary);
+		}
+
+		.nav-item.active {
+			background: rgba(37,99,235,0.15);
+			color: white;
+			border-left-color: var(--primary);
+		}
+
+		.nav-icon {
+			width: 20px;
+			height: 20px;
+			margin-right: 12px;
+			opacity: 0.8;
+		}
+
+		.nav-item.active .nav-icon {
+			opacity: 1;
+		}
+
+		.nav-label {
+			font-size: 14px;
+		}
+
+		/* Main Content */
+		.main-content {
+			margin-left: 280px;
+			min-height: 100vh;
+		}
+
+		/* Top Bar - Clean and Modern */
+		.top-bar {
+			background: white;
+			border-bottom: 1px solid var(--gray-200);
+			padding: 20px 32px;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			position: sticky;
+			top: 0;
+			z-index: 100;
+			box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+		}
+
+		.top-bar-left h1 {
+			font-size: 28px;
+			font-weight: 700;
+			color: var(--gray-900);
+		}
+
+		.top-bar-right {
+			display: flex;
+			align-items: center;
+			gap: 20px;
+		}
+
+		.search-box {
+			display: flex;
+			align-items: center;
+			background: var(--gray-100);
+			border-radius: 10px;
+			padding: 10px 16px;
+			gap: 12px;
+			width: 400px;
+			border: 2px solid transparent;
+			transition: all 0.2s;
+		}
+
+		.search-box:focus-within {
+			background: white;
+			border-color: var(--primary);
+			box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+		}
+
+		.search-box input {
+			border: none;
+			background: transparent;
+			outline: none;
+			flex: 1;
+			font-size: 14px;
+			color: var(--gray-900);
+		}
+
+		.search-box input::placeholder {
+			color: var(--gray-600);
+		}
+
+		.voice-search-btn {
+			background: none;
+			border: none;
+			cursor: pointer;
+			padding: 4px;
+			border-radius: 6px;
+			transition: background 0.2s;
+		}
+
+		.voice-search-btn:hover {
+			background: var(--gray-200);
+		}
+
+		.user-menu {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			cursor: pointer;
+			padding: 8px 16px;
+			border-radius: 10px;
+			transition: background 0.2s;
+		}
+
+		.user-menu:hover {
+			background: var(--gray-100);
+		}
+
+		.user-name {
+			font-size: 14px;
+			font-weight: 600;
+			color: var(--gray-900);
+		}
+
+		.user-avatar {
+			width: 40px;
+			height: 40px;
+			border-radius: 50%;
+			background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: white;
+			font-weight: 600;
+			font-size: 16px;
+		}
+
+		/* Page Content */
+		.page-content {
+			padding: 32px;
+		}
+
+		.page {
+			display: none;
+		}
+
+		.page.active {
+			display: block;
+		}
+
+		/* Stats Grid - Modern Cards */
+		.stats-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+			gap: 24px;
+			margin-bottom: 32px;
+		}
+
+		.stat-card {
+			background: white;
+			border-radius: 16px;
+			padding: 28px;
+			display: flex;
+			align-items: center;
+			gap: 20px;
+			box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+			border: 1px solid var(--gray-200);
+			transition: all 0.2s;
+		}
+
+		.stat-card:hover {
+			box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+			transform: translateY(-2px);
+		}
+
+		.stat-icon {
+			width: 64px;
+			height: 64px;
+			border-radius: 14px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 28px;
+		}
+
+		.stat-card:nth-child(1) .stat-icon {
+			background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+		}
+
+		.stat-card:nth-child(2) .stat-icon {
+			background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+		}
+
+		.stat-card:nth-child(3) .stat-icon {
+			background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+		}
+
+		.stat-card:nth-child(4) .stat-icon {
+			background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+		}
+
+		.stat-info {
+			flex: 1;
+		}
+
+		.stat-value {
+			font-size: 36px;
+			font-weight: 700;
+			color: var(--gray-900);
+			margin-bottom: 4px;
+			line-height: 1;
+		}
+
+		.stat-label {
+			font-size: 14px;
+			color: var(--gray-600);
+			font-weight: 500;
+		}
+
+		/* Dashboard Sections */
+		.dashboard-sections {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+			gap: 24px;
+		}
+
+		.section-card {
+			background: white;
+			border-radius: 16px;
+			padding: 28px;
+			box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+			border: 1px solid var(--gray-200);
+		}
+
+		.section-card h3 {
+			font-size: 20px;
+			font-weight: 700;
+			margin-bottom: 20px;
+			color: var(--gray-900);
+		}
+
+		.bookings-list,
+		.activity-list {
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+		}
+
+		.booking-item {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 16px;
+			background: var(--gray-50);
+			border-radius: 12px;
+			border: 1px solid var(--gray-200);
+			transition: all 0.2s;
+		}
+
+		.booking-item:hover {
+			background: var(--gray-100);
+			border-color: var(--primary);
+		}
+
+		.booking-info {
+			flex: 1;
+		}
+
+		.booking-customer {
+			font-weight: 600;
+			color: var(--gray-900);
+			margin-bottom: 4px;
+			font-size: 15px;
+		}
+
+		.booking-details {
+			font-size: 14px;
+			color: var(--gray-600);
+		}
+
+		.booking-status {
+			padding: 6px 14px;
+			border-radius: 20px;
+			font-size: 12px;
+			font-weight: 600;
+			text-transform: uppercase;
+			letter-spacing: 0.5px;
+		}
+
+		.status-confirmed {
+			background: #d1fae5;
+			color: #065f46;
+		}
+
+		.status-pending {
+			background: #fef3c7;
+			color: #92400e;
+		}
+
+		.activity-item {
+			display: flex;
+			align-items: center;
+			gap: 16px;
+			padding: 16px;
+			background: var(--gray-50);
+			border-radius: 12px;
+			border: 1px solid var(--gray-200);
+		}
+
+		.activity-icon {
+			width: 44px;
+			height: 44px;
+			border-radius: 10px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background: white;
+			font-size: 20px;
+		}
+
+		.activity-content {
+			flex: 1;
+		}
+
+		.activity-message {
+			font-weight: 500;
+			color: var(--gray-900);
+			margin-bottom: 4px;
+			font-size: 14px;
+		}
+
+		.activity-time {
+			font-size: 12px;
+			color: var(--gray-600);
+		}
+
+		/* Voice Assistant */
+		.voice-assistant {
+			position: fixed;
+			bottom: 32px;
+			right: 32px;
+			z-index: 1000;
+		}
+
+		.voice-button {
+			width: 64px;
+			height: 64px;
+			border-radius: 50%;
+			background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+			border: none;
+			cursor: pointer;
+			box-shadow: 0 4px 16px rgba(37,99,235,0.4);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			transition: all 0.3s;
+			color: white;
+		}
+
+		.voice-button:hover {
+			transform: scale(1.1);
+			box-shadow: 0 6px 24px rgba(37,99,235,0.5);
+		}
+
+		.voice-button.listening {
+			animation: pulse 2s infinite;
+			background: linear-gradient(135deg, var(--danger) 0%, #dc2626 100%);
+		}
+
+		@keyframes pulse {
+			0%, 100% { transform: scale(1); }
+			50% { transform: scale(1.05); }
+		}
+
+		.voice-panel {
+			position: fixed;
+			bottom: 112px;
+			right: 32px;
+			width: 420px;
+			max-height: 600px;
+			background: white;
+			border-radius: 20px;
+			box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+			display: flex;
+			flex-direction: column;
+			overflow: hidden;
+			border: 1px solid var(--gray-200);
+		}
+
+		.voice-panel.hidden {
+			display: none;
+		}
+
+		.voice-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 24px;
+			border-bottom: 1px solid var(--gray-200);
+			background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+			color: white;
+		}
+
+		.voice-header h3 {
+			font-size: 18px;
+			font-weight: 600;
+		}
+
+		.close-btn {
+			background: rgba(255,255,255,0.2);
+			border: none;
+			color: white;
+			width: 32px;
+			height: 32px;
+			border-radius: 50%;
+			cursor: pointer;
+			font-size: 20px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			transition: background 0.2s;
+		}
+
+		.close-btn:hover {
+			background: rgba(255,255,255,0.3);
+		}
+
+		.voice-conversation {
+			flex: 1;
+			overflow-y: auto;
+			padding: 24px;
+			max-height: 400px;
+		}
+
+		.message {
+			margin-bottom: 16px;
+		}
+
+		.message.user .message-content {
+			background: var(--primary);
+			color: white;
+			margin-left: auto;
+			border-radius: 18px 18px 4px 18px;
+		}
+
+		.message.assistant .message-content {
+			background: var(--gray-100);
+			color: var(--gray-900);
+			margin-right: auto;
+			border-radius: 18px 18px 18px 4px;
+		}
+
+		.message-content {
+			padding: 12px 16px;
+			max-width: 80%;
+			display: inline-block;
+		}
+
+		.message-role {
+			font-weight: 600;
+			font-size: 11px;
+			opacity: 0.8;
+			margin-right: 8px;
+			text-transform: uppercase;
+			letter-spacing: 0.5px;
+		}
+
+		.message-text {
+			font-size: 14px;
+		}
+
+		.voice-input {
+			display: flex;
+			padding: 20px;
+			border-top: 1px solid var(--gray-200);
+			gap: 12px;
+		}
+
+		.voice-input input {
+			flex: 1;
+			padding: 12px 16px;
+			border: 2px solid var(--gray-200);
+			border-radius: 24px;
+			font-size: 14px;
+			outline: none;
+			transition: border-color 0.2s;
+		}
+
+		.voice-input input:focus {
+			border-color: var(--primary);
+		}
+
+		.voice-input button {
+			padding: 12px 24px;
+			background: var(--primary);
+			color: white;
+			border: none;
+			border-radius: 24px;
+			cursor: pointer;
+			font-weight: 600;
+			transition: background 0.2s;
+		}
+
+		.voice-input button:hover {
+			background: var(--primary-dark);
+		}
+
+		/* SVG Icons */
+		.icon {
+			width: 20px;
+			height: 20px;
+			stroke: currentColor;
+			fill: none;
+			stroke-width: 2;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+		}
+
+		/* Responsive */
+		@media (max-width: 1024px) {
+			.sidebar {
+				transform: translateX(-100%);
+			}
+			.main-content {
+				margin-left: 0;
+			}
+			.dashboard-sections {
+				grid-template-columns: 1fr;
+			}
+		}
+
+		.hidden {
+			display: none !important;
+		}
+	</style>
+</head>
+<body>
+	<!-- Voice Assistant -->
+	<div id="operator-voice-assistant" class="voice-assistant">
+		<button id="operator-voice-button" class="voice-button" aria-label="Voice Assistant">
+			<svg class="icon" viewBox="0 0 24 24">
+				<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+				<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+				<line x1="12" y1="19" x2="12" y2="23"></line>
+				<line x1="8" y1="23" x2="16" y2="23"></line>
+			</svg>
+		</button>
+		<div id="operator-voice-panel" class="voice-panel hidden">
+			<div class="voice-header">
+				<h3>Operator Voice Assistant</h3>
+				<button class="close-btn" id="close-operator-voice-panel">×</button>
+			</div>
+			<div id="operator-voice-conversation" class="voice-conversation"></div>
+			<div class="voice-input">
+				<input type="text" id="operator-voice-input-text" placeholder="Say 'Check in customer...' or type command...">
+				<button id="operator-voice-send-btn">Send</button>
+			</div>
+		</div>
+	</div>
+
+	<!-- Sidebar -->
+	<aside class="sidebar">
+		<div class="sidebar-header">
+			<h2>Hospitality ONE</h2>
+			<p class="sidebar-subtitle">Operator Dashboard</p>
+		</div>
+		<nav class="sidebar-nav">
+			<a href="#" class="nav-item active" data-page="dashboard" onclick="navigateToPage('dashboard')">
+				<svg class="nav-icon icon" viewBox="0 0 24 24">
+					<rect x="3" y="3" width="7" height="7"></rect>
+					<rect x="14" y="3" width="7" height="7"></rect>
+					<rect x="14" y="14" width="7" height="7"></rect>
+					<rect x="3" y="14" width="7" height="7"></rect>
+				</svg>
+				<span class="nav-label">Dashboard</span>
+			</a>
+			<a href="#" class="nav-item" data-page="bookings" onclick="navigateToPage('bookings')">
+				<svg class="nav-icon icon" viewBox="0 0 24 24">
+					<rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+					<line x1="16" y1="2" x2="16" y2="6"></line>
+					<line x1="8" y1="2" x2="8" y2="6"></line>
+					<line x1="3" y1="10" x2="21" y2="10"></line>
+				</svg>
+				<span class="nav-label">Bookings</span>
+			</a>
+			<a href="#" class="nav-item" data-page="check-in" onclick="navigateToPage('check-in')">
+				<svg class="nav-icon icon" viewBox="0 0 24 24">
+					<polyline points="20 6 9 17 4 12"></polyline>
+				</svg>
+				<span class="nav-label">Check-In</span>
+			</a>
+			<a href="#" class="nav-item" data-page="customers" onclick="navigateToPage('customers')">
+				<svg class="nav-icon icon" viewBox="0 0 24 24">
+					<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+					<circle cx="9" cy="7" r="4"></circle>
+					<path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+					<path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+				</svg>
+				<span class="nav-label">Customers</span>
+			</a>
+		</nav>
+	</aside>
+
+	<!-- Main Content -->
+	<main class="main-content">
+		<header class="top-bar">
+			<div class="top-bar-left">
+				<h1 id="page-title">Dashboard</h1>
+			</div>
+			<div class="top-bar-right">
+				<div class="search-box">
+					<input type="text" id="global-search" placeholder="Search bookings, customers...">
+					<button id="voice-search-btn" class="voice-search-btn">
+						<svg class="icon" style="width: 18px; height: 18px;" viewBox="0 0 24 24">
+							<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+							<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+						</svg>
+					</button>
+				</div>
+				<div class="user-menu">
+					<span class="user-name">Operator</span>
+					<div class="user-avatar">OP</div>
+				</div>
+			</div>
+		</header>
+
+		<div class="page-content">
+			<!-- Dashboard Page -->
+			<div id="dashboard-page" class="page active">
+				<div class="stats-grid">
+					<div class="stat-card">
+						<div class="stat-icon">📅</div>
+						<div class="stat-info">
+							<div class="stat-value" id="today-bookings">24</div>
+							<div class="stat-label">Today's Bookings</div>
+						</div>
+					</div>
+					<div class="stat-card">
+						<div class="stat-icon">✅</div>
+						<div class="stat-info">
+							<div class="stat-value" id="check-ins-pending">8</div>
+							<div class="stat-label">Pending Check-Ins</div>
+						</div>
+					</div>
+					<div class="stat-card">
+						<div class="stat-icon">💰</div>
+						<div class="stat-info">
+							<div class="stat-value" id="today-revenue">$5,420</div>
+							<div class="stat-label">Today's Revenue</div>
+						</div>
+					</div>
+					<div class="stat-card">
+						<div class="stat-icon">👥</div>
+						<div class="stat-info">
+							<div class="stat-value" id="active-customers">156</div>
+							<div class="stat-label">Active Customers</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="dashboard-sections">
+					<div class="section-card">
+						<h3>Upcoming Bookings</h3>
+						<div id="upcoming-bookings-list" class="bookings-list">
+							<div class="booking-item">
+								<div class="booking-info">
+									<div class="booking-customer">John Smith</div>
+									<div class="booking-details">Bowling • 7:00 PM</div>
+								</div>
+								<div class="booking-status status-confirmed">Confirmed</div>
+							</div>
+							<div class="booking-item">
+								<div class="booking-info">
+									<div class="booking-customer">Jane Doe</div>
+									<div class="booking-details">Restaurant • 8:00 PM</div>
+								</div>
+								<div class="booking-status status-confirmed">Confirmed</div>
+							</div>
+							<div class="booking-item">
+								<div class="booking-info">
+									<div class="booking-customer">Mike Johnson</div>
+									<div class="booking-details">Cinema • 9:00 PM</div>
+								</div>
+								<div class="booking-status status-pending">Pending</div>
+							</div>
+						</div>
+					</div>
+					<div class="section-card">
+						<h3>Recent Activity</h3>
+						<div id="recent-activity-list" class="activity-list">
+							<div class="activity-item">
+								<div class="activity-icon">📅</div>
+								<div class="activity-content">
+									<div class="activity-message">New booking created by John Smith</div>
+									<div class="activity-time">5 min ago</div>
+								</div>
+							</div>
+							<div class="activity-item">
+								<div class="activity-icon">✅</div>
+								<div class="activity-content">
+									<div class="activity-message">Jane Doe checked in</div>
+									<div class="activity-time">12 min ago</div>
+								</div>
+							</div>
+							<div class="activity-item">
+								<div class="activity-icon">💰</div>
+								<div class="activity-content">
+									<div class="activity-message">Payment received: $150.00</div>
+									<div class="activity-time">18 min ago</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Other pages would go here -->
+			<div id="bookings-page" class="page">
+				<div class="section-card">
+					<h3>All Bookings</h3>
+					<p style="color: var(--gray-600); margin-top: 8px;">Bookings page content coming soon...</p>
+				</div>
+			</div>
+
+			<div id="check-in-page" class="page">
+				<div class="section-card">
+					<h3>Check-In</h3>
+					<p style="color: var(--gray-600); margin-top: 8px;">Check-in page content coming soon...</p>
+				</div>
+			</div>
+
+			<div id="customers-page" class="page">
+				<div class="section-card">
+					<h3>Customers</h3>
+					<p style="color: var(--gray-600); margin-top: 8px;">Customers page content coming soon...</p>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<script>
+		// Voice Assistant
+		class OperatorVoiceAssistant {
+			constructor() {
+				this.init();
+			}
+
+			init() {
+				document.getElementById('operator-voice-button')?.addEventListener('click', () => this.togglePanel());
+				document.getElementById('close-operator-voice-panel')?.addEventListener('click', () => this.closePanel());
+				document.getElementById('operator-voice-send-btn')?.addEventListener('click', () => this.sendMessage());
+				document.getElementById('voice-search-btn')?.addEventListener('click', () => this.startListening());
+				this.setupVoiceRecognition();
+			}
+
+			setupVoiceRecognition() {
+				if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+					const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+					this.recognition = new SpeechRecognition();
+					this.recognition.continuous = false;
+					this.recognition.interimResults = false;
+					this.recognition.lang = 'en-US';
+					this.recognition.onresult = (e) => this.handleCommand(e.results[0][0].transcript);
+					this.recognition.onerror = () => this.stopListening();
+					this.recognition.onend = () => this.stopListening();
+				}
+			}
+
+			togglePanel() {
+				document.getElementById('operator-voice-panel')?.classList.toggle('hidden');
+			}
+
+			closePanel() {
+				document.getElementById('operator-voice-panel')?.classList.add('hidden');
+				this.stopListening();
+			}
+
+			startListening() {
+				if (!this.recognition) {
+					alert('Voice recognition not supported. Try typing!');
+					return;
+				}
+				this.recognition.start();
+				document.getElementById('operator-voice-button').classList.add('listening');
+			}
+
+			stopListening() {
+				document.getElementById('operator-voice-button')?.classList.remove('listening');
+			}
+
+			handleCommand(command) {
+				this.addToConversation('user', command);
+				const lower = command.toLowerCase();
+				
+				if (lower.includes('check in')) {
+					this.addToConversation('assistant', `Checking in customer...`);
+					navigateToPage('check-in');
+					document.getElementById('check-in-search')?.setAttribute('value', command.replace(/check in/i, '').trim());
+				} else if (lower.includes('show') && lower.includes('booking')) {
+					this.addToConversation('assistant', `Showing today's bookings...`);
+					navigateToPage('bookings');
+				} else if (lower.includes('revenue')) {
+					this.addToConversation('assistant', `Today's revenue is $5,420.50`);
+				} else {
+					this.addToConversation('assistant', `I can help you check in customers, view bookings, or check revenue. What would you like to do?`);
+				}
+			}
+
+			addToConversation(role, message) {
+				const conversation = document.getElementById('operator-voice-conversation');
+				if (!conversation) return;
+				const el = document.createElement('div');
+				el.className = `message ${role}`;
+				el.innerHTML = `<div class="message-content"><span class="message-role">${role === 'user' ? 'You' : 'Assistant'}:</span><span class="message-text">${message}</span></div>`;
+				conversation.appendChild(el);
+				conversation.scrollTop = conversation.scrollHeight;
+			}
+
+			sendMessage() {
+				const input = document.getElementById('operator-voice-input-text');
+				if (input?.value.trim()) {
+					this.handleCommand(input.value);
+					input.value = '';
+				}
+			}
+		}
+
+		// Navigation
+		function navigateToPage(page) {
+			document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+			document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+			document.getElementById(`${page}-page`)?.classList.add('active');
+			document.querySelector(`[data-page="${page}"]`)?.classList.add('active');
+			document.getElementById('page-title').textContent = page.charAt(0).toUpperCase() + page.slice(1).replace('-', ' ');
+		}
+
+		// Initialize
+		new OperatorVoiceAssistant();
+	</script>
+</body>
+</html>

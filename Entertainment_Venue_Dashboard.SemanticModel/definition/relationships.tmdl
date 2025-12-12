@@ -1,0 +1,5 @@
+relationship d7165635-f262-46fd-99ee-b083cc1b7a9b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Entertainment_Demo_Data.BookingDate
+	toColumn: LocalDateTable_f6f87a50-4813-4855-9799-25d3bd52a318.Date
+

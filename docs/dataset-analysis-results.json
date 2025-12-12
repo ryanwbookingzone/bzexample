@@ -1,0 +1,265 @@
+{
+  "workspace": {
+    "name": "BZ Report Customer Embed Workspace",
+    "id": "b88be397-d95c-4c0b-8d9e-bde07eaf70bd"
+  },
+  "dataset": {
+    "name": "Business Intelligence Reporting 1.0",
+    "id": "a2bc7733-838a-42a5-982d-817a994b3038"
+  },
+  "existingReports": [
+    {
+      "name": "Daily Reporting",
+      "id": "b10ede2c-3925-400b-a33d-803258216eb8",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/b10ede2c-3925-400b-a33d-803258216eb8"
+    },
+    {
+      "name": "Daily Reporting - Bowling",
+      "id": "55481aa8-a95f-49e7-8529-8329a2fbfa69",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/55481aa8-a95f-49e7-8529-8329a2fbfa69"
+    },
+    {
+      "name": "Daily Reporting - Laser Alley",
+      "id": "48693bce-7d9e-4b16-a252-9c81c489c955",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/48693bce-7d9e-4b16-a252-9c81c489c955"
+    },
+    {
+      "name": "Daily Reporting - Axe Throwing",
+      "id": "c81a43e4-e5d0-4d76-aebc-68a428cc08f1",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/c81a43e4-e5d0-4d76-aebc-68a428cc08f1"
+    },
+    {
+      "name": "Form submissions",
+      "id": "99e0ef09-84ba-4520-876a-4ee14a60b243",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/99e0ef09-84ba-4520-876a-4ee14a60b243"
+    },
+    {
+      "name": "Daily Reporting - Quinz Pinz",
+      "id": "6c51780e-2558-425d-9ca7-56e35d1ec624",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/6c51780e-2558-425d-9ca7-56e35d1ec624"
+    },
+    {
+      "name": "Party Summary Final Dashboard",
+      "id": "aa3270a4-98ed-4ce5-9eaa-30d187e82af2",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/aa3270a4-98ed-4ce5-9eaa-30d187e82af2"
+    },
+    {
+      "name": "Daily Reporting Test",
+      "id": "f6adc371-4ef4-485e-923d-535ec1d99365",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/f6adc371-4ef4-485e-923d-535ec1d99365"
+    },
+    {
+      "name": "Nesh - Booking List",
+      "id": "cc39c1e0-6e3c-4298-a0b5-6a279cb72ef8",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/cc39c1e0-6e3c-4298-a0b5-6a279cb72ef8"
+    },
+    {
+      "name": "Nesh - Form List",
+      "id": "cd63ecce-350f-4ccb-b033-4ba1266fa649",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/cd63ecce-350f-4ccb-b033-4ba1266fa649"
+    },
+    {
+      "name": "United Skates - Daily Reporting",
+      "id": "5373bed0-4857-4872-ac92-447d56171290",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/5373bed0-4857-4872-ac92-447d56171290"
+    },
+    {
+      "name": "Party Summary Final Channahon",
+      "id": "b20d0b7f-9f5e-4b9e-8c86-aa96c0a7c234",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/b20d0b7f-9f5e-4b9e-8c86-aa96c0a7c234"
+    },
+    {
+      "name": "testtt",
+      "id": "fd32c092-e377-4f2f-a76d-f92d63ae75a0",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/fd32c092-e377-4f2f-a76d-f92d63ae75a0"
+    },
+    {
+      "name": "Party Summary Final Dashboard test",
+      "id": "e930a47b-7621-4e45-afc1-d1a85605bff5",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/e930a47b-7621-4e45-afc1-d1a85605bff5"
+    },
+    {
+      "name": "Party Summary Final Dashboard 2",
+      "id": "55df4bca-2f70-4e8d-a518-1996f45ed8c9",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/55df4bca-2f70-4e8d-a518-1996f45ed8c9"
+    },
+    {
+      "name": "Party Summary Final Dashboard - Anil",
+      "id": "12a052f7-f79a-46de-8af8-2b23aad1139f",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/12a052f7-f79a-46de-8af8-2b23aad1139f"
+    },
+    {
+      "name": "mobile guest list",
+      "id": "93812e4c-5746-4e76-b6b4-548fe5ae2131",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/93812e4c-5746-4e76-b6b4-548fe5ae2131"
+    },
+    {
+      "name": "Business Intelligence Reporting 1.0 (9)",
+      "id": "0ab0e1cb-c991-456b-8239-36a48e23aed2",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/0ab0e1cb-c991-456b-8239-36a48e23aed2"
+    },
+    {
+      "name": "Business Intelligence Reporting 1.0",
+      "id": "ba13a8db-321d-4f72-9b0e-6fa96458fbeb",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/ba13a8db-321d-4f72-9b0e-6fa96458fbeb"
+    },
+    {
+      "name": "Business Intelligence Reporting 1.0",
+      "id": "a0c5659b-b327-4ac4-98ab-3493a2406fbc",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/a0c5659b-b327-4ac4-98ab-3493a2406fbc"
+    },
+    {
+      "name": "mobile guest list v2",
+      "id": "8ed7fd05-9088-4e86-ba04-5776283aebc3",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/8ed7fd05-9088-4e86-ba04-5776283aebc3"
+    },
+    {
+      "name": "Mobile Guest List v2",
+      "id": "6bd5d762-53c7-49a2-92cf-c25ab6850c80",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/6bd5d762-53c7-49a2-92cf-c25ab6850c80"
+    },
+    {
+      "name": "Party Summary Final Dashboard - Bowling",
+      "id": "d1a02faf-ac42-47c5-b081-8ddfcc85e692",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/d1a02faf-ac42-47c5-b081-8ddfcc85e692"
+    },
+    {
+      "name": "mobile guest list v2 (1)",
+      "id": "61bde779-8e82-4a74-bc01-1c522910d264",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/61bde779-8e82-4a74-bc01-1c522910d264"
+    },
+    {
+      "name": "Party Summary Final Dashboard (11)",
+      "id": "84774cc6-ea25-4358-864b-d0c63fb804e0",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/84774cc6-ea25-4358-864b-d0c63fb804e0"
+    },
+    {
+      "name": "Party Summary Final Dashboard (11) (1)",
+      "id": "64e46ac3-9d59-4cdd-9824-077aef9feffe",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/64e46ac3-9d59-4cdd-9824-077aef9feffe"
+    },
+    {
+      "name": "United Skates RSVP",
+      "id": "dbae680e-cb74-445a-a709-0dde1c5feb40",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/dbae680e-cb74-445a-a709-0dde1c5feb40"
+    },
+    {
+      "name": "United Skates Guest List",
+      "id": "174389f7-1497-455c-88ce-9fb6bf5419b2",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/174389f7-1497-455c-88ce-9fb6bf5419b2"
+    },
+    {
+      "name": "Corporate Reporting",
+      "id": "888a0a96-f660-4648-a747-d727b80cc49e",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/888a0a96-f660-4648-a747-d727b80cc49e"
+    },
+    {
+      "name": "RollerTime",
+      "id": "62db86de-041e-48be-ab32-c0f849562e19",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/62db86de-041e-48be-ab32-c0f849562e19"
+    },
+    {
+      "name": "Daily Reporting - Catch 22 Escape",
+      "id": "1c716fb8-cd85-4a4b-b10e-28fbeabe5b73",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/1c716fb8-cd85-4a4b-b10e-28fbeabe5b73"
+    },
+    {
+      "name": "Daily Reporting - Tarry Hall",
+      "id": "21f952cd-de5a-4310-8acd-f823e263f9d9",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/21f952cd-de5a-4310-8acd-f823e263f9d9"
+    },
+    {
+      "name": "Daily Reporting - Thunderbird Lanes",
+      "id": "03c0bebe-f4f8-42b6-9483-7ff7f4309167",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/03c0bebe-f4f8-42b6-9483-7ff7f4309167"
+    },
+    {
+      "name": "Party Summary -Thunderbird",
+      "id": "0da156ed-da80-4c4c-adc5-dd66c9c68ecf",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/0da156ed-da80-4c4c-adc5-dd66c9c68ecf"
+    },
+    {
+      "name": "Party Summary -Thunderbird Rev",
+      "id": "183bdb25-7f08-4eee-8066-abc91d794716",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/183bdb25-7f08-4eee-8066-abc91d794716"
+    },
+    {
+      "name": "Thunderbird Lanes - PDF Reporting",
+      "id": "956ef7c3-cf8b-4b60-bd7b-b11bf8b26eca",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/956ef7c3-cf8b-4b60-bd7b-b11bf8b26eca"
+    },
+    {
+      "name": "Party Summary Final Dashboard (14)",
+      "id": "53cd52f0-bee7-4b3e-8f3d-95928ebc3eb5",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/53cd52f0-bee7-4b3e-8f3d-95928ebc3eb5"
+    },
+    {
+      "name": "Party Summary Thunder Bird Print Manager",
+      "id": "4a9c9c8b-813a-45ab-b1ea-26d20702a423",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/4a9c9c8b-813a-45ab-b1ea-26d20702a423"
+    },
+    {
+      "name": "Cheapskate",
+      "id": "8b53f37e-facc-4dab-be25-86bf336a74f0",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/8b53f37e-facc-4dab-be25-86bf336a74f0"
+    },
+    {
+      "name": "Cascade Skating",
+      "id": "98b859db-ae8e-4886-87cb-d363cfd89d87",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/98b859db-ae8e-4886-87cb-d363cfd89d87"
+    },
+    {
+      "name": "Daily Reporting - Hanover",
+      "id": "b53d9bcb-3bf6-4a42-accd-60b755ec274e",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/b53d9bcb-3bf6-4a42-accd-60b755ec274e"
+    },
+    {
+      "name": "test",
+      "id": "05652e17-4a20-4de2-8d56-40534dcacfdd",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/05652e17-4a20-4de2-8d56-40534dcacfdd"
+    },
+    {
+      "name": "Daily Reporting V2",
+      "id": "e38af979-ce69-4510-a6b0-411363985ee1",
+      "webUrl": "https://app.powerbi.com/groups/b88be397-d95c-4c0b-8d9e-bde07eaf70bd/reports/e38af979-ce69-4510-a6b0-411363985ee1"
+    }
+  ],
+  "recommendations": {
+    "pages": [
+      {
+        "name": "Executive Dashboard",
+        "visuals": [
+          "KPI Cards",
+          "Line Chart",
+          "Bar Chart",
+          "Donut Chart"
+        ]
+      },
+      {
+        "name": "Sales Analysis",
+        "visuals": [
+          "Table",
+          "Combo Chart",
+          "Map",
+          "Slicers"
+        ]
+      },
+      {
+        "name": "Customer Insights",
+        "visuals": [
+          "Scatter Plot",
+          "Funnel",
+          "Matrix"
+        ]
+      },
+      {
+        "name": "Product Performance",
+        "visuals": [
+          "Treemap",
+          "Waterfall",
+          "Table"
+        ]
+      }
+    ]
+  }
+}

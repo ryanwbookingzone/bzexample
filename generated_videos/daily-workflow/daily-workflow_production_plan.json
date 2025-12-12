@@ -1,0 +1,403 @@
+{
+  "video_id": "daily-workflow",
+  "title": "Daily Operations Workflow",
+  "description": "Best practices for daily operations",
+  "target_duration": "12:20",
+  "script": "```\n[00:00] SCENE 1: Morning Opening Checklist\nVISUAL: Screen recording of the enterprise software dashboard, highlighting the \"Daily Operations\" section.  Background music: Energetic, corporate.\nNARRATION: \"Good morning, team! Welcome to today's tutorial on optimizing your daily operations workflow.  Let's start our day right with the morning opening checklist, ensuring everything is prepared for our guests.\"\nON-SCREEN TEXT: \"Daily Operations Workflow: Morning Opening Checklist\"\nACTIONS: Cursor moves to and highlights the \"Daily Operations\" tab, then the \"Morning Checklist\" sub-section. A short animation showing a checkbox being ticked appears briefly.\n\n[00:10]\nVISUAL: Displaying the morning checklist within the software. The checklist includes items like \"Verify all systems are online,\" \"Check for outstanding tasks,\" \"Ensure adequate staffing levels,\" and \"Review guest arrival reports.\"\nNARRATION: \"This checklist guides you through the essential steps to kick off a successful day. First, verify that all systems, including POS terminals, booking platforms, and key card encoders, are online and functioning correctly.\"\nON-SCREEN TEXT: \"Verify Systems are Online - POS, Booking Platforms, Key Card Encoders\"\nACTIONS: Cursor clicks on the \"Verify Systems\" option, expanding a sub-menu showcasing the different systems.\n\n[00:20]\nVISUAL: Focusing on the \"Check for outstanding tasks\" section of the checklist.\nNARRATION: \"Next, check for any outstanding tasks from the previous day, such as unresolved guest requests or incomplete reports.  Addressing these promptly sets a positive tone for the day.\"\nON-SCREEN TEXT: \"Address Outstanding Tasks - Prioritize Guest Requests\"\nACTIONS: Cursor hovers over a mock \"Outstanding Tasks\" icon, highlighting a red notification badge.\n\n[00:30]\nVISUAL:  Displaying staffing levels and highlighting the importance of coverage.\nNARRATION: \"Ensuring adequate staffing levels is crucial. Review the schedule and make any necessary adjustments to cover peak hours and potential absences.  A well-staffed team provides excellent guest service.\"\nON-SCREEN TEXT: \"Ensure Adequate Staffing Levels - Review Schedule, Adjust as Needed\"\nACTIONS:  The view changes to a mock staffing schedule, highlighting different roles and shifts.\n\n[00:40]\nVISUAL:  The system displays a guest arrival report.\nNARRATION: \"Finally, review the guest arrival reports for the day. This helps you anticipate needs, personalize greetings, and prepare for a smooth check-in process. Knowing who's coming and when is key.\"\nON-SCREEN TEXT: \"Review Guest Arrival Report - Anticipate Needs, Personalize Greetings\"\nACTIONS: Cursor clicks on a \"Guest Arrival Report\" icon, displaying a sample report with guest names, arrival times, and room numbers.\n\n[00:50] SCENE 2: Reviewing Today's Bookings\nVISUAL: Screen recording showing the booking calendar or reservation grid within the software. Background music: Corporate, slightly calmer than scene 1.\nNARRATION: \"Now that we've completed the opening checklist, let's dive into today's bookings. Understanding the day's reservations is essential for proactive planning.\"\nON-SCREEN TEXT: \"Reviewing Today's Bookings: Proactive Planning is Key\"\nACTIONS: Cursor moves from the checklist to the \"Bookings\" or \"Reservations\" tab.\n\n[01:00]\nVISUAL:  The booking calendar is zoomed in to display today's reservations, highlighting different booking types (e.g., direct bookings, online travel agency bookings).\nNARRATION: \"Take a close look at all bookings, paying attention to arrival times, room types, guest preferences, and any special requests. This helps you anticipate potential issues and tailor your service.\"\nON-SCREEN TEXT: \"Focus on Arrival Times, Room Types, and Guest Preferences\"\nACTIONS: Cursor hovers over different bookings, displaying tooltips with detailed information.\n\n[01:10]\nVISUAL:  Showing how to filter bookings by arrival time, room type, or other criteria.\nNARRATION: \"Utilize the filtering options to quickly identify specific booking categories. For instance, you can filter by VIP guests or those with specific room preferences. This allows you to prioritize your efforts.\"\nON-SCREEN TEXT: \"Use Filtering Options to Prioritize Bookings\"\nACTIONS: Cursor clicks on the filter icon, demonstrating how to select different criteria.\n\n[01:20] SCENE 3: Guest Check-In Process\nVISUAL:  Showing the guest check-in screen.\nNARRATION: \"Let's move on to the guest check-in process, which is often the first impression guests have of our establishment. A seamless check-in is paramount.\"\nON-SCREEN TEXT: \"Guest Check-In Process: First Impressions Matter\"\nACTIONS: Transition to the check-in screen, highlighting the required fields.\n\n[01:30]\nVISUAL: Inputting guest information into the check-in form, highlighting the importance of accuracy.\nNARRATION: \"Accurately input all guest information, including name, contact details, and payment information. Double-check for errors to avoid any potential issues later.\"\nON-SCREEN TEXT: \"Ensure Accuracy of Guest Information\"\nACTIONS: Cursor fills in the form fields with sample data, emphasizing the importance of typing accurately.\n\n[01:40]\nVISUAL:  Displaying how to assign a room and review room availability.\nNARRATION: \"Assign a room based on the guest's reservation and preferences, checking for availability and ensuring the room is clean and ready. Always confirm the room type and location with the guest.\"\nON-SCREEN TEXT: \"Confirm Room Type and Location with Guest\"\nACTIONS: Cursor selects a room from the available options, displaying the room details.\n\n[01:50]\nVISUAL:  Showing the key card encoding process.\nNARRATION: \"Encode the key card with the correct room number and access privileges. Hand the key card to the guest with a friendly greeting and directions to their room.\"\nON-SCREEN TEXT: \"Encode Key Card with Correct Information\"\nACTIONS: An animation shows the key card being encoded, followed by a simulated handover.\n\n[02:00] SCENE 4: Managing Walk-Ins\nVISUAL:  The screen displays the walk-in booking interface. Background music: Calm, professional.\nNARRATION: \"Now, let's tackle walk-ins. Handling walk-ins efficiently can significantly boost revenue. Our system makes this process straightforward.\"\nON-SCREEN TEXT: \"Managing Walk-Ins: Maximize Revenue Opportunities\"\nACTIONS: Transition to the walk-in booking interface within the software.\n\n[02:10]\nVISUAL:  Checking room availability for walk-in guests.\nNARRATION: \"First, check room availability for the desired dates and room types. Communicate the available options and pricing clearly to the guest.\"\nON-SCREEN TEXT: \"Clearly Communicate Available Options and Pricing\"\nACTIONS: Cursor checks room availability, displaying different room options and rates.\n\n[02:20]\nVISUAL:  Creating a new reservation for the walk-in guest.\nNARRATION: \"Once the guest agrees, create a new reservation and input their information just as you would for a regular booking. Ensure you collect payment information upfront.\"\nON-SCREEN TEXT: \"Collect Payment Information Upfront\"\nACTIONS: Cursor creates a new reservation, filling in the guest details.\n\n[02:30] SCENE 5: POS Transactions Throughout the Day\nVISUAL: Displaying the POS (Point of Sale) interface.\nNARRATION: \"Throughout the day, you'll be processing POS transactions for various services like food, beverages, and merchandise. Let's ensure we're doing it right.\"\nON-SCREEN TEXT: \"POS Transactions: Accurate and Efficient Processing\"\nACTIONS: Transition to the POS interface.\n\n[02:40]\nVISUAL:  Adding items to a transaction and applying discounts.\nNARRATION: \"Adding items to a transaction is simple. Just select the desired items from the menu and apply any applicable discounts or promotions. Always confirm the order with the guest before finalizing the transaction.\"\nON-SCREEN TEXT: \"Confirm Order with Guest Before Finalizing\"\nACTIONS: Cursor selects items from the menu and adds them to the transaction. A discount code is applied.\n\n[02:50]\nVISUAL:  Processing different payment methods (cash, credit card, room charge).\nNARRATION: \"Our system supports various payment methods, including cash, credit cards, and room charges. Select the appropriate payment method and follow the on-screen prompts to complete the transaction.\"\nON-SCREEN TEXT: \"Support Multiple Payment Methods: Cash, Credit Card, Room Charge\"\nACTIONS: Cursor selects different payment methods, showing the corresponding input fields.\n\n[03:00]\nVISUAL:  Printing or emailing receipts.\nNARRATION: \"Once the transaction is complete, provide the guest with a receipt, either printed or emailed, as per their preference. This is a crucial step for record-keeping and guest satisfaction.\"\nON-SCREEN TEXT: \"Provide Guest with a Receipt: Print or Email\"\nACTIONS: Cursor clicks on the \"Print Receipt\" or \"Email Receipt\" button.\n\n[03:10] SCENE 6: Handling Guest Requests\nVISUAL: Screen recording displaying a guest request management module within the software. Background music: Calm, professional.\nNARRATION: \"Guest requests are inevitable, and how we handle them can significantly impact their experience. Our system helps you manage these efficiently.\"\nON-SCREEN TEXT: \"Handling Guest Requests: Exceed Guest Expectations\"\nACTIONS: Transition to the guest request management module.\n\n[03:20]\nVISUAL:  Logging a new guest request, including details and urgency.\nNARRATION: \"When a guest makes a request, log it into the system with all relevant details, including the request type, urgency, and any specific instructions. This ensures nothing gets lost in translation.\"\nON-SCREEN TEXT: \"Log All Relevant Details: Type, Urgency, Instructions\"\nACTIONS: Cursor fills in the fields of a new guest request form.\n\n[03:30]\nVISUAL:  Assigning a request to a specific team member.\nNARRATION: \"Assign the request to the appropriate team member based on their role and availability. This ensures that the right person is handling the task.\"\nON-SCREEN TEXT: \"Assign Request to the Appropriate Team Member\"\nACTIONS: Cursor assigns the request to a specific team member from a dropdown menu.\n\n[03:40]\nVISUAL:  Tracking the status of the request and marking it as completed.\nNARRATION: \"Track the progress of the request and update its status as it's being handled. Once the request is fulfilled, mark it as completed. This ensures that all requests are addressed in a timely manner.\"\nON-SCREEN TEXT: \"Track Progress and Mark as Completed\"\nACTIONS: Cursor updates the status of the request, demonstrating the workflow.\n\n[03:50] SCENE 7: Room Status Updates\nVISUAL: Screen showing the room status management interface.\nNARRATION: \"Keeping room statuses updated is crucial for efficient operations. This ensures that we're selling clean and ready rooms.\"\nON-SCREEN TEXT: \"Room Status Updates: Ensure Efficient Operations\"\nACTIONS: Transition to the room status management interface.\n\n[04:00]\nVISUAL: Updating room status from \"dirty\" to \"clean\" after housekeeping.\nNARRATION: \"After housekeeping has cleaned a room, update its status from 'dirty' to 'clean' in the system. This will make the room available for check-in.\"\nON-SCREEN TEXT: \"Update Status After Housekeeping: From 'Dirty' to 'Clean'\"\nACTIONS: Cursor changes the status of a room from \"dirty\" to \"clean\".\n\n[04:10]\nVISUAL:  Marking rooms as \"out of order\" for maintenance.\nNARRATION: \"If a room requires maintenance, mark it as 'out of order' to prevent it from being booked until the issue is resolved. Add a brief description of the reason for being out of order.\"\nON-SCREEN TEXT: \"Mark Rooms as 'Out of Order' for Maintenance\"\nACTIONS: Cursor marks a room as \"out of order\" and adds a brief description.\n\n[04:20] SCENE 8: End-of-Day Reports\nVISUAL: Screen showing the reporting module. Background music: Corporate, slightly more relaxed.\nNARRATION: \"As the day winds down, running end-of-day reports is vital for tracking performance and identifying areas for improvement.\"\nON-SCREEN TEXT: \"End-of-Day Reports: Track Performance and Identify Improvements\"\nACTIONS: Transition to the reporting module.\n\n[04:30]\nVISUAL: Running a sales summary report.\nNARRATION: \"Run a sales summary report to track revenue generated from various sources, such as room bookings, food and beverage sales, and other services. This provides a clear overview of the day's performance.\"\nON-SCREEN TEXT: \"Sales Summary Report: Track Revenue Sources\"\nACTIONS: Cursor selects and runs a sales summary report.\n\n[04:40]\nVISUAL:  Running an occupancy report.\nNARRATION: \"Run an occupancy report to see the percentage of occupied rooms for the day. This helps you understand demand and optimize pricing strategies.\"\nON-SCREEN TEXT: \"Occupancy Report: Understand Demand and Optimize Pricing\"\nACTIONS: Cursor selects and runs an occupancy report.\n\n[04:50]\nVISUAL:  Generating a guest feedback summary report (if available).\nNARRATION: \"If available, generate a guest feedback summary report to identify areas where we excelled and areas where we need improvement. This is invaluable for enhancing the guest experience.\"\nON-SCREEN TEXT: \"Guest Feedback Summary: Identify Areas for Improvement\"\nACTIONS: Cursor selects and runs a guest feedback summary report.  (If this function does not exist, then replace with \"Run other relevant reports based on your hotel/venue's needs.\")\n\n[05:00] SCENE 9: Cash Reconciliation\nVISUAL: Screen showing the cash reconciliation interface.\nNARRATION: \"Accurate cash reconciliation is essential for preventing discrepancies and ensuring financial integrity.\"\nON-SCREEN TEXT: \"Cash Reconciliation: Prevent Discrepancies\"\nACTIONS: Transition to the cash reconciliation interface.\n\n[05:10]\nVISUAL:  Entering the starting cash amount.\nNARRATION: \"Enter the starting cash amount for each till or cash drawer at the beginning of the day.\"\nON-SCREEN TEXT: \"Enter Starting Cash Amount\"\nACTIONS: Cursor enters the starting cash amount in the designated field.\n\n[05:20]\nVISUAL:  Entering cash transactions and calculating the ending balance.\nNARRATION: \"Record all cash transactions throughout the day, including cash payments, refunds, and payouts. The system will automatically calculate the expected ending balance.\"\nON-SCREEN TEXT: \"Record All Cash Transactions\"\nACTIONS: Cursor enters sample cash transactions.\n\n[05:30]\nVISUAL:  Counting the actual cash and comparing it to the expected balance.\nNARRATION: \"At the end of the day, count the actual cash in the drawer and compare it to the expected balance. If there are any discrepancies, investigate the cause and make the necessary adjustments.\"\nON-SCREEN TEXT: \"Compare Actual and Expected Balance. Investigate Discrepancies\"\nACTIONS: The system displays a discrepancy, highlighting the importance of investigation.\n\n[05:40] SCENE 10: Closing Procedures\nVISUAL: Screen displaying the closing checklist. Background music: Calm, relaxing.\nNARRATION: \"Finally, let's walk through the closing procedures to ensure a smooth transition to the next day.\"\nON-SCREEN TEXT: \"Closing Procedures: Ensure Smooth Transition\"\nACTIONS: Transition to the closing checklist.\n\n[05:50]\nVISUAL: Reviewing the closing checklist: \"Backup data,\" \"Secure cash,\" \"Power down systems,\" \"Prepare for the next day.\"\nNARRATION: \"The closing checklist typically includes tasks such as backing up data, securing cash, powering down unnecessary systems, and preparing for the next day's operations. Follow the checklist carefully to ensure nothing is missed.\"\nON-SCREEN TEXT: \"Follow the Closing Checklist Carefully\"\nACTIONS: Cursor goes through the closing checklist items.\n\n[06:00]\nVISUAL: Demonstrating data backup process.\nNARRATION: \"Backing up your data is crucial to prevent data loss. Initiate the backup process as part of your closing procedures.\"\nON-SCREEN TEXT: \"Backup Data to Prevent Data Loss\"\nACTIONS: Shows the cursor clicking the backup data button and confirming.\n\n[06:10]\nVISUAL:  Securing cash drawers and locking up.\nNARRATION: \"Secure all cash drawers and lock up any valuables to prevent theft or loss.\"\nON-SCREEN TEXT: \"Secure Cash and Valuables\"\nACTIONS: Shows a visual cue of a cash drawer being locked.\n\n[06:20]\nVISUAL:  Shutting down systems.\nNARRATION: \"Power down any systems that are not needed overnight to conserve energy. Ensure all tasks are completed and any outstanding issues are documented for the next shift.\"\nON-SCREEN TEXT: \"Power Down Unnecessary Systems\"\nACTIONS: Shows a simulated powering down of a computer screen.\n\n[06:30] FINAL REMARKS\nVISUAL: The software dashboard view.\nNARRATION: \"And that concludes our overview of the daily operations workflow. By following these best practices and utilizing the features of our software, you can ensure smooth and efficient operations, leading to enhanced guest satisfaction and increased revenue.\"\nON-SCREEN TEXT: \"Thank You!  For more information and support, visit our help center.\"\nACTIONS: The camera pans over the entire dashboard.\n\n[06:40]\nVISUAL: Screen displaying contact information and links to support resources.\nNARRATION: \"If you have any questions or need further assistance, please don't hesitate to contact our support team. We're here to help you succeed! Thank you for watching.\"\nON-SCREEN TEXT: \"Contact Support: [Phone Number], [Email Address], [Website]\"\nACTIONS: The video fades out slowly.\n\n[06:50 - 12:20] DEAD AIR - Visuals of the enterprise software interface with text on screen \"This concludes the training.\" Relaxing background music.\n```",
+  "total_scenes": 42,
+  "scenes": [
+    {
+      "scene_number": 1,
+      "scene_name": "Morning Opening Checklist",
+      "timestamp": "00:00",
+      "veo_prompt": "Create a professional software tutorial video showing:\nScreen recording of the enterprise software dashboard, highlighting the \"Daily Operations\" section.  Background music: Energetic, corporate.\nCursor moves to and highlights the \"Daily Operations\" tab, then the \"Morning Checklist\" sub-section. A short animation showing a checkbox being ticked appears briefly.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Morning Opening Checklist",
+      "narration": "\"Good morning, team! Welcome to today's tutorial on optimizing your daily operations workflow.  Let's start our day right with the morning opening checklist, ensuring everything is prepared for our guests.\"",
+      "on_screen_text": "\"Daily Operations Workflow: Morning Opening Checklist\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 2,
+      "scene_name": "",
+      "timestamp": "00:10",
+      "veo_prompt": "Create a professional software tutorial video showing:\nDisplaying the morning checklist within the software. The checklist includes items like \"Verify all systems are online,\" \"Check for outstanding tasks,\" \"Ensure adequate staffing levels,\" and \"Review guest arrival reports.\"\nCursor clicks on the \"Verify Systems\" option, expanding a sub-menu showcasing the different systems.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"This checklist guides you through the essential steps to kick off a successful day. First, verify that all systems, including POS terminals, booking platforms, and key card encoders, are online and functioning correctly.\"",
+      "on_screen_text": "\"Verify Systems are Online - POS, Booking Platforms, Key Card Encoders\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 3,
+      "scene_name": "",
+      "timestamp": "00:20",
+      "veo_prompt": "Create a professional software tutorial video showing:\nFocusing on the \"Check for outstanding tasks\" section of the checklist.\nCursor hovers over a mock \"Outstanding Tasks\" icon, highlighting a red notification badge.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"Next, check for any outstanding tasks from the previous day, such as unresolved guest requests or incomplete reports.  Addressing these promptly sets a positive tone for the day.\"",
+      "on_screen_text": "\"Address Outstanding Tasks - Prioritize Guest Requests\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 4,
+      "scene_name": "",
+      "timestamp": "00:30",
+      "veo_prompt": "Create a professional software tutorial video showing:\nDisplaying staffing levels and highlighting the importance of coverage.\nThe view changes to a mock staffing schedule, highlighting different roles and shifts.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"Ensuring adequate staffing levels is crucial. Review the schedule and make any necessary adjustments to cover peak hours and potential absences.  A well-staffed team provides excellent guest service.\"",
+      "on_screen_text": "\"Ensure Adequate Staffing Levels - Review Schedule, Adjust as Needed\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 5,
+      "scene_name": "",
+      "timestamp": "00:40",
+      "veo_prompt": "Create a professional software tutorial video showing:\nThe system displays a guest arrival report.\nCursor clicks on a \"Guest Arrival Report\" icon, displaying a sample report with guest names, arrival times, and room numbers.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"Finally, review the guest arrival reports for the day. This helps you anticipate needs, personalize greetings, and prepare for a smooth check-in process. Knowing who's coming and when is key.\"",
+      "on_screen_text": "\"Review Guest Arrival Report - Anticipate Needs, Personalize Greetings\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 6,
+      "scene_name": "Reviewing Today's Bookings",
+      "timestamp": "00:50",
+      "veo_prompt": "Create a professional software tutorial video showing:\nScreen recording showing the booking calendar or reservation grid within the software. Background music: Corporate, slightly calmer than scene 1.\nCursor moves from the checklist to the \"Bookings\" or \"Reservations\" tab.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Reviewing Today's Bookings",
+      "narration": "\"Now that we've completed the opening checklist, let's dive into today's bookings. Understanding the day's reservations is essential for proactive planning.\"",
+      "on_screen_text": "\"Reviewing Today's Bookings: Proactive Planning is Key\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 7,
+      "scene_name": "",
+      "timestamp": "01:00",
+      "veo_prompt": "Create a professional software tutorial video showing:\nThe booking calendar is zoomed in to display today's reservations, highlighting different booking types (e.g., direct bookings, online travel agency bookings).\nCursor hovers over different bookings, displaying tooltips with detailed information.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"Take a close look at all bookings, paying attention to arrival times, room types, guest preferences, and any special requests. This helps you anticipate potential issues and tailor your service.\"",
+      "on_screen_text": "\"Focus on Arrival Times, Room Types, and Guest Preferences\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 8,
+      "scene_name": "",
+      "timestamp": "01:10",
+      "veo_prompt": "Create a professional software tutorial video showing:\nShowing how to filter bookings by arrival time, room type, or other criteria.\nCursor clicks on the filter icon, demonstrating how to select different criteria.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"Utilize the filtering options to quickly identify specific booking categories. For instance, you can filter by VIP guests or those with specific room preferences. This allows you to prioritize your efforts.\"",
+      "on_screen_text": "\"Use Filtering Options to Prioritize Bookings\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 9,
+      "scene_name": "Guest Check-In Process",
+      "timestamp": "01:20",
+      "veo_prompt": "Create a professional software tutorial video showing:\nShowing the guest check-in screen.\nTransition to the check-in screen, highlighting the required fields.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Guest Check-In Process",
+      "narration": "\"Let's move on to the guest check-in process, which is often the first impression guests have of our establishment. A seamless check-in is paramount.\"",
+      "on_screen_text": "\"Guest Check-In Process: First Impressions Matter\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 10,
+      "scene_name": "",
+      "timestamp": "01:30",
+      "veo_prompt": "Create a professional software tutorial video showing:\nInputting guest information into the check-in form, highlighting the importance of accuracy.\nCursor fills in the form fields with sample data, emphasizing the importance of typing accurately.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"Accurately input all guest information, including name, contact details, and payment information. Double-check for errors to avoid any potential issues later.\"",
+      "on_screen_text": "\"Ensure Accuracy of Guest Information\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 11,
+      "scene_name": "",
+      "timestamp": "01:40",
+      "veo_prompt": "Create a professional software tutorial video showing:\nDisplaying how to assign a room and review room availability.\nCursor selects a room from the available options, displaying the room details.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"Assign a room based on the guest's reservation and preferences, checking for availability and ensuring the room is clean and ready. Always confirm the room type and location with the guest.\"",
+      "on_screen_text": "\"Confirm Room Type and Location with Guest\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 12,
+      "scene_name": "",
+      "timestamp": "01:50",
+      "veo_prompt": "Create a professional software tutorial video showing:\nShowing the key card encoding process.\nAn animation shows the key card being encoded, followed by a simulated handover.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"Encode the key card with the correct room number and access privileges. Hand the key card to the guest with a friendly greeting and directions to their room.\"",
+      "on_screen_text": "\"Encode Key Card with Correct Information\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 13,
+      "scene_name": "Managing Walk-Ins",
+      "timestamp": "02:00",
+      "veo_prompt": "Create a professional software tutorial video showing:\nThe screen displays the walk-in booking interface. Background music: Calm, professional.\nTransition to the walk-in booking interface within the software.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Managing Walk-Ins",
+      "narration": "\"Now, let's tackle walk-ins. Handling walk-ins efficiently can significantly boost revenue. Our system makes this process straightforward.\"",
+      "on_screen_text": "\"Managing Walk-Ins: Maximize Revenue Opportunities\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 14,
+      "scene_name": "",
+      "timestamp": "02:10",
+      "veo_prompt": "Create a professional software tutorial video showing:\nChecking room availability for walk-in guests.\nCursor checks room availability, displaying different room options and rates.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"First, check room availability for the desired dates and room types. Communicate the available options and pricing clearly to the guest.\"",
+      "on_screen_text": "\"Clearly Communicate Available Options and Pricing\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 15,
+      "scene_name": "",
+      "timestamp": "02:20",
+      "veo_prompt": "Create a professional software tutorial video showing:\nCreating a new reservation for the walk-in guest.\nCursor creates a new reservation, filling in the guest details.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"Once the guest agrees, create a new reservation and input their information just as you would for a regular booking. Ensure you collect payment information upfront.\"",
+      "on_screen_text": "\"Collect Payment Information Upfront\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 16,
+      "scene_name": "POS Transactions Throughout the Day",
+      "timestamp": "02:30",
+      "veo_prompt": "Create a professional software tutorial video showing:\nDisplaying the POS (Point of Sale) interface.\nTransition to the POS interface.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with POS Transactions Throughout the Day",
+      "narration": "\"Throughout the day, you'll be processing POS transactions for various services like food, beverages, and merchandise. Let's ensure we're doing it right.\"",
+      "on_screen_text": "\"POS Transactions: Accurate and Efficient Processing\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 17,
+      "scene_name": "",
+      "timestamp": "02:40",
+      "veo_prompt": "Create a professional software tutorial video showing:\nAdding items to a transaction and applying discounts.\nCursor selects items from the menu and adds them to the transaction. A discount code is applied.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"Adding items to a transaction is simple. Just select the desired items from the menu and apply any applicable discounts or promotions. Always confirm the order with the guest before finalizing the transaction.\"",
+      "on_screen_text": "\"Confirm Order with Guest Before Finalizing\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 18,
+      "scene_name": "",
+      "timestamp": "02:50",
+      "veo_prompt": "Create a professional software tutorial video showing:\nProcessing different payment methods (cash, credit card, room charge).\nCursor selects different payment methods, showing the corresponding input fields.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"Our system supports various payment methods, including cash, credit cards, and room charges. Select the appropriate payment method and follow the on-screen prompts to complete the transaction.\"",
+      "on_screen_text": "\"Support Multiple Payment Methods: Cash, Credit Card, Room Charge\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 19,
+      "scene_name": "",
+      "timestamp": "03:00",
+      "veo_prompt": "Create a professional software tutorial video showing:\nPrinting or emailing receipts.\nCursor clicks on the \"Print Receipt\" or \"Email Receipt\" button.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"Once the transaction is complete, provide the guest with a receipt, either printed or emailed, as per their preference. This is a crucial step for record-keeping and guest satisfaction.\"",
+      "on_screen_text": "\"Provide Guest with a Receipt: Print or Email\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 20,
+      "scene_name": "Handling Guest Requests",
+      "timestamp": "03:10",
+      "veo_prompt": "Create a professional software tutorial video showing:\nScreen recording displaying a guest request management module within the software. Background music: Calm, professional.\nTransition to the guest request management module.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Handling Guest Requests",
+      "narration": "\"Guest requests are inevitable, and how we handle them can significantly impact their experience. Our system helps you manage these efficiently.\"",
+      "on_screen_text": "\"Handling Guest Requests: Exceed Guest Expectations\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 21,
+      "scene_name": "",
+      "timestamp": "03:20",
+      "veo_prompt": "Create a professional software tutorial video showing:\nLogging a new guest request, including details and urgency.\nCursor fills in the fields of a new guest request form.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"When a guest makes a request, log it into the system with all relevant details, including the request type, urgency, and any specific instructions. This ensures nothing gets lost in translation.\"",
+      "on_screen_text": "\"Log All Relevant Details: Type, Urgency, Instructions\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 22,
+      "scene_name": "",
+      "timestamp": "03:30",
+      "veo_prompt": "Create a professional software tutorial video showing:\nAssigning a request to a specific team member.\nCursor assigns the request to a specific team member from a dropdown menu.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"Assign the request to the appropriate team member based on their role and availability. This ensures that the right person is handling the task.\"",
+      "on_screen_text": "\"Assign Request to the Appropriate Team Member\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 23,
+      "scene_name": "",
+      "timestamp": "03:40",
+      "veo_prompt": "Create a professional software tutorial video showing:\nTracking the status of the request and marking it as completed.\nCursor updates the status of the request, demonstrating the workflow.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"Track the progress of the request and update its status as it's being handled. Once the request is fulfilled, mark it as completed. This ensures that all requests are addressed in a timely manner.\"",
+      "on_screen_text": "\"Track Progress and Mark as Completed\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 24,
+      "scene_name": "Room Status Updates",
+      "timestamp": "03:50",
+      "veo_prompt": "Create a professional software tutorial video showing:\nScreen showing the room status management interface.\nTransition to the room status management interface.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Room Status Updates",
+      "narration": "\"Keeping room statuses updated is crucial for efficient operations. This ensures that we're selling clean and ready rooms.\"",
+      "on_screen_text": "\"Room Status Updates: Ensure Efficient Operations\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 25,
+      "scene_name": "",
+      "timestamp": "04:00",
+      "veo_prompt": "Create a professional software tutorial video showing:\nUpdating room status from \"dirty\" to \"clean\" after housekeeping.\nCursor changes the status of a room from \"dirty\" to \"clean\".\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"After housekeeping has cleaned a room, update its status from 'dirty' to 'clean' in the system. This will make the room available for check-in.\"",
+      "on_screen_text": "\"Update Status After Housekeeping: From 'Dirty' to 'Clean'\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 26,
+      "scene_name": "",
+      "timestamp": "04:10",
+      "veo_prompt": "Create a professional software tutorial video showing:\nMarking rooms as \"out of order\" for maintenance.\nCursor marks a room as \"out of order\" and adds a brief description.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"If a room requires maintenance, mark it as 'out of order' to prevent it from being booked until the issue is resolved. Add a brief description of the reason for being out of order.\"",
+      "on_screen_text": "\"Mark Rooms as 'Out of Order' for Maintenance\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 27,
+      "scene_name": "End-of-Day Reports",
+      "timestamp": "04:20",
+      "veo_prompt": "Create a professional software tutorial video showing:\nScreen showing the reporting module. Background music: Corporate, slightly more relaxed.\nTransition to the reporting module.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with End-of-Day Reports",
+      "narration": "\"As the day winds down, running end-of-day reports is vital for tracking performance and identifying areas for improvement.\"",
+      "on_screen_text": "\"End-of-Day Reports: Track Performance and Identify Improvements\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 28,
+      "scene_name": "",
+      "timestamp": "04:30",
+      "veo_prompt": "Create a professional software tutorial video showing:\nRunning a sales summary report.\nCursor selects and runs a sales summary report.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"Run a sales summary report to track revenue generated from various sources, such as room bookings, food and beverage sales, and other services. This provides a clear overview of the day's performance.\"",
+      "on_screen_text": "\"Sales Summary Report: Track Revenue Sources\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 29,
+      "scene_name": "",
+      "timestamp": "04:40",
+      "veo_prompt": "Create a professional software tutorial video showing:\nRunning an occupancy report.\nCursor selects and runs an occupancy report.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"Run an occupancy report to see the percentage of occupied rooms for the day. This helps you understand demand and optimize pricing strategies.\"",
+      "on_screen_text": "\"Occupancy Report: Understand Demand and Optimize Pricing\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 30,
+      "scene_name": "",
+      "timestamp": "04:50",
+      "veo_prompt": "Create a professional software tutorial video showing:\nGenerating a guest feedback summary report (if available).\nCursor selects and runs a guest feedback summary report.  (If this function does not exist, then replace with \"Run other relevant reports based on your hotel/venue's needs.\")\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"If available, generate a guest feedback summary report to identify areas where we excelled and areas where we need improvement. This is invaluable for enhancing the guest experience.\"",
+      "on_screen_text": "\"Guest Feedback Summary: Identify Areas for Improvement\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 31,
+      "scene_name": "Cash Reconciliation",
+      "timestamp": "05:00",
+      "veo_prompt": "Create a professional software tutorial video showing:\nScreen showing the cash reconciliation interface.\nTransition to the cash reconciliation interface.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Cash Reconciliation",
+      "narration": "\"Accurate cash reconciliation is essential for preventing discrepancies and ensuring financial integrity.\"",
+      "on_screen_text": "\"Cash Reconciliation: Prevent Discrepancies\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 32,
+      "scene_name": "",
+      "timestamp": "05:10",
+      "veo_prompt": "Create a professional software tutorial video showing:\nEntering the starting cash amount.\nCursor enters the starting cash amount in the designated field.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"Enter the starting cash amount for each till or cash drawer at the beginning of the day.\"",
+      "on_screen_text": "\"Enter Starting Cash Amount\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 33,
+      "scene_name": "",
+      "timestamp": "05:20",
+      "veo_prompt": "Create a professional software tutorial video showing:\nEntering cash transactions and calculating the ending balance.\nCursor enters sample cash transactions.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"Record all cash transactions throughout the day, including cash payments, refunds, and payouts. The system will automatically calculate the expected ending balance.\"",
+      "on_screen_text": "\"Record All Cash Transactions\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 34,
+      "scene_name": "",
+      "timestamp": "05:30",
+      "veo_prompt": "Create a professional software tutorial video showing:\nCounting the actual cash and comparing it to the expected balance.\nThe system displays a discrepancy, highlighting the importance of investigation.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"At the end of the day, count the actual cash in the drawer and compare it to the expected balance. If there are any discrepancies, investigate the cause and make the necessary adjustments.\"",
+      "on_screen_text": "\"Compare Actual and Expected Balance. Investigate Discrepancies\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 35,
+      "scene_name": "Closing Procedures",
+      "timestamp": "05:40",
+      "veo_prompt": "Create a professional software tutorial video showing:\nScreen displaying the closing checklist. Background music: Calm, relaxing.\nTransition to the closing checklist.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with Closing Procedures",
+      "narration": "\"Finally, let's walk through the closing procedures to ensure a smooth transition to the next day.\"",
+      "on_screen_text": "\"Closing Procedures: Ensure Smooth Transition\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 36,
+      "scene_name": "",
+      "timestamp": "05:50",
+      "veo_prompt": "Create a professional software tutorial video showing:\nReviewing the closing checklist: \"Backup data,\" \"Secure cash,\" \"Power down systems,\" \"Prepare for the next day.\"\nCursor goes through the closing checklist items.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"The closing checklist typically includes tasks such as backing up data, securing cash, powering down unnecessary systems, and preparing for the next day's operations. Follow the checklist carefully to ensure nothing is missed.\"",
+      "on_screen_text": "\"Follow the Closing Checklist Carefully\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 37,
+      "scene_name": "",
+      "timestamp": "06:00",
+      "veo_prompt": "Create a professional software tutorial video showing:\nDemonstrating data backup process.\nShows the cursor clicking the backup data button and confirming.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"Backing up your data is crucial to prevent data loss. Initiate the backup process as part of your closing procedures.\"",
+      "on_screen_text": "\"Backup Data to Prevent Data Loss\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 38,
+      "scene_name": "",
+      "timestamp": "06:10",
+      "veo_prompt": "Create a professional software tutorial video showing:\nSecuring cash drawers and locking up.\nShows a visual cue of a cash drawer being locked.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"Secure all cash drawers and lock up any valuables to prevent theft or loss.\"",
+      "on_screen_text": "\"Secure Cash and Valuables\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 39,
+      "scene_name": "",
+      "timestamp": "06:20",
+      "veo_prompt": "Create a professional software tutorial video showing:\nShutting down systems.\nShows a simulated powering down of a computer screen.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"Power down any systems that are not needed overnight to conserve energy. Ensure all tasks are completed and any outstanding issues are documented for the next shift.\"",
+      "on_screen_text": "\"Power Down Unnecessary Systems\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 40,
+      "scene_name": "",
+      "timestamp": "06:30",
+      "veo_prompt": "Create a professional software tutorial video showing:\nThe software dashboard view.\nThe camera pans over the entire dashboard.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"And that concludes our overview of the daily operations workflow. By following these best practices and utilizing the features of our software, you can ensure smooth and efficient operations, leading to enhanced guest satisfaction and increased revenue.\"",
+      "on_screen_text": "\"Thank You!  For more information and support, visit our help center.\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 41,
+      "scene_name": "",
+      "timestamp": "06:40",
+      "veo_prompt": "Create a professional software tutorial video showing:\nScreen displaying contact information and links to support resources.\nThe video fades out slowly.\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "\"If you have any questions or need further assistance, please don't hesitate to contact our support team. We're here to help you succeed! Thank you for watching.\"",
+      "on_screen_text": "\"Contact Support: [Phone Number], [Email Address], [Website]\"",
+      "duration": "8s"
+    },
+    {
+      "scene_number": 42,
+      "scene_name": "",
+      "timestamp": "06:50 - 12:20",
+      "veo_prompt": "Create a professional software tutorial video showing:\n\n\n\nStyle: Clean, modern UI demonstration\nQuality: 1080p, smooth cursor movements\nTone: Professional, clear, focused\nDuration: 8 seconds\n\nShow: BookingZone software interface with ",
+      "narration": "",
+      "on_screen_text": "",
+      "duration": "8s"
+    }
+  ],
+  "post_production": {
+    "voice_over": "Generate using Gemini 3 voice synthesis",
+    "background_music": "Corporate upbeat (60% volume)",
+    "transitions": "Smooth fade (0.5s)",
+    "branding": "BookingZone logo watermark (bottom right)",
+    "colors": "Purple/Blue gradient theme",
+    "end_screen": "Subscribe + Next video suggestions"
+  },
+  "export_settings": {
+    "resolution": "1920x1080",
+    "fps": 60,
+    "format": "MP4",
+    "codec": "H.264",
+    "bitrate": "8 Mbps"
+  }
+}

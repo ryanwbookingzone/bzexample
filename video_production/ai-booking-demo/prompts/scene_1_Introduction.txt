@@ -1,0 +1,23 @@
+SCENE 1: Introduction
+Duration: 15 seconds
+
+VEO 3 PROMPT:
+================================================================================
+Professional software interface demonstration:
+
+Show BookingZone dashboard with AI button highlighted
+
+Style: Modern UI, clean design, smooth cursor movements
+Color scheme: Purple and blue gradients (BookingZone brand)
+Quality: 1080p, crystal clear text
+Camera: Slow zoom in
+Lighting: Bright, professional
+Mood: Engaging, helpful, modern
+
+Text on screen: "Welcome to BookingZone AI Booking - the fastest way to create reservations"
+
+Show: BookingZone software interface with clear UI elements, realistic mouse cursor, smooth animations
+================================================================================
+
+NARRATION:
+"Welcome to BookingZone AI Booking - the fastest way to create reservations"

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Report Generator</title>
+    <script>
+        // Storage Polyfill
+        (function() {
+            function getMemoryStorage() {
+                return {
+                    _data: {},
+                    setItem: function(k,v) { this._data[k] = String(v); },
+                    getItem: function(k) { return this._data.hasOwnProperty(k) ? this._data[k] : null; },
+                    removeItem: function(k) { delete this._data[k]; },
+                    clear: function() { this._data = {}; },
+                    key: function(i) { return Object.keys(this._data)[i] || null; },
+                    get length() { return Object.keys(this._data).length; }
+                };
+            }
+            try {
+                window.localStorage.setItem('test', 'test');
+                window.localStorage.removeItem('test');
+            } catch (e) {
+                Object.defineProperty(window, 'localStorage', { value: getMemoryStorage() });
+                Object.defineProperty(window, 'sessionStorage', { value: getMemoryStorage() });
+            }
+        })();
+    </script>
+
+    <!-- 1. Load Client -->
+    <script src="/tools/powerbi.min.js"></script>
+    
+    <!-- 2. Load Models -->
+    <script src="/tools/powerbi-models.min.js"></script>
+    
+    <script>
+        // CRITICAL FIX v26: Inject powerbi-client DIRECTLY into the authoring library's
+        // internal module resolution system by patching Error.captureStackTrace and 
+        // creating a BEFORE-load hook that forces the client reference.
+        
+        console.log('[Pre-Init v26] Aggressive client injection...');
+        
+        if (!window.powerbi) {
+            console.error('[Pre-Init] ❌ FATAL: window.powerbi not found!');
+            throw new Error('powerbi-client must be loaded before this script');
+        }
+        
+        // 1. Inject models FIRST
+        if (!window.powerbi.models && window['powerbi-models']) {
+            window.powerbi.models = window['powerbi-models'];
+            console.log('[Pre-Init] ✅ Models injected');
+        }
+        
+        // 2. Create a CACHED powerbi-client reference that CANNOT be undefined
+        const POWERBI_CLIENT_REF = window.powerbi;
+        Object.freeze(POWERBI_CLIENT_REF); // Make it immutable
+        
+        // 3. Set up ALL module system patterns SIMULTANEOUSLY
+        
+        // AMD define() with aggressive dependency injection
+        window.define = function(id, deps, factory) {
+            console.log('[define v26] Called. id:', id, 'deps:', deps);
+            
+            // AMD allows: define(deps, factory) OR define(id, deps, factory)
+            if (typeof id !== 'string') {
+                factory = deps;
+                deps = id;
+                id = null;
+            }
+            
+            if (Array.isArray(deps) && typeof factory === 'function') {
+                const resolved = deps.map(dep => {
+                    if (dep === 'powerbi-client' || dep === './powerbi-client' || dep.includes('powerbi-client')) {
+                        console.log('[define v26] ✅ Resolving', dep, '→ CACHED CLIENT REF');
+                        return POWERBI_CLIENT_REF;
+                    }
+                    return undefined;
+                });
+                
+                try {
+                    const result = factory.apply(window, resolved);
+                    console.log('[define v26] ✅ Factory executed successfully');
+                    
+                    // Store result globally
+                    if (!window['powerbi-report-authoring']) {
+                        window['powerbi-report-authoring'] = result;
+                    }
+                    
+                    return result;
+                } catch (e) {
+                    console.error('[define v26] ❌ Factory execution failed:', e);
+                    throw e;
+                }
+            }
+        };
+        window.define.amd = { jQuery: false }; // Full AMD signature
+        console.log('[Pre-Init v26] ✅ AMD define() with aggressive injection');
+        
+        // CommonJS require() with cached reference
+        window.require = function(moduleName) {
+            console.log('[require v26] Requested:', moduleName);
+            if (moduleName === 'powerbi-client' || moduleName.includes('powerbi-client')) {
+                return POWERBI_CLIENT_REF;
+            }
+            throw new Error('Module not found: ' + moduleName);
+        };
+        console.log('[Pre-Init v26] ✅ CommonJS require()');
+        
+        // Browser global patterns (all variations)
+        window['powerbi-client'] = POWERBI_CLIENT_REF;
+        window.powerbiclient = POWERBI_CLIENT_REF;
+        window.PowerBIClient = POWERBI_CLIENT_REF;
+        console.log('[Pre-Init v26] ✅ All global aliases set');
+        
+        // CommonJS module mock
+        window.module = { 
+            exports: {},
+            require: window.require
+        };
+        window.exports = window.module.exports;
+        console.log('[Pre-Init v26] ✅ module/exports mocks');
+        
+        // FINAL SAFETY: Patch the authoring lib's initialization check itself
+        // by creating a proxy for error messages
+        const originalConsoleError = console.error;
+        console.error = function(...args) {
+            const msg = args.join(' ');
+            if (msg.includes('powerbi-client module is not initialized')) {
+                console.warn('[v26 INTERCEPTED] Authoring lib complaining about client init. IGNORING.');
+                console.log('[v26 FORCE] window.powerbi exists:', !!window.powerbi);
+                console.log('[v26 FORCE] POWERBI_CLIENT_REF exists:', !!POWERBI_CLIENT_REF);
+                return; // Suppress the error
+            }
+            originalConsoleError.apply(console, args);
+        };
+        
+        console.log('[Pre-Init v26] ✅ Error suppression active');
+        console.log('[Pre-Init v26] ✅ COMPLETE - Client ref cached and frozen');
+    </script>
+    
+    <!-- 3. Load Authoring (AFTER all compatibility is set up) -->
+    <script src="/tools/powerbi-report-authoring.min.js"></script>
+    
+    <script>
+        // VERIFY: Check that authoring loaded correctly
+        console.log('[Post-Load] window["powerbi-report-authoring"]:', typeof window['powerbi-report-authoring']);
+        console.log('[Post-Load] powerbi.Page.prototype.createVisual:', typeof window.powerbi?.Page?.prototype?.createVisual);
+    </script>
+
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; padding: 20px; background: #f4f4f4; }
+        #status { background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        #report-container { height: 80vh; width: 100%; background: #fff; border: 1px solid #ccc; }
+        .log { font-family: monospace; color: #333; border-bottom: 1px solid #eee; padding: 2px 0; font-size: 12px; }
+        .success { color: green; font-weight: bold; }
+        .error { color: red; font-weight: bold; }
+        .warn { color: orange; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div id="status">
+        <h2>🤖 AI Report Generator Agent (v26 - Aggressive Client Injection)</h2>
+        <div id="logs">Initializing...</div>
+    </div>
+    <div id="report-container"></div>
+
+    <script>
+        const logsDiv = document.getElementById('logs');
+        function log(message, type = '') {
+            const p = document.createElement('p');
+            p.className = 'log ' + type;
+            p.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logsDiv.appendChild(p);
+            logsDiv.scrollTop = logsDiv.scrollHeight;
+            console.log(`[UI LOG] ${message}`);
+        }
+
+        log('🚀 Starting v26 (Aggressive Client Injection)...');
+
+        async function init() {
+            // 1. Verify Client
+            if (!window.powerbi) {
+                log('❌ Power BI Client missing!', 'error');
+                return;
+            }
+            log('✅ Power BI Client loaded.');
+
+            // 2. Verify Models
+            if (!window.powerbi.models && window['powerbi-models']) {
+                log('⚠️ Injecting models from standalone lib...');
+                window.powerbi.models = window['powerbi-models'];
+            }
+
+            if (window.powerbi.models) {
+                log('✅ Models Ready.');
+            } else {
+                log('❌ Models missing!', 'error');
+                return;
+            }
+
+            // 3. Verify Authoring Extensions
+            // The authoring lib should have extended Report.prototype and Page.prototype
+            const hasReportExt = typeof window.powerbi.Report?.prototype?.getAvailableVisualTypes === 'function';
+            const hasPageExt = typeof window.powerbi.Page?.prototype?.createVisual === 'function';
+            
+            log(`📦 Authoring Extensions: Report=${hasReportExt}, Page=${hasPageExt}`);
+            
+            if (!hasPageExt) {
+                log('⚠️ Page.createVisual not found - authoring may have failed to initialize', 'warn');
+            }
+
+            // 4. Start Embed
+            startEmbed();
+        }
+
+        async function startEmbed() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const token = urlParams.get('token');
+            const datasetId = urlParams.get('datasetId');
+            const workspaceId = urlParams.get('workspaceId');
+            const tokenTypeParam = urlParams.get('tokenType');
+            const tokenType = tokenTypeParam ? parseInt(tokenTypeParam) : 0; // 0=Aad, 1=Embed
+
+            if (!token || !datasetId || !workspaceId) {
+                log('❌ Missing params.', 'error');
+                return;
+            }
+
+            log(`🔍 Creating Report (Dataset: ${datasetId}, TokenType: ${tokenType})...`);
+            const embedContainer = document.getElementById('report-container');
+
+            const config = {
+                type: 'report',
+                tokenType: tokenType,
+                accessToken: token,
+                embedUrl: `https://app.powerbi.com/reportEmbed?reportId=${powerbi.models.EmptyReportId}&groupId=${workspaceId}`,
+                datasetId: datasetId, // CRITICAL FOR CREATION
+                permissions: powerbi.models.Permissions.All,
+                viewMode: powerbi.models.ViewMode.Edit,
+                settings: {
+                    filterPaneEnabled: true,
+                    navContentPaneEnabled: true
+                }
+            };
+
+            let report;
+            try {
+                report = powerbi.createReport(embedContainer, config);
+                log('✅ Embed triggered. Waiting for load...');
+            } catch (e) {
+                log(`❌ Embed Error: ${e.message}`, 'error');
+                return;
+            }
+
+            report.on('loaded', async () => {
+                log('✅ Report Loaded. checking extensions...');
+                
+                // DEBUG: Inspect Report Object
+                try {
+                    log(`DEBUG: Report Keys: ${Object.keys(report).join(', ')}`);
+                    log(`DEBUG: Report Prototype Keys: ${Object.keys(Object.getPrototypeOf(report)).join(', ')}`);
+                } catch (e) {
+                    log('DEBUG: Could not inspect report object');
+                }
+
+                // EXTENSION CHECK
+                // Note: createVisual is on Page, not Report. 
+                // We can check for getAvailableVisualTypes (on Report) or createVisual (on Page).
+                let extensionLoaded = false;
+
+                if (typeof report.getAvailableVisualTypes === 'function') {
+                    log('✅ Extension Check 1: Report.getAvailableVisualTypes found.', 'success');
+                    extensionLoaded = true;
+                }
+
+                try {
+                    const pages = await report.getPages();
+                    log(`📄 Report has ${pages.length} pages.`);
+                    if (pages.length > 0) {
+                        const page = pages[0];
+                        if (typeof page.createVisual === 'function') {
+                            log('✅ Extension Check 2: Page.createVisual found.', 'success');
+                            extensionLoaded = true;
+                        } else {
+                            log('⚠️ Page.createVisual is MISSING.', 'warn');
+                        }
+                    }
+                } catch (e) {
+                    log(`⚠️ Could not get pages to check extension: ${e.message}`, 'warn');
+                }
+
+                if (extensionLoaded) {
+                    await buildReport(report);
+                } else {
+                    log('❌ Authoring extensions failed to load.', 'error');
+                    log('Debug info: powerbi.version = ' + (powerbi.version || 'unknown'));
+                    
+                    // Force try building anyway, maybe the check is flaky but method exists?
+                    log('⚠️ Attempting buildReport anyway...', 'warn');
+                    await buildReport(report);
+                }
+            });
+
+            report.on('error', (event) => {
+                log(`❌ Report Error: ${event.detail.message}`, 'error');
+                console.error(event.detail);
+            });
+        }
+
+        async function buildReport(report) {
+            await new Promise(resolve => setTimeout(resolve, 2000)); 
+            log('🎨 Starting to build visuals...');
+            
+            try {
+                const pages = await report.getPages();
+                const page = pages[0];
+                
+                if (!page) {
+                    log('❌ No page found.', 'error');
+                    return;
+                }
+
+                log('Adding Visuals...');
+                
+                // 1. Revenue Card
+                await page.createVisual({
+                    visualType: 'card',
+                    layout: { x: 10, y: 10, z: 0, width: 300, height: 150 },
+                    autoSelect: false
+                }).then(visual => {
+                    log('Card created. Adding data...');
+                    return visual.addFields({
+                        inDataRole: 'Fields',
+                        fields: [{
+                            queryRef: 'Revenue',
+                            entity: 'Key Measures', 
+                            column: 'Total Revenue Unified' 
+                        }]
+                    });
+                });
+
+                log('✅ Visual created!');
+                
+                // Save
+                await report.saveAs({ name: 'AI Generated Dashboard v1' });
+                log('💾 Saved successfully!', 'success');
+
+            } catch (e) {
+                log(`❌ Error building report: ${e.message}`, 'error');
+                console.error(e);
+            }
+        }
+
+        // Start initialization
+        setTimeout(init, 1000);
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "name": "electron-powerbi-builder",
+  "version": "1.0.0",
+  "description": "Electron app for Power BI dashboard automation - NO restrictions!",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "dev": "electron . --enable-logging"
+  },
+  "keywords": ["powerbi", "automation", "dashboard", "electron"],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "dependencies": {
+    "playwright": "^1.40.0"
+  },
+  "build": {
+    "appId": "com.powerbi.builder",
+    "productName": "Power BI Dashboard Builder",
+    "win": {
+      "target": ["nsis"],
+      "icon": "icon.ico"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "automation.js",
+      "index.html",
+      "styles.css"
+    ]
+  }
+}
+
+

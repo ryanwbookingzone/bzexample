@@ -1,0 +1,274 @@
+{
+  "reportName": "FEC Management Dashboard",
+  "pages": [
+    {
+      "name": "ExecutiveOverview",
+      "displayName": "Executive Overview",
+      "visuals": [
+        {
+          "type": "card",
+          "title": "Total Revenue",
+          "fields": [
+            "Transactions[Total Revenue]"
+          ],
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 250,
+            "height": 150
+          }
+        },
+        {
+          "type": "card",
+          "title": "Total Transactions",
+          "fields": [
+            "Transactions[Transaction Count]"
+          ],
+          "position": {
+            "x": 270,
+            "y": 0,
+            "width": 250,
+            "height": 150
+          }
+        },
+        {
+          "type": "card",
+          "title": "Avg Transaction Value",
+          "fields": [
+            "Transactions[Avg Transaction Value]"
+          ],
+          "position": {
+            "x": 540,
+            "y": 0,
+            "width": 250,
+            "height": 150
+          }
+        },
+        {
+          "type": "barChart",
+          "title": "Revenue by Day of Week",
+          "fields": [
+            "Calendar[DayOfWeek]",
+            "Transactions[Total Revenue]"
+          ],
+          "position": {
+            "x": 0,
+            "y": 170,
+            "width": 400,
+            "height": 300
+          }
+        },
+        {
+          "type": "lineChart",
+          "title": "Revenue Trend",
+          "fields": [
+            "Calendar[Date]",
+            "Transactions[Total Revenue]"
+          ],
+          "position": {
+            "x": 420,
+            "y": 170,
+            "width": 600,
+            "height": 300
+          }
+        }
+      ]
+    },
+    {
+      "name": "RevenueAnalysis",
+      "displayName": "Revenue Analysis",
+      "visuals": [
+        {
+          "type": "donut",
+          "title": "Revenue by Activity Type",
+          "fields": [
+            "Activities[Category]",
+            "Transactions[Total Revenue]"
+          ],
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 400,
+            "height": 350
+          }
+        },
+        {
+          "type": "lineChart",
+          "title": "Revenue by Hour",
+          "fields": [
+            "Calendar[Hour]",
+            "Transactions[Total Revenue]"
+          ],
+          "position": {
+            "x": 420,
+            "y": 0,
+            "width": 600,
+            "height": 350
+          }
+        },
+        {
+          "type": "table",
+          "title": "Revenue by Activity Detail",
+          "fields": [
+            "Activities[ActivityName]",
+            "Transactions[Total Revenue]",
+            "Transactions[Transaction Count]",
+            "Transactions[Avg Transaction Value]"
+          ],
+          "position": {
+            "x": 0,
+            "y": 370,
+            "width": 1020,
+            "height": 350
+          }
+        }
+      ]
+    },
+    {
+      "name": "CustomerAnalytics",
+      "displayName": "Customer Analytics",
+      "visuals": [
+        {
+          "type": "card",
+          "title": "Total Customers",
+          "fields": [
+            "Customers[Customer Count]"
+          ],
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 250,
+            "height": 150
+          }
+        },
+        {
+          "type": "card",
+          "title": "New Customers",
+          "fields": [
+            "Customers[New Customers This Month]"
+          ],
+          "position": {
+            "x": 270,
+            "y": 0,
+            "width": 250,
+            "height": 150
+          }
+        },
+        {
+          "type": "card",
+          "title": "Customer LTV",
+          "fields": [
+            "Customers[Lifetime Value]"
+          ],
+          "position": {
+            "x": 540,
+            "y": 0,
+            "width": 250,
+            "height": 150
+          }
+        },
+        {
+          "type": "lineChart",
+          "title": "Customer Acquisition Trend",
+          "fields": [
+            "Calendar[Month]",
+            "Customers[New Customers]"
+          ],
+          "position": {
+            "x": 0,
+            "y": 170,
+            "width": 500,
+            "height": 300
+          }
+        },
+        {
+          "type": "barChart",
+          "title": "Birthday Month Distribution",
+          "fields": [
+            "Customers[BirthdayMonth]",
+            "Customers[Customer Count]"
+          ],
+          "position": {
+            "x": 520,
+            "y": 170,
+            "width": 500,
+            "height": 300
+          }
+        }
+      ]
+    },
+    {
+      "name": "Operations",
+      "displayName": "Operations Dashboard",
+      "visuals": [
+        {
+          "type": "gauge",
+          "title": "Labor Cost % of Revenue",
+          "fields": [
+            "Labor[Labor Cost Percentage]"
+          ],
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 300,
+            "height": 250
+          }
+        },
+        {
+          "type": "card",
+          "title": "Total Labor Hours",
+          "fields": [
+            "Labor[Total Hours]"
+          ],
+          "position": {
+            "x": 320,
+            "y": 0,
+            "width": 230,
+            "height": 120
+          }
+        },
+        {
+          "type": "card",
+          "title": "Revenue per Labor Hour",
+          "fields": [
+            "Labor[Revenue per Hour]"
+          ],
+          "position": {
+            "x": 320,
+            "y": 130,
+            "width": 230,
+            "height": 120
+          }
+        },
+        {
+          "type": "lineChart",
+          "title": "Labor Cost Trend",
+          "fields": [
+            "Calendar[Date]",
+            "Labor[Total Labor Cost]"
+          ],
+          "position": {
+            "x": 0,
+            "y": 270,
+            "width": 550,
+            "height": 300
+          }
+        },
+        {
+          "type": "barChart",
+          "title": "Transactions by Day Part",
+          "fields": [
+            "Calendar[DayPart]",
+            "Transactions[Transaction Count]"
+          ],
+          "position": {
+            "x": 570,
+            "y": 0,
+            "width": 450,
+            "height": 570
+          }
+        }
+      ]
+    }
+  ]
+}

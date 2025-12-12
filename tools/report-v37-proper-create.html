@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>v37 - Proper Report Creation</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f0f0f0; }
+        .container { max-width: 1400px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; }
+        h1 { color: #333; border-bottom: 2px solid #0078d4; padding-bottom: 10px; }
+        .status { padding: 15px; margin: 10px 0; border-radius: 4px; }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        .warning { background: #fff3cd; color: #856404; border: 1px solid #ffeaa7; }
+        #reportContainer { width: 100%; height: 800px; border: 1px solid #ddd; margin-top: 20px; }
+        .step { margin: 10px 0; padding: 10px; background: #f8f9fa; border-left: 4px solid #0078d4; }
+        pre { background: #f4f4f4; padding: 10px; border-radius: 4px; overflow-x: auto; max-height: 300px; overflow-y: auto; }
+        button { background: #0078d4; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; margin: 5px; }
+        button:hover { background: #005a9e; }
+        button:disabled { background: #ccc; cursor: not-allowed; }
+    </style>
+    <script>
+        // Storage Polyfill
+        (function() {
+            function getMemoryStorage() {
+                return {
+                    _data: {},
+                    setItem: function(k,v) { this._data[k] = String(v); },
+                    getItem: function(k) { return this._data.hasOwnProperty(k) ? this._data[k] : null; },
+                    removeItem: function(k) { delete this._data[k]; },
+                    clear: function() { this._data = {}; },
+                    key: function(i) { return Object.keys(this._data)[i] || null; },
+                    get length() { return Object.keys(this._data).length; }
+                };
+            }
+            try {
+                window.localStorage.setItem('test', 'test');
+                window.localStorage.removeItem('test');
+            } catch (e) {
+                window.localStorage = getMemoryStorage();
+            }
+        })();
+    </script>
+    <!-- Load Power BI Client from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/powerbi-client@2.23.1/dist/powerbi.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 v37 - Proper Report Creation (Using createReport)</h1>
+        <div id="status"></div>
+        <div id="steps"></div>
+        <div id="reportContainer"></div>
+    </div>
+
+    <script>
+        console.log('[v37] 🚀 Starting Proper Report Creation...');
+        
+        const urlParams = new URLSearchParams(window.location.search);
+        const token = urlParams.get('token');
+        const datasetId = urlParams.get('datasetId');
+        const workspaceId = urlParams.get('workspaceId');
+        const tokenType = parseInt(urlParams.get('tokenType') || '0');
+
+        let embeddedReport = null;
+
+        function addStatus(message, type = 'info') {
+            const statusDiv = document.getElementById('status');
+            const div = document.createElement('div');
+            div.className = `status ${type}`;
+            div.textContent = message;
+            statusDiv.appendChild(div);
+            console.log(`[v37] ${type.toUpperCase()}: ${message}`);
+        }
+
+        function addStep(message, details = null) {
+            const stepsDiv = document.getElementById('steps');
+            const div = document.createElement('div');
+            div.className = 'step';
+            div.innerHTML = `<strong>${message}</strong>`;
+            if (details) {
+                const pre = document.createElement('pre');
+                pre.textContent = typeof details === 'object' ? JSON.stringify(details, null, 2) : details;
+                div.appendChild(pre);
+            }
+            stepsDiv.appendChild(div);
+        }
+
+        async function createAndEmbedReport() {
+            try {
+                addStep('Step 1: Getting dataset information');
+
+                // First, get the dataset info to find the embed URL
+                const datasetUrl = `https://api.powerbi.com/v1.0/myorg/groups/${workspaceId}/datasets/${datasetId}`;
+                
+                const datasetResponse = await fetch(datasetUrl, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (!datasetResponse.ok) {
+                    const errorText = await datasetResponse.text();
+                    throw new Error(`Failed to get dataset: ${datasetResponse.status} - ${errorText}`);
+                }
+
+                const dataset = await datasetResponse.json();
+                addStep('Dataset Retrieved', { 
+                    id: dataset.id, 
+                    name: dataset.name,
+                    webUrl: dataset.webUrl 
+                });
+
+                addStep('Step 2: Creating report using Power BI createReport');
+
+                if (!window.powerbi) {
+                    throw new Error('Power BI client library not loaded');
+                }
+
+                const powerbi = window.powerbi;
+
+                // Use createReport to create a new report
+                const createConfig = {
+                    datasetId: datasetId,
+                    embedUrl: `https://app.powerbi.com/reportEmbed?groupId=${workspaceId}`,
+                    accessToken: token,
+                    tokenType: tokenType,
+                    settings: {
+                        filterPaneEnabled: true,
+                        navContentPaneEnabled: true
+                    }
+                };
+
+                addStep('Create Configuration', createConfig);
+
+                const reportContainer = document.getElementById('reportContainer');
+                
+                // Use createReport instead of embed
+                embeddedReport = powerbi.createReport(reportContainer, createConfig);
+
+                addStatus('✅ Report creation initiated...', 'success');
+
+                // Handle events
+                embeddedReport.on('loaded', async () => {
+                    addStatus('✅ Report loaded successfully!', 'success');
+                    addStep('Report is now in edit mode - you can add visuals');
+                    
+                    // Try to inspect the report
+                    try {
+                        const pages = await embeddedReport.getPages();
+                        addStep('Pages Available', { pageCount: pages.length });
+                        
+                        if (pages.length > 0) {
+                            addStep('Active Page', { 
+                                name: pages[0].name,
+                                displayName: pages[0].displayName 
+                            });
+                        }
+                    } catch (e) {
+                        console.error('Failed to inspect report:', e);
+                    }
+                });
+
+                embeddedReport.on('rendered', () => {
+                    addStatus('✅ Report rendered!', 'success');
+                });
+
+                embeddedReport.on('error', (event) => {
+                    const error = event.detail;
+                    addStatus(`❌ Report error: ${error.message}`, 'error');
+                    addStep('Error Details', error);
+                });
+
+                embeddedReport.on('saved', async (event) => {
+                    addStatus('✅ Report saved successfully!', 'success');
+                    const savedReport = event.detail;
+                    addStep('Saved Report Details', {
+                        reportObjectId: savedReport.reportObjectId,
+                        reportName: savedReport.reportName
+                    });
+                });
+
+                embeddedReport.on('saveAsTriggered', () => {
+                    addStatus('💾 Save As triggered...', 'info');
+                });
+
+            } catch (error) {
+                addStatus(`❌ Failed: ${error.message}`, 'error');
+                addStep('Error Stack', error.stack);
+                throw error;
+            }
+        }
+
+        async function saveReportAs() {
+            try {
+                if (!embeddedReport) {
+                    throw new Error('Report not created yet');
+                }
+
+                addStep('Saving report with SaveAs...');
+                
+                const saveAsParams = {
+                    name: `AI Generated Report ${new Date().toISOString().split('T')[0]}`
+                };
+
+                await embeddedReport.saveAs(saveAsParams);
+                addStatus('✅ Save As initiated!', 'success');
+
+            } catch (error) {
+                addStatus(`❌ Failed to save: ${error.message}`, 'error');
+            }
+        }
+
+        // Add save button
+        function addSaveButton() {
+            const container = document.querySelector('.container');
+            const buttonDiv = document.createElement('div');
+            buttonDiv.style.margin = '20px 0';
+            
+            const saveBtn = document.createElement('button');
+            saveBtn.textContent = '💾 Save Report As';
+            saveBtn.onclick = saveReportAs;
+            
+            buttonDiv.appendChild(saveBtn);
+            container.insertBefore(buttonDiv, document.getElementById('reportContainer'));
+        }
+
+        // Main execution
+        (async () => {
+            try {
+                addStatus('🔧 Initializing v37 - Proper Report Creation', 'info');
+                
+                if (!token) {
+                    throw new Error('No access token provided');
+                }
+                if (!datasetId) {
+                    throw new Error('No dataset ID provided');
+                }
+                if (!workspaceId) {
+                    throw new Error('No workspace ID provided');
+                }
+
+                addStep('Configuration', { token: '***', datasetId, workspaceId, tokenType });
+
+                // Create and embed report
+                await createAndEmbedReport();
+
+                // Add save button after a delay
+                setTimeout(() => {
+                    addSaveButton();
+                }, 2000);
+
+            } catch (error) {
+                addStatus(`❌ Fatal Error: ${error.message}`, 'error');
+                console.error('[v37] Fatal error:', error);
+            }
+        })();
+    </script>
+</body>
+</html>
+

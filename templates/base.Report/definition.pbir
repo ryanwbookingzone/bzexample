@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/2.0.0/schema.json",
+  "version": "4.0",
+  "datasetReference": {
+    "byConnection": {
+      "connectionString": "Data Source=\"powerbi://api.powerbi.com/v1.0/myorg/BZ Report Customer Embed Workspace\";initial catalog=\"Business Intelligence Reporting 1.0\";access mode=readonly;integrated security=ClaimsToken;semanticmodelid=a2bc7733-838a-42a5-982d-817a994b3038"
+    }
+  }
+}

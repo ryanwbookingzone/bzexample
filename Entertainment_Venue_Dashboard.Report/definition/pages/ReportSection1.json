@@ -1,0 +1,691 @@
+{
+  "name": "ReportSection1",
+  "displayName": "Overview",
+  "width": 1280,
+  "height": 720,
+  "visualContainers": [
+    {
+      "x": 20,
+      "y": 20,
+      "z": 1000,
+      "width": 280,
+      "height": 150,
+      "config": {
+        "name": "card1",
+        "layouts": [
+          {
+            "id": 0,
+            "position": {
+              "x": 20,
+              "y": 20,
+              "z": 1000,
+              "width": 280,
+              "height": 150
+            }
+          }
+        ],
+        "singleVisual": {
+          "visualType": "card",
+          "projections": {
+            "Values": [
+              {
+                "queryRef": "Entertainment_Demo_Data.Total Revenue"
+              }
+            ]
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "e",
+                "Entity": "Entertainment_Demo_Data",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "e"
+                    }
+                  },
+                  "Property": "Total Revenue"
+                },
+                "Name": "Entertainment_Demo_Data.Total Revenue"
+              }
+            ]
+          },
+          "vcObjects": {
+            "title": [
+              {
+                "properties": {
+                  "text": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'Total Revenue'"
+                      }
+                    }
+                  },
+                  "show": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "true"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "labels": [
+              {
+                "properties": {
+                  "fontSize": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "45D"
+                      }
+                    }
+                  },
+                  "fontFamily": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'Segoe UI Bold'"
+                      }
+                    }
+                  },
+                  "color": {
+                    "solid": {
+                      "color": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "'#107C10'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "x": 320,
+      "y": 20,
+      "z": 1001,
+      "width": 280,
+      "height": 150,
+      "config": {
+        "name": "card2",
+        "layouts": [
+          {
+            "id": 0,
+            "position": {
+              "x": 320,
+              "y": 20,
+              "z": 1001,
+              "width": 280,
+              "height": 150
+            }
+          }
+        ],
+        "singleVisual": {
+          "visualType": "card",
+          "projections": {
+            "Values": [
+              {
+                "queryRef": "Entertainment_Demo_Data.Total Bookings"
+              }
+            ]
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "e",
+                "Entity": "Entertainment_Demo_Data",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "e"
+                    }
+                  },
+                  "Property": "Total Bookings"
+                },
+                "Name": "Entertainment_Demo_Data.Total Bookings"
+              }
+            ]
+          },
+          "vcObjects": {
+            "title": [
+              {
+                "properties": {
+                  "text": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'Total Bookings'"
+                      }
+                    }
+                  },
+                  "show": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "true"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "labels": [
+              {
+                "properties": {
+                  "fontSize": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "45D"
+                      }
+                    }
+                  },
+                  "fontFamily": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'Segoe UI Bold'"
+                      }
+                    }
+                  },
+                  "color": {
+                    "solid": {
+                      "color": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "'#0078D4'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "x": 620,
+      "y": 20,
+      "z": 1002,
+      "width": 280,
+      "height": 150,
+      "config": {
+        "name": "card3",
+        "layouts": [
+          {
+            "id": 0,
+            "position": {
+              "x": 620,
+              "y": 20,
+              "z": 1002,
+              "width": 280,
+              "height": 150
+            }
+          }
+        ],
+        "singleVisual": {
+          "visualType": "card",
+          "projections": {
+            "Values": [
+              {
+                "queryRef": "Entertainment_Demo_Data.Completion Rate"
+              }
+            ]
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "e",
+                "Entity": "Entertainment_Demo_Data",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "e"
+                    }
+                  },
+                  "Property": "Completion Rate"
+                },
+                "Name": "Entertainment_Demo_Data.Completion Rate"
+              }
+            ]
+          },
+          "vcObjects": {
+            "title": [
+              {
+                "properties": {
+                  "text": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'Completion Rate'"
+                      }
+                    }
+                  },
+                  "show": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "true"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "labels": [
+              {
+                "properties": {
+                  "fontSize": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "45D"
+                      }
+                    }
+                  },
+                  "fontFamily": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'Segoe UI Bold'"
+                      }
+                    }
+                  },
+                  "color": {
+                    "solid": {
+                      "color": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "'#FFB900'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "x": 920,
+      "y": 20,
+      "z": 1003,
+      "width": 280,
+      "height": 150,
+      "config": {
+        "name": "card4",
+        "layouts": [
+          {
+            "id": 0,
+            "position": {
+              "x": 920,
+              "y": 20,
+              "z": 1003,
+              "width": 280,
+              "height": 150
+            }
+          }
+        ],
+        "singleVisual": {
+          "visualType": "card",
+          "projections": {
+            "Values": [
+              {
+                "queryRef": "Entertainment_Demo_Data.Total Guests"
+              }
+            ]
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "e",
+                "Entity": "Entertainment_Demo_Data",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "e"
+                    }
+                  },
+                  "Property": "Total Guests"
+                },
+                "Name": "Entertainment_Demo_Data.Total Guests"
+              }
+            ]
+          },
+          "vcObjects": {
+            "title": [
+              {
+                "properties": {
+                  "text": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'Total Guests'"
+                      }
+                    }
+                  },
+                  "show": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "true"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "labels": [
+              {
+                "properties": {
+                  "fontSize": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "45D"
+                      }
+                    }
+                  },
+                  "fontFamily": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'Segoe UI Bold'"
+                      }
+                    }
+                  },
+                  "color": {
+                    "solid": {
+                      "color": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "'#00B7C3'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "x": 20,
+      "y": 200,
+      "z": 2000,
+      "width": 600,
+      "height": 480,
+      "config": {
+        "name": "barChart1",
+        "layouts": [
+          {
+            "id": 0,
+            "position": {
+              "x": 20,
+              "y": 200,
+              "z": 2000,
+              "width": 600,
+              "height": 480
+            }
+          }
+        ],
+        "singleVisual": {
+          "visualType": "clusteredBarChart",
+          "projections": {
+            "Category": [
+              {
+                "queryRef": "Entertainment_Demo_Data.VenueType"
+              }
+            ],
+            "Y": [
+              {
+                "queryRef": "Entertainment_Demo_Data.Total Revenue"
+              }
+            ]
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "e",
+                "Entity": "Entertainment_Demo_Data",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "e"
+                    }
+                  },
+                  "Property": "VenueType"
+                },
+                "Name": "Entertainment_Demo_Data.VenueType"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "e"
+                    }
+                  },
+                  "Property": "Total Revenue"
+                },
+                "Name": "Entertainment_Demo_Data.Total Revenue"
+              }
+            ]
+          },
+          "vcObjects": {
+            "title": [
+              {
+                "properties": {
+                  "text": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'Revenue by Venue Type'"
+                      }
+                    }
+                  },
+                  "show": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "true"
+                      }
+                    }
+                  },
+                  "fontSize": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "16D"
+                      }
+                    }
+                  },
+                  "fontFamily": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'Segoe UI Semibold'"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "dataColors": [
+              {
+                "properties": {
+                  "defaultColor": {
+                    "solid": {
+                      "color": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "'#107C10'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "x": 640,
+      "y": 200,
+      "z": 2001,
+      "width": 600,
+      "height": 480,
+      "config": {
+        "name": "columnChart1",
+        "layouts": [
+          {
+            "id": 0,
+            "position": {
+              "x": 640,
+              "y": 200,
+              "z": 2001,
+              "width": 600,
+              "height": 480
+            }
+          }
+        ],
+        "singleVisual": {
+          "visualType": "clusteredColumnChart",
+          "projections": {
+            "Category": [
+              {
+                "queryRef": "Entertainment_Demo_Data.DayOfWeek"
+              }
+            ],
+            "Y": [
+              {
+                "queryRef": "Entertainment_Demo_Data.Total Bookings"
+              }
+            ]
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "e",
+                "Entity": "Entertainment_Demo_Data",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "e"
+                    }
+                  },
+                  "Property": "DayOfWeek"
+                },
+                "Name": "Entertainment_Demo_Data.DayOfWeek"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "e"
+                    }
+                  },
+                  "Property": "Total Bookings"
+                },
+                "Name": "Entertainment_Demo_Data.Total Bookings"
+              }
+            ]
+          },
+          "vcObjects": {
+            "title": [
+              {
+                "properties": {
+                  "text": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'Bookings by Day of Week'"
+                      }
+                    }
+                  },
+                  "show": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "true"
+                      }
+                    }
+                  },
+                  "fontSize": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "16D"
+                      }
+                    }
+                  },
+                  "fontFamily": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'Segoe UI Semibold'"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "dataColors": [
+              {
+                "properties": {
+                  "defaultColor": {
+                    "solid": {
+                      "color": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "'#0078D4'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "filters": "[]",
+  "objects": {}
+}
+

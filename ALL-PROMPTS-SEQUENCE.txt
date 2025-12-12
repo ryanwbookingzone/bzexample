@@ -1,0 +1,105 @@
+PROMPT 1:
+Create a card visual showing total revenue using SUM of total_amount from the bookingitems table. Format as currency with $ symbol and title it "Total Revenue YTD". Position it in the top left corner.
+
+PROMPT 2:
+Create a card visual showing count of distinct booking_id from bookingitems table. Title it "Total Bookings". Format with comma separators. Place it next to the Total Revenue card.
+
+PROMPT 3:
+Create a card visual showing average booking value using AVERAGE of total_amount from bookingitems table. Format as currency. Title it "Avg Booking Value". Place it next to Total Bookings card.
+
+PROMPT 4:
+Create a card visual showing count of distinct guest_id from bookingitemsguests table. Title it "Active Customers". Format with comma separators. Place it next to the other cards.
+
+PROMPT 5:
+Create a line chart showing revenue over time. X-axis is created_at from bookingitems grouped by month, Y-axis is SUM of total_amount. Title it "Revenue Trend". Place it below the cards in the center.
+
+PROMPT 6:
+Create a bar chart showing revenue by account. X-axis is account_name from account_management table, Y-axis is SUM of total_amount from bookingitems. Title it "Revenue by Account". Sort by revenue descending. Place it to the right of the Revenue Trend chart.
+
+PROMPT 7:
+Create a donut chart showing booking status distribution. Use status field from bookingitems table with count of bookings. Title it "Booking Status". Place it below the Revenue Trend chart.
+
+PROMPT 8:
+Create a new page named "Activity & Venue Performance".
+
+PROMPT 9:
+Create a bar chart showing revenue by activity category. X-axis is category_name from bookingitems_categories table, Y-axis is SUM of total_amount from bookingitems. Title it "Revenue by Category". Sort descending.
+
+PROMPT 10:
+Create a table showing activity performance. Include columns: activity_name from bookingitems, COUNT of booking_id, SUM of total_amount. Title it "Activity Performance". Sort by revenue descending.
+
+PROMPT 11:
+Create a gauge visual showing bowling utilization percentage. Use AVERAGE of utilization_bowling from bookingitems. Set min to 0, max to 100, target to 80. Title it "Bowling Utilization %".
+
+PROMPT 12:
+Create a gauge visual showing arcade utilization percentage. Use AVERAGE of utilization_arcade from bookingitems. Set min to 0, max to 100, target to 75. Title it "Arcade Utilization %".
+
+PROMPT 13:
+Create a line chart showing peak hours analysis. X-axis is created_at from bookingitems grouped by hour of day, Y-axis is COUNT of booking_id. Title it "Peak Hours Analysis".
+
+PROMPT 14:
+Create a clustered bar chart showing revenue by day of week. X-axis is created_at from bookingitems grouped by day of week (Monday through Sunday), Y-axis is SUM of total_amount. Title it "Revenue by Day of Week".
+
+PROMPT 15:
+Create a new page named "Customer Analytics".
+
+PROMPT 16:
+Create a card visual showing total unique customers. Use COUNT DISTINCT of guest_id from bookingitemsguests table. Title it "Total Unique Customers". Format with comma separators.
+
+PROMPT 17:
+Create a bar chart showing top 20 customers by revenue. X-axis is guest_name from bookingitemsguests, Y-axis is SUM of total_amount from bookingitems. Title it "Top Customers by Revenue". Show only top 20. Sort descending.
+
+PROMPT 18:
+Create a table showing customer details. Include columns: guest_name, guest_email, guest_phone from bookingitemsguests, COUNT of booking_id, SUM of total_amount. Title it "Customer Details". Sort by revenue descending.
+
+PROMPT 19:
+Create a line chart showing new customer acquisition. X-axis is created_at from bookingitems grouped by month, Y-axis is COUNT DISTINCT of guest_id from bookingitemsguests. Title it "New Customer Acquisition Trend".
+
+PROMPT 20:
+Create a scatter chart showing customer frequency vs value. X-axis is COUNT of booking_id per customer, Y-axis is AVERAGE of total_amount per customer. Title it "Customer Frequency vs Value".
+
+PROMPT 21:
+Create a new page named "Financial Deep Dive".
+
+PROMPT 22:
+Create a matrix visual showing revenue by category and month. Rows are category_name from bookingitems_categories, Columns are created_at from bookingitems grouped by month, Values are SUM of total_amount. Title it "Revenue Matrix".
+
+PROMPT 23:
+Create a line and clustered column combo chart. X-axis is created_at grouped by month, Column shows SUM of total_amount, Line shows running total of revenue. Title it "Revenue with Cumulative Total".
+
+PROMPT 24:
+Create a card showing total discounts given. Calculate SUM of any discount_amount field if it exists in bookingitems table. Title it "Total Discounts". Format as currency.
+
+PROMPT 25:
+Create a donut chart showing revenue by payment method. Use payment_method field from bookingitems if available, with SUM of total_amount. Title it "Revenue by Payment Method".
+
+PROMPT 26:
+Create a new page named "Operational Insights".
+
+PROMPT 27:
+Create a table showing recent 100 bookings. Include columns: booking_id, created_at, account_name from account_management, total_amount, status from bookingitems. Sort by created_at descending. Title it "Recent Bookings".
+
+PROMPT 28:
+Create a stacked bar chart showing booking status trend. X-axis is created_at grouped by month, Y-axis is COUNT of booking_id, stacked by status. Title it "Booking Status Trend".
+
+PROMPT 29:
+Create a KPI card showing completion rate percentage. Calculate COUNT of bookings where status = 'Completed' divided by total COUNT of bookings, formatted as percentage. Title it "Completion Rate %". Set target to 95%.
+
+PROMPT 30:
+Create a new page named "Customer Insights Dashboard".
+
+PROMPT 31:
+Create a clustered bar chart showing top customer segments. Group customers by spending tier (if available) or by number of bookings, show COUNT of customers and SUM of revenue. Title it "Customer Segments".
+
+PROMPT 32:
+Create a new page named "Performance KPIs".
+
+PROMPT 33:
+Create a card with conditional formatting showing overdue pending bookings. COUNT bookings where status = 'Pending' AND created_at is more than 7 days ago. Title it "Overdue Pending Bookings". Use red formatting if count > 0.
+
+PROMPT 34:
+Create a card showing today's bookings. COUNT bookings where created_at = today. Title it "Today's Bookings". Format with comma separators.
+
+PROMPT 35:
+Format all visuals with professional styling, consistent colors, and ensure the layout is mobile-responsive. Apply conditional formatting where appropriate.
+

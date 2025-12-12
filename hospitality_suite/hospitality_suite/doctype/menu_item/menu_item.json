@@ -1,0 +1,216 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-01-27 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item_name",
+  "item_code",
+  "category",
+  "item_type",
+  "description",
+  "section_break_1",
+  "base_price",
+  "cost_price",
+  "tax_rate",
+  "section_break_2",
+  "modifier_groups",
+  "section_break_3",
+  "nutritional_info",
+  "allergens",
+  "dietary_info",
+  "section_break_4",
+  "prep_time_minutes",
+  "cook_time_minutes",
+  "kitchen_station",
+  "section_break_5",
+  "available_all_day",
+  "available_start_time",
+  "available_end_time",
+  "available_days",
+  "section_break_6",
+  "image",
+  "status"
+ ],
+ "fields": [
+  {
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Item Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Data",
+   "label": "Item Code",
+   "unique": 1
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Link",
+   "label": "Category",
+   "options": "Menu Category"
+  },
+  {
+   "fieldname": "item_type",
+   "fieldtype": "Select",
+   "label": "Item Type",
+   "options": "Food\nBeverage\nCombo\nModifier",
+   "default": "Food"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description"
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Pricing"
+  },
+  {
+   "fieldname": "base_price",
+   "fieldtype": "Currency",
+   "label": "Base Price",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cost_price",
+   "fieldtype": "Currency",
+   "label": "Cost Price"
+  },
+  {
+   "fieldname": "tax_rate",
+   "fieldtype": "Percent",
+   "label": "Tax Rate"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Modifiers"
+  },
+  {
+   "fieldname": "modifier_groups",
+   "fieldtype": "Table",
+   "label": "Modifier Groups",
+   "options": "Menu Modifier Group Link"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Nutritional & Dietary"
+  },
+  {
+   "fieldname": "nutritional_info",
+   "fieldtype": "JSON",
+   "label": "Nutritional Information"
+  },
+  {
+   "fieldname": "allergens",
+   "fieldtype": "Multi Select",
+   "label": "Allergens",
+   "options": "Gluten\nDairy\nEggs\nFish\nShellfish\nTree Nuts\nPeanuts\nSoy"
+  },
+  {
+   "fieldname": "dietary_info",
+   "fieldtype": "Multi Select",
+   "label": "Dietary Information",
+   "options": "Vegetarian\nVegan\nGluten-Free\nKeto\nLow-Carb\nHalal\nKosher"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Kitchen Information"
+  },
+  {
+   "fieldname": "prep_time_minutes",
+   "fieldtype": "Int",
+   "label": "Prep Time (minutes)"
+  },
+  {
+   "fieldname": "cook_time_minutes",
+   "fieldtype": "Int",
+   "label": "Cook Time (minutes)"
+  },
+  {
+   "fieldname": "kitchen_station",
+   "fieldtype": "Link",
+   "label": "Kitchen Station",
+   "options": "Kitchen Station"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Availability"
+  },
+  {
+   "fieldname": "available_all_day",
+   "fieldtype": "Check",
+   "label": "Available All Day",
+   "default": 1
+  },
+  {
+   "fieldname": "available_start_time",
+   "fieldtype": "Time",
+   "label": "Available Start Time",
+   "depends_on": "eval:!doc.available_all_day"
+  },
+  {
+   "fieldname": "available_end_time",
+   "fieldtype": "Time",
+   "label": "Available End Time",
+   "depends_on": "eval:!doc.available_all_day"
+  },
+  {
+   "fieldname": "available_days",
+   "fieldtype": "Multi Select",
+   "label": "Available Days",
+   "options": "Monday\nTuesday\nWednesday\nThursday\nFriday\nSaturday\nSunday"
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Media"
+  },
+  {
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "label": "Item Image"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Active\nInactive\n86 (Out of Stock)",
+   "default": "Active"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-01-27 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hospitality Suite",
+ "name": "Menu Item",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
+

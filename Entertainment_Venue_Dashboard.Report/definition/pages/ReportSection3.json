@@ -1,0 +1,185 @@
+{
+  "name": "ReportSection3",
+  "displayName": "Venue Performance",
+  "width": 1280,
+  "height": 720,
+  "visualContainers": [
+    {
+      "x": 20,
+      "y": 20,
+      "z": 1000,
+      "width": 1240,
+      "height": 660,
+      "config": {
+        "name": "detailTable",
+        "layouts": [
+          {
+            "id": 0,
+            "position": {
+              "x": 20,
+              "y": 20,
+              "z": 1000,
+              "width": 1240,
+              "height": 660
+            }
+          }
+        ],
+        "singleVisual": {
+          "visualType": "tableEx",
+          "projections": {
+            "Values": [
+              {
+                "queryRef": "Entertainment_Demo_Data.BookingDate"
+              },
+              {
+                "queryRef": "Entertainment_Demo_Data.VenueType"
+              },
+              {
+                "queryRef": "Entertainment_Demo_Data.PartySize"
+              },
+              {
+                "queryRef": "Entertainment_Demo_Data.Revenue"
+              },
+              {
+                "queryRef": "Entertainment_Demo_Data.Duration"
+              },
+              {
+                "queryRef": "Entertainment_Demo_Data.Status"
+              }
+            ]
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "e",
+                "Entity": "Entertainment_Demo_Data",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "e"
+                    }
+                  },
+                  "Property": "BookingDate"
+                },
+                "Name": "Entertainment_Demo_Data.BookingDate"
+              },
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "e"
+                    }
+                  },
+                  "Property": "VenueType"
+                },
+                "Name": "Entertainment_Demo_Data.VenueType"
+              },
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "e"
+                    }
+                  },
+                  "Property": "PartySize"
+                },
+                "Name": "Entertainment_Demo_Data.PartySize"
+              },
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "e"
+                    }
+                  },
+                  "Property": "Revenue"
+                },
+                "Name": "Entertainment_Demo_Data.Revenue"
+              },
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "e"
+                    }
+                  },
+                  "Property": "Duration"
+                },
+                "Name": "Entertainment_Demo_Data.Duration"
+              },
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "e"
+                    }
+                  },
+                  "Property": "Status"
+                },
+                "Name": "Entertainment_Demo_Data.Status"
+              }
+            ]
+          },
+          "vcObjects": {
+            "title": [
+              {
+                "properties": {
+                  "text": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'Detailed Booking Data'"
+                      }
+                    }
+                  },
+                  "show": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "true"
+                      }
+                    }
+                  },
+                  "fontSize": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "18D"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "grid": [
+              {
+                "properties": {
+                  "gridVertical": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "true"
+                      }
+                    }
+                  },
+                  "gridHorizontal": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "true"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "filters": "[]",
+  "objects": {}
+}
+

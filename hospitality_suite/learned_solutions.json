@@ -1,0 +1,10 @@
+{
+  "frontend_down": [
+    {
+      "solution": "npm install + restart",
+      "success": true,
+      "timestamp": "2025-11-18T11:45:05.107637",
+      "count": 1
+    }
+  ]
+}

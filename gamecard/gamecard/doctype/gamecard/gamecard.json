@@ -1,0 +1,252 @@
+{
+ "actions": [],
+ "autoname": "format:GC-{#####}",
+ "creation": "2025-01-17 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "card_uid",
+  "card_number",
+  "card_type",
+  "column_break_4",
+  "customer",
+  "customer_name",
+  "status",
+  "section_break_8",
+  "current_balance",
+  "bonus_balance",
+  "total_balance",
+  "column_break_12",
+  "total_credits_issued",
+  "total_credits_used",
+  "utilization_percentage",
+  "section_break_16",
+  "is_locked",
+  "blocked_reason",
+  "column_break_19",
+  "last_used_at",
+  "last_reader",
+  "section_break_22",
+  "issued_at",
+  "activated_at",
+  "expires_at",
+  "column_break_26",
+  "blocked_at",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "card_uid",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Card UID",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "card_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Card Number",
+   "unique": 1
+  },
+  {
+   "fieldname": "card_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Card Type",
+   "options": "Card Type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer"
+  },
+  {
+   "fetch_from": "customer.customer_name",
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Customer Name",
+   "read_only": 1
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Active\\nSuspended\\nBlocked\\nExpired\\nLost",
+   "reqd": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break",
+   "label": "Balance Information"
+  },
+  {
+   "default": "0",
+   "fieldname": "current_balance",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Current Balance",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "bonus_balance",
+   "fieldtype": "Currency",
+   "label": "Bonus Balance",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_balance",
+   "fieldtype": "Currency",
+   "label": "Total Balance",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_credits_issued",
+   "fieldtype": "Currency",
+   "label": "Total Credits Issued",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "total_credits_used",
+   "fieldtype": "Currency",
+   "label": "Total Credits Used",
+   "read_only": 1
+  },
+  {
+   "fieldname": "utilization_percentage",
+   "fieldtype": "Percent",
+   "label": "Utilization %",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_16",
+   "fieldtype": "Section Break",
+   "label": "Security & Access"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_locked",
+   "fieldtype": "Check",
+   "label": "Is Locked"
+  },
+  {
+   "depends_on": "eval:doc.is_locked",
+   "fieldname": "blocked_reason",
+   "fieldtype": "Text",
+   "label": "Blocked Reason"
+  },
+  {
+   "fieldname": "column_break_19",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_used_at",
+   "fieldtype": "Datetime",
+   "label": "Last Used At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_reader",
+   "fieldtype": "Link",
+   "label": "Last Reader",
+   "options": "RFID Reader",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_22",
+   "fieldtype": "Section Break",
+   "label": "Dates"
+  },
+  {
+   "fieldname": "issued_at",
+   "fieldtype": "Datetime",
+   "label": "Issued At",
+   "reqd": 1
+  },
+  {
+   "fieldname": "activated_at",
+   "fieldtype": "Datetime",
+   "label": "Activated At"
+  },
+  {
+   "fieldname": "expires_at",
+   "fieldtype": "Datetime",
+   "label": "Expires At"
+  },
+  {
+   "fieldname": "column_break_26",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "blocked_at",
+   "fieldtype": "Datetime",
+   "label": "Blocked At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-01-17 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GameCard",
+ "name": "GameCard",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "card_number",
+ "track_changes": 1,
+ "track_seen": 1
+}
+

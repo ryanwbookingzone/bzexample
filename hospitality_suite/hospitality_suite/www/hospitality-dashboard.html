@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Hospitality Dashboard - ERPNext</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+			background: #f5f7fa;
+			padding: 20px;
+		}
+
+		.dashboard-header {
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			color: white;
+			padding: 32px;
+			border-radius: 12px;
+			margin-bottom: 24px;
+		}
+
+		.dashboard-header h1 {
+			font-size: 32px;
+			margin-bottom: 8px;
+		}
+
+		.stats-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+			gap: 24px;
+			margin-bottom: 32px;
+		}
+
+		.stat-card {
+			background: white;
+			border-radius: 12px;
+			padding: 24px;
+			box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+			transition: transform 0.2s;
+		}
+
+		.stat-card:hover {
+			transform: translateY(-2px);
+		}
+
+		.stat-icon {
+			font-size: 32px;
+			margin-bottom: 12px;
+		}
+
+		.stat-value {
+			font-size: 36px;
+			font-weight: 700;
+			color: #1f2937;
+			margin-bottom: 4px;
+		}
+
+		.stat-label {
+			font-size: 14px;
+			color: #6b7280;
+		}
+
+		.section-card {
+			background: white;
+			border-radius: 12px;
+			padding: 24px;
+			box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+			margin-bottom: 24px;
+		}
+
+		.section-card h2 {
+			font-size: 20px;
+			margin-bottom: 16px;
+			color: #1f2937;
+		}
+
+		.quick-actions {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+			gap: 12px;
+		}
+
+		.action-btn {
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			color: white;
+			border: none;
+			border-radius: 8px;
+			padding: 16px;
+			font-weight: 600;
+			cursor: pointer;
+			transition: all 0.2s;
+			text-align: center;
+		}
+
+		.action-btn:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+		}
+
+		.recent-activity {
+			list-style: none;
+		}
+
+		.activity-item {
+			padding: 12px;
+			border-bottom: 1px solid #e5e7eb;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+
+		.activity-item:last-child {
+			border-bottom: none;
+		}
+	</style>
+</head>
+<body>
+	<div class="dashboard-header">
+		<h1>🏨 Hospitality Dashboard</h1>
+		<p>Complete overview of your hospitality operations</p>
+	</div>
+
+	<div class="stats-grid">
+		<div class="stat-card">
+			<div class="stat-icon">📅</div>
+			<div class="stat-value" id="total-bookings">0</div>
+			<div class="stat-label">Total Bookings</div>
+		</div>
+		<div class="stat-card">
+			<div class="stat-icon">💰</div>
+			<div class="stat-value" id="total-revenue">$0</div>
+			<div class="stat-label">Total Revenue</div>
+		</div>
+		<div class="stat-card">
+			<div class="stat-icon">👥</div>
+			<div class="stat-value" id="total-customers">0</div>
+			<div class="stat-label">Total Customers</div>
+		</div>
+		<div class="stat-card">
+			<div class="stat-icon">🏢</div>
+			<div class="stat-value" id="total-outlets">0</div>
+			<div class="stat-label">Active Outlets</div>
+		</div>
+	</div>
+
+	<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+		<div class="section-card">
+			<h2>Quick Actions</h2>
+			<div class="quick-actions">
+				<button class="action-btn" onclick="frappe.set_route('Form', 'Booking', 'new')">+ New Booking</button>
+				<button class="action-btn" onclick="frappe.set_route('Form', 'Customer', 'new')">+ New Customer</button>
+				<button class="action-btn" onclick="frappe.set_route('Form', 'Outlet', 'new')">+ New Outlet</button>
+				<button class="action-btn" onclick="frappe.set_route('List', 'Booking')">View Bookings</button>
+				<button class="action-btn" onclick="frappe.set_route('List', 'Customer')">View Customers</button>
+				<button class="action-btn" onclick="frappe.set_route('List', 'Outlet')">View Outlets</button>
+			</div>
+		</div>
+
+		<div class="section-card">
+			<h2>Recent Activity</h2>
+			<ul class="recent-activity" id="recent-activity">
+				<li class="activity-item">
+					<span>Loading...</span>
+				</li>
+			</ul>
+		</div>
+	</div>
+
+	<script>
+		// Load dashboard data
+		if (typeof frappe !== 'undefined') {
+			frappe.call({
+				method: 'hospitality_suite.api.get_hospitality_stats',
+				callback: function(r) {
+					if (r.message) {
+						document.getElementById('total-bookings').textContent = r.message.total_bookings || 0;
+						document.getElementById('total-revenue').textContent = '$' + (r.message.total_revenue || 0).toLocaleString();
+						document.getElementById('total-customers').textContent = r.message.total_customers || 0;
+						document.getElementById('total-outlets').textContent = r.message.total_outlets || 0;
+					}
+				}
+			});
+		} else {
+			// Demo data if not in ERPNext
+			document.getElementById('total-bookings').textContent = '247';
+			document.getElementById('total-revenue').textContent = '$45,230';
+			document.getElementById('total-customers').textContent = '1,234';
+			document.getElementById('total-outlets').textContent = '35';
+		}
+	</script>
+</body>
+</html>
+

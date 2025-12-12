@@ -1,0 +1,18 @@
+
+
+this android project abi is armeabi-v7a
+   Scriting Backend          Mono
+   API Compatibility Level   .Net4x
+
+this android project abi is armeabi-v7a arm64v8
+   Scriting Backend          IL2CPP
+   API Compatibility Level   .Net Standard 2.0
+
+[20240712]
+1. Add ADC Test
+2. Update new libgpio.so
+
+[20240520]
+1. First release
+
+

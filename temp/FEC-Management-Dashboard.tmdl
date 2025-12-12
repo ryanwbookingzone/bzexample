@@ -1,0 +1,220 @@
+/// FEC Management Dashboard - Auto-Generated
+/// Generated: 2025-11-28T01:36:57.644Z
+/// Dataset: a2bc7733-838a-42a5-982d-817a994b3038
+
+report "FEC Management Dashboard"
+  datasetReference = "a2bc7733-838a-42a5-982d-817a994b3038"
+
+page "ExecutiveOverview"
+  displayName = "Executive Overview"
+  width = 1280
+  height = 720
+
+  visual "card_0"
+    type = card
+    title = "Total Revenue"
+    position
+      x = 0
+      y = 0
+      width = 280
+      height = 150
+    dataRoles
+      values
+        - measure: SUM(bookingitems[total_amount])
+
+  visual "card_1"
+    type = card
+    title = "Total Bookings"
+    position
+      x = 300
+      y = 0
+      width = 280
+      height = 150
+    dataRoles
+      values
+        - measure: DISTINCTCOUNT(bookingitems[id])
+
+  visual "card_2"
+    type = card
+    title = "Average Booking Value"
+    position
+      x = 600
+      y = 0
+      width = 280
+      height = 150
+    dataRoles
+      values
+        - measure: AVERAGE(bookingitems[total_amount])
+
+  visual "lineChart_3"
+    type = lineChart
+    title = "Revenue Trend"
+    position
+      x = 0
+      y = 170
+      width = 600
+      height = 350
+
+  visual "barChart_4"
+    type = barChart
+    title = "Revenue by Location"
+    position
+      x = 620
+      y = 170
+      width = 560
+      height = 350
+
+
+page "BookingAnalytics"
+  displayName = "Booking Analytics"
+  width = 1280
+  height = 720
+
+  visual "columnChart_0"
+    type = columnChart
+    title = "Bookings by Day of Week"
+    position
+      x = 0
+      y = 0
+      width = 580
+      height = 340
+
+  visual "lineChart_1"
+    type = lineChart
+    title = "Bookings by Hour"
+    position
+      x = 600
+      y = 0
+      width = 580
+      height = 340
+
+  visual "donutChart_2"
+    type = donutChart
+    title = "Booking Status"
+    position
+      x = 0
+      y = 360
+      width = 390
+      height = 340
+
+  visual "funnelChart_3"
+    type = funnelChart
+    title = "Booking Source"
+    position
+      x = 410
+      y = 360
+      width = 380
+      height = 340
+
+  visual "areaChart_4"
+    type = areaChart
+    title = "Monthly Booking Trend"
+    position
+      x = 810
+      y = 360
+      width = 370
+      height = 340
+
+
+page "CustomerInsights"
+  displayName = "Customer Insights"
+  width = 1280
+  height = 720
+
+  visual "donutChart_0"
+    type = donutChart
+    title = "New vs Returning Customers"
+    position
+      x = 0
+      y = 0
+      width = 390
+      height = 350
+
+  visual "scatterChart_1"
+    type = scatterChart
+    title = "Customer Lifetime Value"
+    position
+      x = 410
+      y = 0
+      width = 770
+      height = 350
+
+  visual "table_2"
+    type = table
+    title = "Top 20 Customers"
+    position
+      x = 0
+      y = 370
+      width = 790
+      height = 350
+
+  visual "columnChart_3"
+    type = columnChart
+    title = "Party Size Distribution"
+    position
+      x = 810
+      y = 370
+      width = 370
+      height = 350
+
+
+page "ActivityPerformance"
+  displayName = "Activity Performance"
+  width = 1280
+  height = 720
+
+  visual "gauge_0"
+    type = gauge
+    title = "Bowling Utilization"
+    position
+      x = 0
+      y = 0
+      width = 290
+      height = 200
+
+  visual "gauge_1"
+    type = gauge
+    title = "Arcade Utilization"
+    position
+      x = 300
+      y = 0
+      width = 290
+      height = 200
+
+  visual "gauge_2"
+    type = gauge
+    title = "Laser Tag Utilization"
+    position
+      x = 600
+      y = 0
+      width = 290
+      height = 200
+
+  visual "gauge_3"
+    type = gauge
+    title = "Mini Golf Utilization"
+    position
+      x = 900
+      y = 0
+      width = 280
+      height = 200
+
+  visual "treemap_4"
+    type = treemap
+    title = "Revenue by Activity Category"
+    position
+      x = 0
+      y = 220
+      width = 590
+      height = 480
+
+  visual "matrix_5"
+    type = matrix
+    title = "Activity Booking Frequency"
+    position
+      x = 610
+      y = 220
+      width = 570
+      height = 480
+
+

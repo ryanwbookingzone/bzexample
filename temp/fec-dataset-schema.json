@@ -1,0 +1,145 @@
+{
+  "tables": [
+    {
+      "name": "Transactions",
+      "columns": [
+        {
+          "name": "TransactionID",
+          "dataType": "Int64",
+          "isKey": true
+        },
+        {
+          "name": "Date",
+          "dataType": "DateTime"
+        },
+        {
+          "name": "Amount",
+          "dataType": "Decimal"
+        },
+        {
+          "name": "CustomerID",
+          "dataType": "Int64"
+        },
+        {
+          "name": "ActivityType",
+          "dataType": "String"
+        },
+        {
+          "name": "LocationID",
+          "dataType": "Int64"
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "columns": [
+        {
+          "name": "CustomerID",
+          "dataType": "Int64",
+          "isKey": true
+        },
+        {
+          "name": "Name",
+          "dataType": "String"
+        },
+        {
+          "name": "Email",
+          "dataType": "String"
+        },
+        {
+          "name": "JoinDate",
+          "dataType": "DateTime"
+        },
+        {
+          "name": "BirthdayMonth",
+          "dataType": "Int64"
+        }
+      ]
+    },
+    {
+      "name": "Activities",
+      "columns": [
+        {
+          "name": "ActivityID",
+          "dataType": "Int64",
+          "isKey": true
+        },
+        {
+          "name": "ActivityName",
+          "dataType": "String"
+        },
+        {
+          "name": "Category",
+          "dataType": "String"
+        },
+        {
+          "name": "PricePerUnit",
+          "dataType": "Decimal"
+        },
+        {
+          "name": "SquareFootage",
+          "dataType": "Int64"
+        }
+      ]
+    },
+    {
+      "name": "Labor",
+      "columns": [
+        {
+          "name": "LaborID",
+          "dataType": "Int64",
+          "isKey": true
+        },
+        {
+          "name": "Date",
+          "dataType": "DateTime"
+        },
+        {
+          "name": "EmployeeID",
+          "dataType": "Int64"
+        },
+        {
+          "name": "HoursWorked",
+          "dataType": "Decimal"
+        },
+        {
+          "name": "HourlyCost",
+          "dataType": "Decimal"
+        }
+      ]
+    },
+    {
+      "name": "Calendar",
+      "columns": [
+        {
+          "name": "Date",
+          "dataType": "DateTime",
+          "isKey": true
+        },
+        {
+          "name": "DayOfWeek",
+          "dataType": "String"
+        },
+        {
+          "name": "Month",
+          "dataType": "String"
+        },
+        {
+          "name": "Quarter",
+          "dataType": "String"
+        },
+        {
+          "name": "Year",
+          "dataType": "Int64"
+        }
+      ]
+    }
+  ],
+  "measures": [
+    {
+      "name": "Total Revenue",
+      "table": "Transactions",
+      "expression": "SUM(Transactions[Amount])"
+    }
+  ]
+}

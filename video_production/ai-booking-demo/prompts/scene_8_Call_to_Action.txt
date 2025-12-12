@@ -1,0 +1,23 @@
+SCENE 8: Call to Action
+Duration: 10 seconds
+
+VEO 3 PROMPT:
+================================================================================
+Professional software interface demonstration:
+
+Show "Try AI Booking Now" button with BookingZone logo
+
+Style: Modern UI, clean design, smooth cursor movements
+Color scheme: Purple and blue gradients (BookingZone brand)
+Quality: 1080p, crystal clear text
+Camera: Static with slight zoom out
+Lighting: Bright, professional
+Mood: Engaging, helpful, modern
+
+Text on screen: "Start booking smarter with AI today"
+
+Show: BookingZone software interface with clear UI elements, realistic mouse cursor, smooth animations
+================================================================================
+
+NARRATION:
+"Start booking smarter with AI today"

@@ -1,0 +1,149 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-01-27 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "original_title",
+  "release_date",
+  "duration_minutes",
+  "rating",
+  "genre",
+  "description",
+  "section_break_1",
+  "director",
+  "cast",
+  "production_company",
+  "section_break_2",
+  "poster_image",
+  "trailer_url",
+  "section_break_3",
+  "ticket_price",
+  "status"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "original_title",
+   "fieldtype": "Data",
+   "label": "Original Title"
+  },
+  {
+   "fieldname": "release_date",
+   "fieldtype": "Date",
+   "label": "Release Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "duration_minutes",
+   "fieldtype": "Int",
+   "label": "Duration (minutes)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rating",
+   "fieldtype": "Select",
+   "label": "Rating",
+   "options": "G\nPG\nPG-13\nR\nNC-17",
+   "reqd": 1
+  },
+  {
+   "fieldname": "genre",
+   "fieldtype": "Multi Select",
+   "label": "Genre",
+   "options": "Action\nAdventure\nAnimation\nComedy\nCrime\nDrama\nFantasy\nHorror\nMystery\nRomance\nSci-Fi\nThriller\nWestern"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description"
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Cast & Crew"
+  },
+  {
+   "fieldname": "director",
+   "fieldtype": "Data",
+   "label": "Director"
+  },
+  {
+   "fieldname": "cast",
+   "fieldtype": "Small Text",
+   "label": "Cast"
+  },
+  {
+   "fieldname": "production_company",
+   "fieldtype": "Data",
+   "label": "Production Company"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Media"
+  },
+  {
+   "fieldname": "poster_image",
+   "fieldtype": "Attach Image",
+   "label": "Poster Image"
+  },
+  {
+   "fieldname": "trailer_url",
+   "fieldtype": "Data",
+   "label": "Trailer URL"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Pricing"
+  },
+  {
+   "fieldname": "ticket_price",
+   "fieldtype": "Currency",
+   "label": "Ticket Price",
+   "default": 15.00
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Coming Soon\nNow Showing\nEnded",
+   "default": "Coming Soon"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-01-27 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "CinemaPro",
+ "name": "Movie",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
+

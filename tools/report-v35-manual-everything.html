@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>v35 - Manual Everything</title>
+    <script>
+        // Storage Polyfill
+        (function() {
+            function getMemoryStorage() {
+                return {
+                    _data: {},
+                    setItem: function(k,v) { this._data[k] = String(v); },
+                    getItem: function(k) { return this._data.hasOwnProperty(k) ? this._data[k] : null; },
+                    removeItem: function(k) { delete this._data[k]; },
+                    clear: function() { this._data = {}; },
+                    key: function(i) { return Object.keys(this._data)[i] || null; },
+                    get length() { return Object.keys(this._data).length; }
+                };
+            }
+            try {
+                window.localStorage.setItem('test', 'test');
+                window.localStorage.removeItem('test');
+            } catch(e) {
+                window.localStorage = getMemoryStorage();
+                window.sessionStorage = getMemoryStorage();
+            }
+        })();
+    </script>
+    
+    <!-- Load ONLY Power BI Client from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/powerbi-client@2.23.1/dist/powerbi.min.js"></script>
+    
+    <script>
+        // MANUALLY INJECT COMPLETE powerbi.models object
+        if (window.powerbi && !window.powerbi.models) {
+            console.log('[v35] 🔧 Manually injecting powerbi.models...');
+            window.powerbi.models = window.powerbi.models || {};
+            
+            // Core enums
+            window.powerbi.models.Permissions = { Read: 0, ReadWrite: 1, Copy: 2, Create: 4, All: 7 };
+            window.powerbi.models.ViewMode = { View: 0, Edit: 1 };
+            window.powerbi.models.TokenType = { Aad: 0, Embed: 1 };
+            window.powerbi.models.ExportDataType = { Summarized: 0, Underlying: 1 };
+            window.powerbi.models.BookmarksPlayMode = { Off: 0, Presentation: 1 };
+            window.powerbi.models.ContrastMode = { None: 0, HighContrast1: 1, HighContrast2: 2, HighContrastBlack: 3, HighContrastWhite: 4 };
+            window.powerbi.models.LayoutType = { Master: 0, Custom: 1, MobilePortrait: 2, MobileLandscape: 3 };
+            window.powerbi.models.PageSizeType = { Widescreen: 0, Standard: 1, Cortana: 2, Letter: 3, Custom: 4 };
+            window.powerbi.models.DisplayOption = { FitToPage: 0, FitToWidth: 1, ActualSize: 2 };
+            window.powerbi.models.BackgroundTransparency = { Opaque: 0, Transparent: 1 };
+            window.powerbi.models.MenuLocation = { Bottom: 0, Top: 1 };
+            window.powerbi.models.QnaMode = { Interactive: 0, ResultOnly: 1 };
+            window.powerbi.models.HyperlinkClickBehavior = { Navigate: 0, NavigateAndRaiseEvent: 1, RaiseEvent: 2 };
+            window.powerbi.models.CommandDisplayOption = { Enabled: 0, Hidden: 1 };
+            window.powerbi.models.VisualContainerDisplayMode = { Visible: 0, Hidden: 1 };
+            
+            // Special GUIDs
+            window.powerbi.models.EmptyReportId = '00000000-0000-0000-0000-000000000000';
+            window.powerbi.models.AllPages = '*';
+            
+            console.log('[v35] ✅ powerbi.models injected successfully!');
+        }
+    </script>
+    
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 20px; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        h1 { 
+            margin-top: 0; 
+            font-size: 2em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        #info { 
+            background: rgba(0,0,0,0.2); 
+            padding: 15px; 
+            border-radius: 8px; 
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+        #reportContainer { 
+            height: 800px; 
+            border: 3px solid rgba(255,255,255,0.3); 
+            border-radius: 12px; 
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            background: white;
+        }
+        #console { 
+            background: #1e1e1e; 
+            color: #00ff00; 
+            padding: 15px; 
+            border-radius: 8px; 
+            margin-top: 20px; 
+            font-family: 'Courier New', monospace; 
+            max-height: 400px; 
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .log { margin: 5px 0; }
+        .success { color: #00ff00; }
+        .error { color: #ff4444; }
+        .warning { color: #ffaa00; }
+        .info { color: #00aaff; }
+    </style>
+</head>
+<body>
+    <h1>🔍 v35: Manual Everything</h1>
+    <div id="info">
+        <p>This version manually injects powerbi.models and tests what authoring APIs are available.</p>
+    </div>
+    
+    <div id="reportContainer"></div>
+    <div id="console"></div>
+
+    <script>
+        const consoleDiv = document.getElementById('console');
+        
+        function log(msg, type = 'info') {
+            console.log(`[v35] ${msg}`);
+            const entry = document.createElement('div');
+            entry.className = `log ${type}`;
+            entry.textContent = `[v35] ${type === 'success' ? '✅' : type === 'error' ? '❌' : type === 'warning' ? '⚠️' : 'ℹ️'} ${msg}`;
+            consoleDiv.appendChild(entry);
+            consoleDiv.scrollTop = consoleDiv.scrollHeight;
+        }
+
+        // Parse URL parameters
+        const params = new URLSearchParams(window.location.search);
+        const token = params.get('token');
+        const datasetId = params.get('datasetId');
+        const workspaceId = params.get('workspaceId');
+        const tokenType = params.get('tokenType') || '0';
+
+        log('Starting v35 (Manual Everything)...');
+        log(`Token: ${token ? token.substring(0, 20) + '...' : 'MISSING'}`);
+        log(`Dataset: ${datasetId || 'MISSING'}`);
+        log(`Workspace: ${workspaceId || 'MISSING'}`);
+
+        if (!token || !datasetId || !workspaceId) {
+            log('Missing required parameters!', 'error');
+        } else {
+            // Verify powerbi loaded
+            if (typeof powerbi !== 'undefined') {
+                log('Power BI Client loaded.', 'success');
+            } else {
+                log('Power BI Client NOT loaded!', 'error');
+            }
+
+            // Verify models exist
+            if (window.powerbi && window.powerbi.models) {
+                log('powerbi.models exists: true', 'success');
+                log(`Permissions.All = ${window.powerbi.models.Permissions.All}`, 'info');
+                log(`ViewMode.Edit = ${window.powerbi.models.ViewMode.Edit}`, 'info');
+                log(`EmptyReportId = ${window.powerbi.models.EmptyReportId}`, 'info');
+            } else {
+                log('powerbi.models exists: false', 'error');
+            }
+
+            // Build embed config WITHOUT using models (hardcoded values)
+            const embedUrl = `https://app.powerbi.com/reportEmbed?reportId=00000000-0000-0000-0000-000000000000&groupId=${workspaceId}`;
+            
+            const config = {
+                type: 'report',
+                tokenType: 0, // Aad = 0
+                accessToken: token,
+                embedUrl: embedUrl,
+                datasetId: datasetId,
+                permissions: 7, // All = 7
+                viewMode: 1, // Edit = 1
+                settings: {
+                    filterPaneEnabled: true,
+                    navContentPaneEnabled: true,
+                    layoutType: 0, // Master = 0
+                    background: 1 // Transparent = 1
+                }
+            };
+
+            log('Embedding report with config:', 'info');
+            log(JSON.stringify(config, null, 2), 'info');
+
+            try {
+                const reportContainer = document.getElementById('reportContainer');
+                const report = powerbi.embed(reportContainer, config);
+
+                log('Embed called successfully!', 'success');
+
+                // Handle events
+                report.on('loaded', () => {
+                    log('✅ Report loaded successfully!', 'success');
+                    
+                    // INSPECT WHAT'S AVAILABLE
+                    log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'info');
+                    log('🔍 INSPECTING REPORT OBJECT:', 'info');
+                    log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'info');
+                    
+                    // Check for common authoring methods
+                    const methodsToCheck = [
+                        'getPages',
+                        'createPage',
+                        'deletePage',
+                        'renamePage',
+                        'setPage',
+                        'getActivePage',
+                        'getVisuals',
+                        'createVisual',
+                        'deleteVisual',
+                        'getBookmarks',
+                        'createBookmark',
+                        'applyBookmark',
+                        'save',
+                        'saveAs',
+                        'print',
+                        'reload',
+                        'refresh',
+                        'updateSettings',
+                        'fullscreen',
+                        'exitFullscreen',
+                        'getFilters',
+                        'setFilters',
+                        'removeFilters',
+                        'getSlicers',
+                        'setSlicerState'
+                    ];
+
+                    log('Checking for authoring methods:', 'info');
+                    methodsToCheck.forEach(method => {
+                        const exists = typeof report[method] === 'function';
+                        log(`  ${method}: ${exists ? '✅ EXISTS' : '❌ NOT FOUND'}`, exists ? 'success' : 'warning');
+                    });
+
+                    // List ALL properties and methods
+                    log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'info');
+                    log('📋 ALL PROPERTIES & METHODS:', 'info');
+                    const allProps = [];
+                    for (let prop in report) {
+                        allProps.push(`${prop}: ${typeof report[prop]}`);
+                    }
+                    allProps.forEach(prop => log(`  ${prop}`, 'info'));
+
+                    // Check prototype chain
+                    log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'info');
+                    log('🧬 PROTOTYPE CHAIN:', 'info');
+                    let proto = Object.getPrototypeOf(report);
+                    let level = 0;
+                    while (proto && level < 5) {
+                        log(`Level ${level}: ${proto.constructor ? proto.constructor.name : 'Unknown'}`, 'info');
+                        const protoProps = Object.getOwnPropertyNames(proto);
+                        log(`  Properties (${protoProps.length}): ${protoProps.join(', ')}`, 'info');
+                        proto = Object.getPrototypeOf(proto);
+                        level++;
+                    }
+
+                    // Try to access pages using different methods
+                    log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'info');
+                    log('🎯 TESTING ALTERNATIVE ACCESS PATTERNS:', 'info');
+                    
+                    // Method 1: Direct property
+                    if (report.pages) {
+                        log('  report.pages: EXISTS', 'success');
+                        log(`    Type: ${typeof report.pages}`, 'info');
+                    } else {
+                        log('  report.pages: NOT FOUND', 'warning');
+                    }
+
+                    // Method 2: Via config
+                    if (report.config && report.config.pages) {
+                        log('  report.config.pages: EXISTS', 'success');
+                    } else {
+                        log('  report.config.pages: NOT FOUND', 'warning');
+                    }
+
+                    // Method 3: Via iframe
+                    const iframe = reportContainer.querySelector('iframe');
+                    if (iframe) {
+                        log('  iframe: FOUND', 'success');
+                        log(`    src: ${iframe.src.substring(0, 100)}...`, 'info');
+                    } else {
+                        log('  iframe: NOT FOUND', 'warning');
+                    }
+
+                    log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'info');
+                    log('🎬 INSPECTION COMPLETE', 'success');
+                });
+
+                report.on('error', (event) => {
+                    const error = event.detail;
+                    log(`❌ Report Error: ${JSON.stringify(error)}`, 'error');
+                });
+
+            } catch (err) {
+                log(`❌ Embed failed: ${err.message}`, 'error');
+                log(`Stack: ${err.stack}`, 'error');
+            }
+        }
+    </script>
+</body>
+</html>
+

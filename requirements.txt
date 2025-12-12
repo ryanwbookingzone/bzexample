@@ -1,0 +1,22 @@
+# Enhanced DashBot Dependencies
+# AI-Controlled Power BI Dashboard Creation
+# Created: November 26, 2025
+
+# AI Vision APIs
+anthropic>=0.40.0          # Claude Sonnet 4.5 & Opus 4.5
+google-generativeai>=0.8.0 # Gemini 3 Pro (FREE!)
+openai>=1.54.0             # For Grok Vision Beta (OpenAI-compatible API)
+
+# Computer Vision & UI Automation
+pillow>=10.4.0             # Image capture and processing
+pyautogui>=0.9.54          # UI automation for Power BI Desktop
+pygetwindow>=0.0.9         # Window management
+
+# Power BI Integration
+# Note: Power BI MCP is already installed via npm
+
+# Optional: Advanced Features
+# python-dotenv>=1.0.0     # For .env file support (if not using config/api_keys.py)
+# opencv-python>=4.10.0    # Advanced image processing (optional)
+# numpy>=2.1.0             # Array operations (optional)
+

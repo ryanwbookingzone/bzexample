@@ -1,0 +1,74 @@
+{
+  "name": "Entertainment Venue Dashboard",
+  "id": "entertainment-venue-dashboard",
+  "description": "Comprehensive entertainment venue booking analytics",
+  "compatibilityMode": 1550,
+  "defaultPage": "ReportSection1",
+  "config": {
+    "version": "5.52",
+    "themeCollection": {
+      "baseTheme": {
+        "name": "CY24SU05",
+        "version": "5.52",
+        "type": 2
+      },
+      "customTheme": {
+        "name": "Operational Dashboard Theme",
+        "dataColors": [
+          "#107C10",
+          "#0078D4",
+          "#FFB900",
+          "#E74856",
+          "#00B7C3",
+          "#8764B8",
+          "#FF8C00",
+          "#00CC6A",
+          "#E3008C",
+          "#00B294"
+        ],
+        "background": "#FAF9F8",
+        "foreground": "#000000",
+        "tableAccent": "#107C10",
+        "good": "#107C10",
+        "neutral": "#FFB900",
+        "bad": "#D13438"
+      }
+    }
+  },
+  "layouts": [
+    {
+      "id": 0,
+      "displayName": "Desktop",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": 1,
+      "displayName": "Mobile",
+      "width": 375,
+      "height": 667
+    }
+  ],
+  "sections": [
+    {
+      "name": "ReportSection1",
+      "displayName": "Overview",
+      "ordinal": 0,
+      "visualContainers": []
+    },
+    {
+      "name": "ReportSection2",
+      "displayName": "Revenue Analysis",
+      "ordinal": 1,
+      "visualContainers": []
+    },
+    {
+      "name": "ReportSection3",
+      "displayName": "Venue Performance",
+      "ordinal": 2,
+      "visualContainers": []
+    }
+  ],
+  "resourcePackages": []
+}
+

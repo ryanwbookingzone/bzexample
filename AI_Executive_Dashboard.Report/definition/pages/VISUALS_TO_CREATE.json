@@ -1,0 +1,67 @@
+[
+  {
+    "type": "card",
+    "name": "Total Revenue",
+    "x": 10,
+    "y": 10,
+    "width": 230,
+    "height": 150,
+    "field": "[Total Revenue]",
+    "format": "$#,##0",
+    "fontSize": 48
+  },
+  {
+    "type": "card",
+    "name": "Total Orders",
+    "x": 260,
+    "y": 10,
+    "width": 230,
+    "height": 150,
+    "field": "[Total Orders]",
+    "format": "#,##0",
+    "fontSize": 48
+  },
+  {
+    "type": "card",
+    "name": "Total Customers",
+    "x": 510,
+    "y": 10,
+    "width": 230,
+    "height": 150,
+    "field": "[Customer Count]",
+    "format": "#,##0",
+    "fontSize": 48
+  },
+  {
+    "type": "card",
+    "name": "Avg Order Value",
+    "x": 760,
+    "y": 10,
+    "width": 230,
+    "height": 150,
+    "field": "[Avg Order Value]",
+    "format": "$#,##0",
+    "fontSize": 48
+  },
+  {
+    "type": "lineChart",
+    "name": "Revenue Trend",
+    "x": 10,
+    "y": 180,
+    "width": 480,
+    "height": 300,
+    "xAxis": "Date",
+    "yAxis": "[Total Revenue]",
+    "legend": "Category"
+  },
+  {
+    "type": "barChart",
+    "name": "Revenue by Category",
+    "x": 510,
+    "y": 180,
+    "width": 480,
+    "height": 300,
+    "xAxis": "Category",
+    "yAxis": "[Total Revenue]"
+  }
+]
