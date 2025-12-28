@@ -39,36 +39,42 @@ const coreModules = [
     title: "Finance",
     description: "Accounting, GL, AP/AR, and financial reporting",
     iconColor: "text-emerald-600",
+    href: "/modules/finance",
   },
   {
     icon: Users,
     title: "HR",
     description: "People operations, payroll, and attendance",
     iconColor: "text-blue-600",
+    href: "/modules/hr",
   },
   {
     icon: Package,
     title: "Inventory",
     description: "Stock management and warehouse operations",
     iconColor: "text-amber-600",
+    href: "/modules/inventory",
   },
   {
     icon: CheckCircle,
     title: "Projects",
     description: "Task management and time tracking",
     iconColor: "text-violet-600",
+    href: "/modules/projects",
   },
   {
     icon: Building2,
     title: "Assets",
     description: "Fixed asset tracking and depreciation",
     iconColor: "text-slate-600",
+    href: "/modules/assets",
   },
   {
     icon: CreditCard,
     title: "Commerce",
     description: "E-commerce engine powered by Saleor",
     iconColor: "text-pink-600",
+    href: "/modules/commerce",
   },
 ];
 
@@ -79,36 +85,42 @@ const industryModules = [
     title: "Cinema",
     description: "Movie theater operations and ticketing",
     iconColor: "text-red-600",
+    href: "/industry/cinema",
   },
   {
     icon: Gamepad2,
     title: "Entertainment",
     description: "Arcade, bowling, laser tag, VR",
     iconColor: "text-cyan-600",
+    href: "/industry/entertainment",
   },
   {
     icon: Hotel,
     title: "Hospitality",
     description: "Hotel reservations and guest management",
     iconColor: "text-indigo-600",
+    href: "/industry/hospitality",
   },
   {
     icon: UtensilsCrossed,
     title: "Food & Beverage",
     description: "Restaurant POS and kitchen display",
     iconColor: "text-orange-600",
+    href: "/industry/fnb",
   },
   {
     icon: Ticket,
     title: "ScooterBug",
     description: "Equipment rental operations",
     iconColor: "text-green-600",
+    href: "/industry/scooterbug",
   },
   {
     icon: Target,
     title: "Membership",
     description: "Loyalty programs and rewards",
     iconColor: "text-yellow-600",
+    href: "/industry/membership",
   },
 ];
 
@@ -119,48 +131,56 @@ const integratedTools = [
     title: "CRM",
     description: "Sales pipeline and customer management",
     iconColor: "text-primary",
+    href: "/tools/crm",
   },
   {
     icon: Calendar,
     title: "Schedule",
     description: "Booking calendar powered by Cal.com",
     iconColor: "text-primary",
+    href: "/tools/schedule",
   },
   {
     icon: Brain,
     title: "AI Engine",
     description: "CrewAI, LangGraph, AutoGPT",
     iconColor: "text-primary",
+    href: "/tools/ai",
   },
   {
     icon: BarChart3,
     title: "Analytics",
     description: "Business intelligence with PostHog",
     iconColor: "text-primary",
+    href: "/tools/analytics",
   },
   {
     icon: FileText,
     title: "Docs",
     description: "Collaborative document editing",
     iconColor: "text-primary",
+    href: "/tools/docs",
   },
   {
     icon: FileSpreadsheet,
     title: "Sheets",
     description: "Spreadsheets and data tables",
     iconColor: "text-primary",
+    href: "/tools/sheets",
   },
   {
     icon: BookOpen,
     title: "Wiki",
     description: "Knowledge base with Outline",
     iconColor: "text-primary",
+    href: "/tools/wiki",
   },
   {
     icon: Headphones,
     title: "Support",
     description: "Helpdesk ticketing system",
     iconColor: "text-primary",
+    href: "/tools/support",
   },
 ];
 
@@ -355,7 +375,7 @@ export default function Home() {
             <SectionHeader
               label="Quick Access"
               title="Jump Right In"
-              description="Frequently used applications at your fingertips."
+              description="Frequently used tools at your fingertips."
             />
             <motion.div
               initial="hidden"
@@ -368,27 +388,11 @@ export default function Home() {
                 <motion.button
                   key={item.title}
                   variants={fadeInUp}
-                  className="group relative overflow-hidden rounded-xl bg-card border border-border p-6 text-left transition-all duration-300 hover:shadow-lg hover:border-primary/20"
-                  onClick={() => {
-                    import("sonner").then(({ toast }) => {
-                      toast("Feature coming soon", {
-                        description: `${item.title} will be available in the next release.`,
-                      });
-                    });
-                  }}
+                  className={`${item.color} p-6 rounded-xl text-white text-left hover:scale-105 transition-transform duration-200 shadow-lg`}
                 >
-                  <div
-                    className={`inline-flex h-12 w-12 items-center justify-center rounded-xl ${item.color} text-white mb-4`}
-                  >
-                    <item.icon className="h-6 w-6" />
-                  </div>
-                  <h3 className="font-semibold text-foreground mb-1 group-hover:text-primary transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground">
-                    {item.description}
-                  </p>
-                  <ArrowRight className="absolute bottom-6 right-6 h-5 w-5 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <item.icon className="h-8 w-8 mb-4" />
+                  <h3 className="font-semibold text-lg">{item.title}</h3>
+                  <p className="text-sm text-white/80 mt-1">{item.description}</p>
                 </motion.button>
               ))}
             </motion.div>
@@ -396,101 +400,71 @@ export default function Home() {
         </section>
 
         {/* AI Assistant Section */}
-        <section
-          id="ai"
-          className="py-16 md:py-24 bg-gradient-to-b from-indigo-50 to-white dark:from-indigo-950/20 dark:to-background"
-        >
+        <section id="ai" className="py-16 md:py-24 bg-gradient-to-br from-primary/5 via-violet-500/5 to-indigo-500/5">
           <div className="container">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
+                transition={{ duration: 0.6 }}
               >
-                <span className="section-label">AI-Powered Intelligence</span>
-                <h2 className="text-foreground mb-6">
-                  Your Business,
-                  <br />
-                  <span className="text-primary">Supercharged with AI</span>
+                <span className="section-label">AI-Powered</span>
+                <h2 className="text-foreground mb-4">
+                  Your Intelligent Assistant
                 </h2>
-                <p className="text-lg text-muted-foreground mb-8">
-                  CrewAI, LangGraph, and AutoGPT working together to automate
-                  your workflows, provide intelligent insights, and handle
-                  complex tasks autonomously.
+                <p className="text-lg text-muted-foreground mb-6">
+                  Ask questions, generate reports, and automate workflows with
+                  natural language. Powered by CrewAI, LangGraph, and AutoGPT.
                 </p>
-
-                <div className="space-y-4">
+                <ul className="space-y-3 mb-8">
                   {[
-                    {
-                      icon: Zap,
-                      title: "Smart Automation",
-                      desc: "AI agents that complete complex tasks autonomously",
-                    },
-                    {
-                      icon: Sparkles,
-                      title: "Intelligent Chat",
-                      desc: "Conversational AI that understands your business context",
-                    },
-                    {
-                      icon: TrendingUp,
-                      title: "Predictive Insights",
-                      desc: "AI-powered forecasting and strategic recommendations",
-                    },
-                  ].map((feature) => (
-                    <div key={feature.title} className="flex items-start gap-4">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                        <feature.icon className="h-5 w-5" />
-                      </div>
-                      <div>
-                        <h4 className="font-semibold text-foreground">
-                          {feature.title}
-                        </h4>
-                        <p className="text-sm text-muted-foreground">
-                          {feature.desc}
-                        </p>
-                      </div>
-                    </div>
+                    "Natural language queries across all modules",
+                    "Automated report generation and analysis",
+                    "Intelligent workflow suggestions",
+                    "24/7 AI-powered support assistant",
+                  ].map((feature, index) => (
+                    <li key={index} className="flex items-center gap-3">
+                      <Sparkles className="h-5 w-5 text-primary" />
+                      <span className="text-muted-foreground">{feature}</span>
+                    </li>
                   ))}
-                </div>
-
-                <Button size="lg" className="mt-8">
+                </ul>
+                <Button size="lg">
                   Try AI Assistant
-                  <Sparkles className="ml-2 h-4 w-4" />
+                  <Zap className="ml-2 h-4 w-4" />
                 </Button>
               </motion.div>
-
               <motion.div
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.2 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
                 className="relative"
               >
                 <img
                   src="/images/ai-assistant.png"
-                  alt="AI Assistant Visualization"
-                  className="w-full h-auto rounded-xl"
+                  alt="AI Assistant Interface"
+                  className="w-full h-auto rounded-xl shadow-lg"
                 />
               </motion.div>
             </div>
           </div>
         </section>
 
-        {/* Activity Section */}
+        {/* Dashboard Preview Section */}
         <section className="py-16 md:py-24">
           <div className="container">
             <SectionHeader
-              label="Live Dashboard"
-              title="What's Happening"
-              description="Real-time activity and key metrics from across your operations."
+              label="Dashboard"
+              title="Everything at a Glance"
+              description="Real-time metrics and insights from across your entire operation."
             />
-
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.6 }}
               className="max-w-5xl mx-auto"
             >
               <img
@@ -503,34 +477,29 @@ export default function Home() {
         </section>
 
         {/* CTA Section */}
-        <section id="support" className="py-16 md:py-24 bg-primary text-primary-foreground">
+        <section id="support" className="py-16 md:py-24 bg-primary">
           <div className="container text-center">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
               className="max-w-2xl mx-auto"
             >
-              <h2 className="text-primary-foreground mb-4">
+              <h2 className="text-white mb-4">
                 Ready to Transform Your Operations?
               </h2>
-              <p className="text-lg text-primary-foreground/80 mb-8">
-                Join thousands of businesses using BookingZone SuperERP to
-                streamline their operations and grow faster.
+              <p className="text-lg text-white/80 mb-8">
+                Join BookingZone and experience the power of a unified platform
+                that grows with your business.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <Button
-                  size="lg"
-                  variant="secondary"
-                  className="w-full sm:w-auto"
-                >
+                <Button size="lg" variant="secondary">
                   Get Started Free
                 </Button>
                 <Button
                   size="lg"
                   variant="outline"
-                  className="w-full sm:w-auto border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10"
+                  className="border-white/30 text-white hover:bg-white/10"
                 >
                   Contact Sales
                 </Button>
