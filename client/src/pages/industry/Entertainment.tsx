@@ -17,6 +17,7 @@ export default function Entertainment() {
       description="Manage your entire entertainment center from arcade machines to bowling lanes, laser tag arenas to VR stations. One unified platform for all your attractions."
       heroImage="/images/industry/entertainment_hero.png"
       heroImageAlt="Entertainment Module Dashboard"
+      heroVideo="/videos/industry/entertainment_demo.mp4"
       featuresImage="/images/modules/entertainment_features_generated.webp"
       features={[
         {

@@ -17,6 +17,7 @@ export default function Membership() {
       description="Build lasting customer relationships with a powerful membership and loyalty platform. Create tiered programs, track points, and reward your best customers."
       heroImage="/images/industry/membership_hero.png"
       heroImageAlt="Membership Module Dashboard"
+      heroVideo="/videos/industry/membership_demo.mp4"
       features={[
         {
           icon: Layers,

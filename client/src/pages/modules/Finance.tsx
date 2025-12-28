@@ -17,6 +17,7 @@ export default function Finance() {
       description="Manage your entire financial operations from a single platform. From general ledger to accounts payable and receivable, get real-time visibility into your financial health with powerful reporting and analytics."
       heroImage="/images/modules/finance_hero.png"
       heroImageAlt="Finance Module Dashboard"
+      heroVideo="/videos/modules/finance_demo.mp4"
       featuresImage="/images/modules/finance_features_generated.webp"
       features={[
         {

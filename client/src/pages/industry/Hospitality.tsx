@@ -17,6 +17,7 @@ export default function Hospitality() {
       description="Deliver exceptional guest experiences with a comprehensive hotel management system. From reservations to housekeeping, manage every touchpoint of the guest journey."
       heroImage="/images/industry/hospitality_hero.png"
       heroImageAlt="Hospitality Module Dashboard"
+      heroVideo="/videos/industry/hospitality_demo.mp4"
       featuresImage="/images/modules/hospitality_features_generated.webp"
       features={[
         {

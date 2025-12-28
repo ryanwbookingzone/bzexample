@@ -17,6 +17,7 @@ export default function Cinema() {
       description="Run your movie theater like a blockbuster. From showtimes and ticketing to concessions and box office reporting, manage every aspect of your cinema operations from one powerful platform."
       heroImage="/images/industry/cinema_hero.png"
       heroImageAlt="Cinema Module Dashboard"
+      heroVideo="/videos/industry/cinema_demo.mp4"
       featuresImage="/images/modules/cinema_features_generated.webp"
       features={[
         {

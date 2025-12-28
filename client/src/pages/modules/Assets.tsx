@@ -17,6 +17,7 @@ export default function Assets() {
       description="Maintain complete visibility over your fixed assets from acquisition to disposal. Track depreciation, schedule maintenance, and ensure compliance with comprehensive asset lifecycle management."
       heroImage="/images/modules/assets_hero.png"
       heroImageAlt="Assets Module Dashboard"
+      heroVideo="/videos/modules/assets_demo.mp4"
       features={[
         {
           icon: FileText,

@@ -17,6 +17,7 @@ export default function AI() {
       description="Harness the power of AI agents to automate complex workflows, answer questions, and make intelligent decisions. Built on cutting-edge AI frameworks for enterprise-grade automation."
       heroImage="/images/tools/ai_hero.png"
       heroImageAlt="AI Engine Dashboard"
+      heroVideo="/videos/tools/ai_demo.mp4"
       features={[
         {
           icon: Bot,

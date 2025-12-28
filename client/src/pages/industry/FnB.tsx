@@ -16,7 +16,8 @@ export default function FnB() {
       subtitle="From Order to Table, Seamlessly"
       description="Run your restaurant operations with precision. From POS and kitchen display to table management and recipe costing, serve your customers faster and more profitably."
       heroImage="/images/industry/fnb_hero.png"
-      heroImageAlt="Food & Beverage Module Dashboard"
+      heroImageAlt="Food and Beverage Module Dashboard"
+      heroVideo="/videos/industry/fnb_demo.mp4"
       featuresImage="/images/modules/fnb_features_generated.webp"
       features={[
         {

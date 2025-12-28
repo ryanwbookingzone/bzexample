@@ -51,9 +51,10 @@ export interface ProductPageProps {
   subtitle: string;
   description: string;
   
-  // Hero image
+  // Hero media
   heroImage: string;
   heroImageAlt: string;
+  heroVideo?: string;
   
   // Features
   features: Feature[];
@@ -83,6 +84,7 @@ export default function ProductPage({
   description,
   heroImage,
   heroImageAlt,
+  heroVideo,
   features,
   featuresImage,
   benefits,
@@ -158,20 +160,47 @@ export default function ProductPage({
                 )}
               </motion.div>
 
-              {/* Hero Image */}
+              {/* Hero Media (Video or Image) */}
               <motion.div
                 initial="hidden"
                 animate="visible"
                 variants={scaleIn}
                 className="relative"
               >
-                <div className="relative rounded-xl overflow-hidden shadow-2xl">
-                  <img
-                    src={heroImage}
-                    alt={heroImageAlt}
-                    className="w-full h-auto"
-                  />
+                <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-gradient-to-br from-primary/5 to-primary/10 p-1">
+                  {heroVideo ? (
+                    <video
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      className="w-full h-auto rounded-xl"
+                      poster={heroImage}
+                    >
+                      <source src={heroVideo} type="video/mp4" />
+                      Your browser does not support the video tag.
+                    </video>
+                  ) : (
+                    <img
+                      src={heroImage}
+                      alt={heroImageAlt}
+                      className="w-full h-auto rounded-xl"
+                    />
+                  )}
+                  {/* Decorative overlay gradient */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-background/10 via-transparent to-transparent pointer-events-none rounded-xl" />
                 </div>
+                {heroVideo && (
+                  <motion.p
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 1 }}
+                    className="text-center text-sm text-muted-foreground mt-4 flex items-center justify-center gap-2"
+                  >
+                    <span className="inline-block w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: categoryColor }} />
+                    Live demo of {title}
+                  </motion.p>
+                )}
                 {/* Decorative elements */}
                 <div
                   className="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] rounded-full blur-3xl opacity-20"

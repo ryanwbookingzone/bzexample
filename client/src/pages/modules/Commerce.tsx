@@ -17,6 +17,7 @@ export default function Commerce() {
       description="Launch and scale your e-commerce operations with a powerful headless commerce engine. Manage products, orders, and customers across all channels from a single unified platform."
       heroImage="/images/modules/commerce_hero.png"
       heroImageAlt="Commerce Module Dashboard"
+      heroVideo="/videos/modules/commerce_demo.mp4"
       features={[
         {
           icon: Store,

@@ -17,6 +17,7 @@ export default function Inventory() {
       description="Take control of your inventory with real-time stock tracking across all locations. From warehouse management to barcode scanning, optimize your supply chain and never run out of stock again."
       heroImage="/images/modules/inventory_hero.png"
       heroImageAlt="Inventory Module Dashboard"
+      heroVideo="/videos/modules/inventory_demo.mp4"
       featuresImage="/images/modules/inventory_features_generated.webp"
       features={[
         {
