@@ -32,6 +32,27 @@ import Sheets from "./pages/tools/Sheets";
 import Wiki from "./pages/tools/Wiki";
 import Support from "./pages/tools/Support";
 
+// Documentation - Index
+import DocsIndex from "./pages/docs/DocsIndex";
+import ToolsIndex from "./pages/docs/integrations/ToolsIndex";
+
+// Documentation - Blueprint
+import Architecture from "./pages/docs/blueprint/Architecture";
+import UX from "./pages/docs/blueprint/UX";
+import DataFlow from "./pages/docs/blueprint/DataFlow";
+import Roadmap from "./pages/docs/blueprint/Roadmap";
+
+// Documentation - AI Integrations
+import CrewAI from "./pages/docs/integrations/CrewAI";
+import LangGraph from "./pages/docs/integrations/LangGraph";
+import AutoGPT from "./pages/docs/integrations/AutoGPT";
+import N8n from "./pages/docs/integrations/N8n";
+
+// Documentation - Core Infrastructure
+import ERPNext from "./pages/docs/integrations/ERPNext";
+import Supabase from "./pages/docs/integrations/Supabase";
+import Keycloak from "./pages/docs/integrations/Keycloak";
+
 function Router() {
   return (
     <Switch>
@@ -62,6 +83,27 @@ function Router() {
       <Route path={"/tools/sheets"} component={Sheets} />
       <Route path={"/tools/wiki"} component={Wiki} />
       <Route path={"/tools/support"} component={Support} />
+      
+      {/* Documentation */}
+      <Route path={"/docs"} component={DocsIndex} />
+      <Route path={"/docs/integrations"} component={ToolsIndex} />
+      
+      {/* Blueprint Documentation */}
+      <Route path={"/docs/blueprint/architecture"} component={Architecture} />
+      <Route path={"/docs/blueprint/ux"} component={UX} />
+      <Route path={"/docs/blueprint/data-flow"} component={DataFlow} />
+      <Route path={"/docs/blueprint/roadmap"} component={Roadmap} />
+      
+      {/* AI Integration Documentation */}
+      <Route path={"/docs/integrations/crewai"} component={CrewAI} />
+      <Route path={"/docs/integrations/langgraph"} component={LangGraph} />
+      <Route path={"/docs/integrations/autogpt"} component={AutoGPT} />
+      <Route path={"/docs/integrations/n8n"} component={N8n} />
+      
+      {/* Core Infrastructure Documentation */}
+      <Route path={"/docs/integrations/erpnext"} component={ERPNext} />
+      <Route path={"/docs/integrations/supabase"} component={Supabase} />
+      <Route path={"/docs/integrations/keycloak"} component={Keycloak} />
       
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
