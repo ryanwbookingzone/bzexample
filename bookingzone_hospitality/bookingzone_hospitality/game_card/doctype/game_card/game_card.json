@@ -1,0 +1,350 @@
+{
+  "actions": [],
+  "allow_rename": 0,
+  "autoname": "format:GC-{YYYY}-{#####}",
+  "creation": "2024-12-27 00:00:00.000000",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "section_break_main",
+    "card_number",
+    "card_type",
+    "status",
+    "column_break_main",
+    "customer",
+    "customer_name",
+    "customer_email",
+    "section_break_balances",
+    "dollar_balance",
+    "credit_balance",
+    "column_break_balances",
+    "ticket_balance",
+    "loyalty_points",
+    "time_balance_minutes",
+    "section_break_settings",
+    "activation_date",
+    "expiry_date",
+    "is_active",
+    "column_break_settings",
+    "auto_reload_enabled",
+    "auto_reload_amount",
+    "auto_reload_threshold",
+    "linked_payment_method",
+    "section_break_family",
+    "is_family_card",
+    "parent_card",
+    "spending_limit_daily",
+    "column_break_family",
+    "child_cards",
+    "section_break_restrictions",
+    "allow_alcohol_purchases",
+    "allow_gambling",
+    "column_break_restrictions",
+    "age_verified",
+    "age_verification_date",
+    "section_break_system",
+    "created_at",
+    "last_used_at",
+    "total_lifetime_spend"
+  ],
+  "fields": [
+    {
+      "fieldname": "section_break_main",
+      "fieldtype": "Section Break",
+      "label": "Card Information"
+    },
+    {
+      "fieldname": "card_number",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Card Number",
+      "read_only": 1,
+      "unique": 1
+    },
+    {
+      "default": "Standard",
+      "fieldname": "card_type",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "label": "Card Type",
+      "options": "Standard\nPremium\nVIP\nFamily\nEvent\nEmployee"
+    },
+    {
+      "default": "Active",
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "label": "Status",
+      "options": "Active\nInactive\nLost\nExpired\nSuspended\nBlocked"
+    },
+    {
+      "fieldname": "column_break_main",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "customer",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "label": "Customer",
+      "options": "Customer"
+    },
+    {
+      "fetch_from": "customer.customer_name",
+      "fieldname": "customer_name",
+      "fieldtype": "Data",
+      "label": "Customer Name",
+      "read_only": 1
+    },
+    {
+      "fetch_from": "customer.email_id",
+      "fieldname": "customer_email",
+      "fieldtype": "Data",
+      "label": "Customer Email",
+      "read_only": 1
+    },
+    {
+      "fieldname": "section_break_balances",
+      "fieldtype": "Section Break",
+      "label": "Balances"
+    },
+    {
+      "default": "0",
+      "fieldname": "dollar_balance",
+      "fieldtype": "Currency",
+      "in_list_view": 1,
+      "label": "Dollar Balance"
+    },
+    {
+      "default": "0",
+      "fieldname": "credit_balance",
+      "fieldtype": "Int",
+      "label": "Game Credits"
+    },
+    {
+      "fieldname": "column_break_balances",
+      "fieldtype": "Column Break"
+    },
+    {
+      "default": "0",
+      "fieldname": "ticket_balance",
+      "fieldtype": "Int",
+      "label": "Tickets"
+    },
+    {
+      "default": "0",
+      "fieldname": "loyalty_points",
+      "fieldtype": "Int",
+      "label": "Loyalty Points"
+    },
+    {
+      "default": "0",
+      "fieldname": "time_balance_minutes",
+      "fieldtype": "Int",
+      "label": "Time Balance (Minutes)"
+    },
+    {
+      "fieldname": "section_break_settings",
+      "fieldtype": "Section Break",
+      "label": "Card Settings"
+    },
+    {
+      "default": "Today",
+      "fieldname": "activation_date",
+      "fieldtype": "Date",
+      "label": "Activation Date"
+    },
+    {
+      "fieldname": "expiry_date",
+      "fieldtype": "Date",
+      "label": "Expiry Date"
+    },
+    {
+      "default": "1",
+      "fieldname": "is_active",
+      "fieldtype": "Check",
+      "label": "Is Active"
+    },
+    {
+      "fieldname": "column_break_settings",
+      "fieldtype": "Column Break"
+    },
+    {
+      "default": "0",
+      "fieldname": "auto_reload_enabled",
+      "fieldtype": "Check",
+      "label": "Auto Reload Enabled"
+    },
+    {
+      "depends_on": "eval:doc.auto_reload_enabled",
+      "fieldname": "auto_reload_amount",
+      "fieldtype": "Currency",
+      "label": "Auto Reload Amount"
+    },
+    {
+      "depends_on": "eval:doc.auto_reload_enabled",
+      "fieldname": "auto_reload_threshold",
+      "fieldtype": "Currency",
+      "label": "Auto Reload When Below"
+    },
+    {
+      "fieldname": "linked_payment_method",
+      "fieldtype": "Data",
+      "label": "Linked Payment Method (Token)"
+    },
+    {
+      "fieldname": "section_break_family",
+      "fieldtype": "Section Break",
+      "label": "Family Card Settings"
+    },
+    {
+      "default": "0",
+      "fieldname": "is_family_card",
+      "fieldtype": "Check",
+      "label": "Is Family/Child Card"
+    },
+    {
+      "depends_on": "eval:doc.is_family_card",
+      "fieldname": "parent_card",
+      "fieldtype": "Link",
+      "label": "Parent Card",
+      "options": "Game Card"
+    },
+    {
+      "fieldname": "spending_limit_daily",
+      "fieldtype": "Currency",
+      "label": "Daily Spending Limit"
+    },
+    {
+      "fieldname": "column_break_family",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "child_cards",
+      "fieldtype": "Table",
+      "label": "Child Cards",
+      "options": "Game Card Child"
+    },
+    {
+      "collapsible": 1,
+      "fieldname": "section_break_restrictions",
+      "fieldtype": "Section Break",
+      "label": "Restrictions"
+    },
+    {
+      "default": "0",
+      "fieldname": "allow_alcohol_purchases",
+      "fieldtype": "Check",
+      "label": "Allow Alcohol Purchases"
+    },
+    {
+      "default": "0",
+      "fieldname": "allow_gambling",
+      "fieldtype": "Check",
+      "label": "Allow Gambling"
+    },
+    {
+      "fieldname": "column_break_restrictions",
+      "fieldtype": "Column Break"
+    },
+    {
+      "default": "0",
+      "fieldname": "age_verified",
+      "fieldtype": "Check",
+      "label": "Age Verified"
+    },
+    {
+      "depends_on": "eval:doc.age_verified",
+      "fieldname": "age_verification_date",
+      "fieldtype": "Date",
+      "label": "Age Verification Date"
+    },
+    {
+      "collapsible": 1,
+      "fieldname": "section_break_system",
+      "fieldtype": "Section Break",
+      "label": "System Information"
+    },
+    {
+      "default": "now",
+      "fieldname": "created_at",
+      "fieldtype": "Datetime",
+      "label": "Created At",
+      "read_only": 1
+    },
+    {
+      "fieldname": "last_used_at",
+      "fieldtype": "Datetime",
+      "label": "Last Used At",
+      "read_only": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "total_lifetime_spend",
+      "fieldtype": "Currency",
+      "label": "Total Lifetime Spend",
+      "read_only": 1
+    }
+  ],
+  "index_web_pages_for_search": 1,
+  "links": [
+    {
+      "link_doctype": "Game Card Transaction",
+      "link_fieldname": "game_card"
+    },
+    {
+      "link_doctype": "Booking",
+      "link_fieldname": "game_card"
+    }
+  ],
+  "modified": "2024-12-27 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Game Card",
+  "name": "Game Card",
+  "naming_rule": "Expression",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "delete": 0,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Game Card Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "email": 1,
+      "print": 1,
+      "read": 1,
+      "role": "Front Desk Agent",
+      "write": 1
+    }
+  ],
+  "quick_entry": 0,
+  "search_fields": "card_number,customer,customer_name",
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "title_field": "card_number",
+  "track_changes": 1
+}
+

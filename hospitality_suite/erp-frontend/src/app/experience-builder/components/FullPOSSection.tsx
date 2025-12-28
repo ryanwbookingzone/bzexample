@@ -374,7 +374,7 @@ export default function FullPOSSection() {
 
   return (
     <>
-      <section className="bg-white rounded-2xl shadow-xl border-2 border-indigo-200 overflow-hidden relative z-0">
+      <section className="bg-white rounded-2xl shadow-xl border-2 border-indigo-200 overflow-hidden relative z-20 sticky top-0">
         {/* Quick Filters - Hotel, Movies, Dining, Activities */}
         <div className="border-b border-gray-200 px-6 py-4 bg-white">
           <div className="flex gap-3 flex-wrap">
@@ -503,76 +503,70 @@ export default function FullPOSSection() {
           </div>
         </div>
 
-        {/* Products Grid - OPTIMIZED 4 COLUMN LAYOUT */}
-        <div className="p-6 bg-gray-50">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {filteredProducts.map(product => {
-              const Icon = categoryIcons[product.category];
-              return (
-                <button
-                  key={product.id}
-                  onClick={() => quickAddToCart(product)}
-                  className={`relative p-4 rounded-xl border-2 transition-all hover:shadow-2xl hover:scale-105 group ${categoryColors[product.category]}`}
-                >
-                  {product.image && (
-                    <div className="w-full h-28 mb-3 rounded-lg overflow-hidden bg-white">
-                      <Image 
-                        src={product.image} 
-                        alt={product.name}
-                        width={200}
-                        height={112}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform"
-                        onError={(e) => {
-                          e.currentTarget.style.display = 'none';
-                        }}
-                      />
-                    </div>
-                  )}
-                  {!product.image && (
-                    <div className="flex justify-center mb-3">
-                      <Icon className="w-16 h-16" />
-                    </div>
-                  )}
-                  <div className="text-center">
-                    <div className="font-bold text-sm mb-1 line-clamp-2">{product.name}</div>
-                    {product.isCombo && product.savings ? (
-                      <div className="space-y-1">
-                        <div className="text-2xl font-bold text-green-600">${product.price.toFixed(2)}</div>
-                        <div className="text-xs text-green-700 font-semibold bg-green-100 rounded-full px-2 py-1 inline-block">
-                          Save ${product.savings.toFixed(2)}!
-                        </div>
+        {/* Products Grid - OPTIMIZED 4 COLUMN LAYOUT - Only show if products exist */}
+        {filteredProducts.length > 0 && (
+          <div className="p-6 bg-gray-50">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+              {filteredProducts.map(product => {
+                const Icon = categoryIcons[product.category];
+                return (
+                  <button
+                    key={product.id}
+                    onClick={() => quickAddToCart(product)}
+                    className={`relative p-4 rounded-xl border-2 transition-all hover:shadow-2xl hover:scale-105 group ${categoryColors[product.category]}`}
+                  >
+                    {product.image && (
+                      <div className="w-full h-28 mb-3 rounded-lg overflow-hidden bg-white">
+                        <Image 
+                          src={product.image} 
+                          alt={product.name}
+                          width={200}
+                          height={112}
+                          className="w-full h-full object-cover group-hover:scale-110 transition-transform"
+                          onError={(e) => {
+                            e.currentTarget.style.display = 'none';
+                          }}
+                        />
                       </div>
-                    ) : (
-                      <div className="text-2xl font-bold text-indigo-600">${product.price.toFixed(2)}</div>
                     )}
-                    {product.subcategory && (
-                      <div className="text-[10px] text-gray-500 mt-1">{product.subcategory}</div>
+                    {!product.image && (
+                      <div className="flex justify-center mb-3">
+                        <Icon className="w-16 h-16" />
+                      </div>
                     )}
-                  </div>
-                  {/* Badges */}
-                  {product.isCombo && (
-                    <div className="absolute top-2 left-2 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-full px-2 py-1 shadow-md">
-                      <span className="text-[10px] font-bold">COMBO DEAL</span>
+                    <div className="text-center">
+                      <div className="font-bold text-sm mb-1 line-clamp-2">{product.name}</div>
+                      {product.isCombo && product.savings ? (
+                        <div className="space-y-1">
+                          <div className="text-2xl font-bold text-green-600">${product.price.toFixed(2)}</div>
+                          <div className="text-xs text-green-700 font-semibold bg-green-100 rounded-full px-2 py-1 inline-block">
+                            Save ${product.savings.toFixed(2)}!
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="text-2xl font-bold text-indigo-600">${product.price.toFixed(2)}</div>
+                      )}
+                      {product.subcategory && (
+                        <div className="text-[10px] text-gray-500 mt-1">{product.subcategory}</div>
+                      )}
                     </div>
-                  )}
-                  {product.modifiers && product.modifiers.length > 0 && (
-                    <div className="absolute top-2 right-2 bg-yellow-400 rounded-full p-1 shadow-sm">
-                      <Star className="w-4 h-4 text-yellow-900" />
-                    </div>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-
-          {filteredProducts.length === 0 && (
-            <div className="text-center py-16">
-              <Search className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-              <p className="text-gray-500 text-lg">No products found</p>
-              <p className="text-gray-400 text-sm">Try a different search or category</p>
+                    {/* Badges */}
+                    {product.isCombo && (
+                      <div className="absolute top-2 left-2 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-full px-2 py-1 shadow-md">
+                        <span className="text-[10px] font-bold">COMBO DEAL</span>
+                      </div>
+                    )}
+                    {product.modifiers && product.modifiers.length > 0 && (
+                      <div className="absolute top-2 right-2 bg-yellow-400 rounded-full p-1 shadow-sm">
+                        <Star className="w-4 h-4 text-yellow-900" />
+                      </div>
+                    )}
+                  </button>
+                );
+              })}
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </section>
 
       {/* Product Customization Modal - LEFT POSITIONED */}

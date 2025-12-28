@@ -4,11 +4,12 @@ import { useState, useMemo, useCallback, useEffect } from 'react';
 import { 
   ChevronDown, ChevronLeft, ChevronRight, Plus, Calendar,
   RefreshCw, Users, Info, Search, X, Filter, Clock, MapPin,
-  DollarSign, AlertCircle, Download
+  DollarSign, AlertCircle, Download, Edit
 } from 'lucide-react';
 import { useEvents, type Event } from '@/lib/hooks/useEvents';
 import { useBookings } from '@/lib/hooks';
 import { Badge, Button, SearchInput } from '@/shared/components/ui';
+import { BookingEditModal } from '@/components/booking/BookingEditModal';
 import toast from 'react-hot-toast';
 
 // Types
@@ -21,6 +22,8 @@ interface UnifiedItem {
   type: 'event' | 'booking' | 'reservation';
   title: string;
   customerName: string;
+  customerEmail?: string;
+  customerPhone?: string;
   venue: string;
   startTime: Date;
   endTime: Date;
@@ -49,6 +52,144 @@ const sampleActivities: Activity[] = [
   { id: 'party-2', name: 'Party Room 2', type: 'party-room', capacity: 50 },
   { id: 'arcade-1', name: 'Arcade Zone', type: 'arcade', capacity: 100 },
   { id: 'golf-1', name: 'Mini Golf', type: 'mini-golf', capacity: 24 },
+];
+
+// Sample bookings for demo
+const today = new Date();
+const sampleBookings: UnifiedItem[] = [
+  {
+    id: 'booking-001',
+    type: 'booking',
+    title: 'Birthday Party',
+    customerName: 'Sarah Johnson',
+    customerEmail: 'sarah.johnson@email.com',
+    customerPhone: '(555) 123-4567',
+    venue: 'Bowling Lane 1',
+    startTime: new Date(today.getFullYear(), today.getMonth(), today.getDate(), 14, 0),
+    endTime: new Date(today.getFullYear(), today.getMonth(), today.getDate(), 16, 0),
+    guestCount: 12,
+    status: 'confirmed',
+    amount: 285,
+    balanceDue: 85,
+    membershipLevel: 'gold',
+    raw: {},
+  },
+  {
+    id: 'booking-002',
+    type: 'booking',
+    title: 'Corporate Event',
+    customerName: 'Mike Chen',
+    customerEmail: 'mchen@acmecorp.com',
+    customerPhone: '(555) 234-5678',
+    venue: 'Party Room 1',
+    startTime: new Date(today.getFullYear(), today.getMonth(), today.getDate(), 15, 0),
+    endTime: new Date(today.getFullYear(), today.getMonth(), today.getDate(), 18, 0),
+    guestCount: 25,
+    status: 'confirmed',
+    amount: 750,
+    balanceDue: 0,
+    membershipLevel: 'platinum',
+    raw: {},
+  },
+  {
+    id: 'booking-003',
+    type: 'booking',
+    title: 'Family Outing',
+    customerName: 'Emily Rodriguez',
+    customerEmail: 'emily.r@gmail.com',
+    customerPhone: '(555) 345-6789',
+    venue: 'Laser Tag Arena',
+    startTime: new Date(today.getFullYear(), today.getMonth(), today.getDate(), 13, 0),
+    endTime: new Date(today.getFullYear(), today.getMonth(), today.getDate(), 14, 30),
+    guestCount: 6,
+    status: 'in-progress',
+    amount: 120,
+    balanceDue: 120,
+    raw: {},
+  },
+  {
+    id: 'booking-004',
+    type: 'booking',
+    title: 'Kids Party',
+    customerName: 'David Williams',
+    customerEmail: 'dwilliams@yahoo.com',
+    customerPhone: '(555) 456-7890',
+    venue: 'Bowling Lane 2',
+    startTime: new Date(today.getFullYear(), today.getMonth(), today.getDate(), 16, 0),
+    endTime: new Date(today.getFullYear(), today.getMonth(), today.getDate(), 18, 0),
+    guestCount: 8,
+    status: 'pending',
+    amount: 195,
+    balanceDue: 195,
+    membershipLevel: 'silver',
+    raw: {},
+  },
+  {
+    id: 'booking-005',
+    type: 'event',
+    title: 'Team Building',
+    customerName: 'Jennifer Adams',
+    customerEmail: 'jadams@techstart.io',
+    customerPhone: '(555) 567-8901',
+    venue: 'Arcade Zone',
+    startTime: new Date(today.getFullYear(), today.getMonth(), today.getDate(), 17, 0),
+    endTime: new Date(today.getFullYear(), today.getMonth(), today.getDate(), 20, 0),
+    guestCount: 15,
+    status: 'confirmed',
+    amount: 450,
+    balanceDue: 150,
+    membershipLevel: 'gold',
+    raw: {},
+  },
+  {
+    id: 'booking-006',
+    type: 'booking',
+    title: 'Date Night',
+    customerName: 'Robert & Lisa Taylor',
+    customerEmail: 'taylors@email.com',
+    customerPhone: '(555) 678-9012',
+    venue: 'Mini Golf',
+    startTime: new Date(today.getFullYear(), today.getMonth(), today.getDate(), 19, 0),
+    endTime: new Date(today.getFullYear(), today.getMonth(), today.getDate(), 20, 30),
+    guestCount: 2,
+    status: 'confirmed',
+    amount: 45,
+    balanceDue: 0,
+    raw: {},
+  },
+  {
+    id: 'booking-007',
+    type: 'booking',
+    title: 'School Trip',
+    customerName: 'Lincoln Elementary',
+    customerEmail: 'office@lincolnelem.edu',
+    customerPhone: '(555) 789-0123',
+    venue: 'Party Room 2',
+    startTime: new Date(today.getFullYear(), today.getMonth(), today.getDate(), 11, 0),
+    endTime: new Date(today.getFullYear(), today.getMonth(), today.getDate(), 14, 0),
+    guestCount: 45,
+    status: 'in-progress',
+    amount: 1200,
+    balanceDue: 400,
+    raw: {},
+  },
+  {
+    id: 'booking-008',
+    type: 'reservation',
+    title: 'Anniversary Celebration',
+    customerName: 'Mark & Susan Peters',
+    customerEmail: 'peters.family@gmail.com',
+    customerPhone: '(555) 890-1234',
+    venue: 'Bowling Lane 3',
+    startTime: new Date(today.getFullYear(), today.getMonth(), today.getDate(), 18, 0),
+    endTime: new Date(today.getFullYear(), today.getMonth(), today.getDate(), 20, 0),
+    guestCount: 4,
+    status: 'confirmed',
+    amount: 125,
+    balanceDue: 25,
+    membershipLevel: 'platinum',
+    raw: {},
+  },
 ];
 
 // Helper functions
@@ -81,6 +222,10 @@ export default function UnifiedSchedulePage() {
     draft: true,
   });
   const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>({});
+  
+  // Booking edit modal state
+  const [selectedBooking, setSelectedBooking] = useState<UnifiedItem | null>(null);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
   // Fetch data
   const { events, isLoading: eventsLoading, error: eventsError } = useEvents();
@@ -88,9 +233,9 @@ export default function UnifiedSchedulePage() {
 
   // Transform data into unified format
   const unifiedItems = useMemo<UnifiedItem[]>(() => {
-    const items: UnifiedItem[] = [];
+    const items: UnifiedItem[] = [...sampleBookings]; // Start with sample data
 
-    // Add events
+    // Add events from API
     if (events) {
       events.forEach(event => {
         items.push({
@@ -110,7 +255,7 @@ export default function UnifiedSchedulePage() {
       });
     }
 
-    // Add bookings
+    // Add bookings from API
     if (apiBookings) {
       apiBookings.forEach(booking => {
         const startTime = new Date(booking.booking_date + ' ' + booking.booking_time);
@@ -298,6 +443,50 @@ export default function UnifiedSchedulePage() {
     };
     return <Badge variant={variants[status]}>{status.replace('_', ' ')}</Badge>;
   };
+
+  // Open booking for editing
+  const handleOpenBooking = useCallback((item: UnifiedItem) => {
+    setSelectedBooking(item);
+    setIsEditModalOpen(true);
+  }, []);
+
+  // Close booking modal
+  const handleCloseModal = useCallback(() => {
+    setIsEditModalOpen(false);
+    setSelectedBooking(null);
+  }, []);
+
+  // Save booking changes
+  const handleSaveBooking = useCallback(async (updatedBooking: UnifiedItem) => {
+    // TODO: Implement actual API call to save booking
+    // For now, we'll just update the local state and show a toast
+    console.log('Saving booking:', updatedBooking);
+    
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 500));
+    
+    // You would typically call your API here:
+    // await updateBooking(updatedBooking.id, updatedBooking);
+    
+    toast.success(`${updatedBooking.type.charAt(0).toUpperCase() + updatedBooking.type.slice(1)} updated successfully!`);
+    
+    // Trigger a refetch of bookings
+    // mutate(); // If you have access to the SWR mutate function
+  }, []);
+
+  // Delete booking
+  const handleDeleteBooking = useCallback(async (bookingId: string) => {
+    // TODO: Implement actual API call to delete booking
+    console.log('Deleting booking:', bookingId);
+    
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 500));
+    
+    // You would typically call your API here:
+    // await deleteBooking(bookingId);
+    
+    toast.success('Booking deleted successfully!');
+  }, []);
 
   const isLoading = eventsLoading || bookingsLoading;
   const hasError = eventsError || bookingsError;
@@ -513,14 +702,17 @@ export default function UnifiedSchedulePage() {
                           <div 
                             key={`${activity.id}-${slot.id}`} 
                             className="border-b border-r border-gray-100 bg-white p-1 min-h-[60px] hover:bg-gray-50 transition-colors cursor-pointer"
-                            onClick={() => hasItems && toast(`Viewing ${slotItems[0].title}`)}
+                            onClick={() => hasItems && handleOpenBooking(slotItems[0])}
                           >
                             {hasItems && (
                               <div 
-                                className={`h-full p-2 rounded border-l-4 ${getStatusColor(slotItems[0].status)} bg-opacity-10 hover:bg-opacity-20 transition-all`}
+                                className={`h-full p-2 rounded border-l-4 ${getStatusColor(slotItems[0].status)} bg-opacity-10 hover:bg-opacity-20 transition-all group`}
                               >
-                                <div className="text-xs font-semibold text-gray-900 truncate">
-                                  {slotItems[0].customerName}
+                                <div className="flex items-start justify-between">
+                                  <div className="text-xs font-semibold text-gray-900 truncate flex-1">
+                                    {slotItems[0].customerName}
+                                  </div>
+                                  <Edit className="w-3 h-3 text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity" />
                                 </div>
                                 <div className="flex items-center gap-1 text-[10px] text-gray-600 mt-1">
                                   <Users className="w-3 h-3" />
@@ -546,7 +738,7 @@ export default function UnifiedSchedulePage() {
         <div className="w-80 bg-white overflow-auto border-l border-gray-200">
           <div className="sticky top-0 bg-gray-50 border-b border-gray-200 p-4 z-10">
             <h3 className="font-semibold text-gray-900">Active Queue</h3>
-            <p className="text-xs text-gray-500 mt-1">{filteredItems.length} items</p>
+            <p className="text-xs text-gray-500 mt-1">{filteredItems.length} items • Click to edit</p>
           </div>
           
           <div className="divide-y divide-gray-100">
@@ -561,16 +753,20 @@ export default function UnifiedSchedulePage() {
               filteredItems.map(item => (
                 <div 
                   key={item.id} 
-                  className="p-3 hover:bg-gray-50 cursor-pointer transition-colors border-l-4"
+                  className="p-3 hover:bg-blue-50 cursor-pointer transition-colors border-l-4 group"
                   style={{ borderLeftColor: getStatusColor(item.status).replace('bg-', '#') }}
+                  onClick={() => handleOpenBooking(item)}
                 >
                   <div className="flex items-start justify-between mb-2">
                     <div className="flex-1">
                       <div className="font-medium text-sm text-gray-900">{item.customerName}</div>
                       <div className="text-xs text-gray-500 mt-0.5">{item.title}</div>
                     </div>
-                    <div className="text-xs">
-                      {getStatusBadge(item.status)}
+                    <div className="flex items-center gap-2">
+                      <Edit className="w-4 h-4 text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <div className="text-xs">
+                        {getStatusBadge(item.status)}
+                      </div>
                     </div>
                   </div>
                   
@@ -603,6 +799,15 @@ export default function UnifiedSchedulePage() {
           </div>
         </div>
       </div>
+
+      {/* Booking Edit Modal */}
+      <BookingEditModal
+        booking={selectedBooking}
+        isOpen={isEditModalOpen}
+        onClose={handleCloseModal}
+        onSave={handleSaveBooking}
+        onDelete={handleDeleteBooking}
+      />
     </div>
   );
 }

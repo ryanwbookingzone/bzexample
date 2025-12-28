@@ -1,0 +1,475 @@
+{
+  "actions": [],
+  "allow_rename": 1,
+  "autoname": "format:BK-{YYYY}-{#####}",
+  "creation": "2024-12-27 00:00:00.000000",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "section_break_main",
+    "booking_id",
+    "status",
+    "booking_type",
+    "column_break_main",
+    "customer",
+    "customer_name",
+    "customer_email",
+    "customer_phone",
+    "section_break_schedule",
+    "booking_date",
+    "booking_time",
+    "duration_hours",
+    "column_break_schedule",
+    "party_size",
+    "children_count",
+    "adults_count",
+    "section_break_venues",
+    "venue_assignments",
+    "section_break_services",
+    "services",
+    "addons",
+    "section_break_billing",
+    "subtotal",
+    "discount_amount",
+    "tax_amount",
+    "column_break_billing",
+    "total_amount",
+    "deposit_amount",
+    "deposit_paid",
+    "balance_due",
+    "section_break_payment",
+    "payment_status",
+    "payment_method",
+    "game_card",
+    "column_break_payment",
+    "payment_reference",
+    "paid_amount",
+    "section_break_waiver",
+    "waiver_required",
+    "waiver_signed",
+    "waiver_signed_date",
+    "column_break_waiver",
+    "waiver_signer_name",
+    "waiver_document",
+    "section_break_notes",
+    "special_requests",
+    "internal_notes",
+    "section_break_system",
+    "created_at",
+    "modified_at",
+    "amended_from"
+  ],
+  "fields": [
+    {
+      "fieldname": "section_break_main",
+      "fieldtype": "Section Break",
+      "label": "Booking Information"
+    },
+    {
+      "fieldname": "booking_id",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Booking ID",
+      "read_only": 1,
+      "unique": 1
+    },
+    {
+      "default": "Draft",
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "label": "Status",
+      "options": "Draft\nConfirmed\nChecked In\nIn Progress\nCompleted\nCancelled\nNo Show"
+    },
+    {
+      "default": "Standard",
+      "fieldname": "booking_type",
+      "fieldtype": "Select",
+      "in_standard_filter": 1,
+      "label": "Booking Type",
+      "options": "Standard\nParty Package\nGroup Event\nCorporate\nVIP"
+    },
+    {
+      "fieldname": "column_break_main",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "customer",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "label": "Customer",
+      "options": "Customer",
+      "reqd": 1
+    },
+    {
+      "fetch_from": "customer.customer_name",
+      "fieldname": "customer_name",
+      "fieldtype": "Data",
+      "label": "Customer Name",
+      "read_only": 1
+    },
+    {
+      "fetch_from": "customer.email_id",
+      "fieldname": "customer_email",
+      "fieldtype": "Data",
+      "label": "Customer Email",
+      "read_only": 1
+    },
+    {
+      "fetch_from": "customer.mobile_no",
+      "fieldname": "customer_phone",
+      "fieldtype": "Data",
+      "label": "Customer Phone",
+      "read_only": 1
+    },
+    {
+      "fieldname": "section_break_schedule",
+      "fieldtype": "Section Break",
+      "label": "Schedule"
+    },
+    {
+      "fieldname": "booking_date",
+      "fieldtype": "Date",
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "label": "Booking Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "booking_time",
+      "fieldtype": "Time",
+      "in_list_view": 1,
+      "label": "Start Time",
+      "reqd": 1
+    },
+    {
+      "default": "2",
+      "fieldname": "duration_hours",
+      "fieldtype": "Float",
+      "label": "Duration (Hours)"
+    },
+    {
+      "fieldname": "column_break_schedule",
+      "fieldtype": "Column Break"
+    },
+    {
+      "default": "1",
+      "fieldname": "party_size",
+      "fieldtype": "Int",
+      "in_list_view": 1,
+      "label": "Total Guests"
+    },
+    {
+      "default": "0",
+      "fieldname": "children_count",
+      "fieldtype": "Int",
+      "label": "Children"
+    },
+    {
+      "default": "1",
+      "fieldname": "adults_count",
+      "fieldtype": "Int",
+      "label": "Adults"
+    },
+    {
+      "fieldname": "section_break_venues",
+      "fieldtype": "Section Break",
+      "label": "Venue Assignments"
+    },
+    {
+      "fieldname": "venue_assignments",
+      "fieldtype": "Table",
+      "label": "Venue Assignments",
+      "options": "Booking Venue Assignment"
+    },
+    {
+      "fieldname": "section_break_services",
+      "fieldtype": "Section Break",
+      "label": "Services & Add-ons"
+    },
+    {
+      "fieldname": "services",
+      "fieldtype": "Table",
+      "label": "Services",
+      "options": "Booking Service"
+    },
+    {
+      "fieldname": "addons",
+      "fieldtype": "Table",
+      "label": "Add-ons",
+      "options": "Booking Addon"
+    },
+    {
+      "fieldname": "section_break_billing",
+      "fieldtype": "Section Break",
+      "label": "Billing"
+    },
+    {
+      "default": "0",
+      "fieldname": "subtotal",
+      "fieldtype": "Currency",
+      "label": "Subtotal",
+      "read_only": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "discount_amount",
+      "fieldtype": "Currency",
+      "label": "Discount"
+    },
+    {
+      "default": "0",
+      "fieldname": "tax_amount",
+      "fieldtype": "Currency",
+      "label": "Tax",
+      "read_only": 1
+    },
+    {
+      "fieldname": "column_break_billing",
+      "fieldtype": "Column Break"
+    },
+    {
+      "default": "0",
+      "fieldname": "total_amount",
+      "fieldtype": "Currency",
+      "in_list_view": 1,
+      "label": "Total Amount",
+      "read_only": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "deposit_amount",
+      "fieldtype": "Currency",
+      "label": "Deposit Required"
+    },
+    {
+      "default": "0",
+      "fieldname": "deposit_paid",
+      "fieldtype": "Check",
+      "label": "Deposit Paid"
+    },
+    {
+      "default": "0",
+      "fieldname": "balance_due",
+      "fieldtype": "Currency",
+      "label": "Balance Due",
+      "read_only": 1
+    },
+    {
+      "fieldname": "section_break_payment",
+      "fieldtype": "Section Break",
+      "label": "Payment"
+    },
+    {
+      "default": "Unpaid",
+      "fieldname": "payment_status",
+      "fieldtype": "Select",
+      "in_standard_filter": 1,
+      "label": "Payment Status",
+      "options": "Unpaid\nDeposit Paid\nPartially Paid\nPaid\nRefunded"
+    },
+    {
+      "fieldname": "payment_method",
+      "fieldtype": "Select",
+      "label": "Payment Method",
+      "options": "\nCredit Card\nDebit Card\nCash\nGame Card Wallet\nGift Card\nInvoice"
+    },
+    {
+      "fieldname": "game_card",
+      "fieldtype": "Link",
+      "label": "Game Card",
+      "options": "Game Card"
+    },
+    {
+      "fieldname": "column_break_payment",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "payment_reference",
+      "fieldtype": "Data",
+      "label": "Payment Reference"
+    },
+    {
+      "default": "0",
+      "fieldname": "paid_amount",
+      "fieldtype": "Currency",
+      "label": "Paid Amount"
+    },
+    {
+      "fieldname": "section_break_waiver",
+      "fieldtype": "Section Break",
+      "label": "Waiver"
+    },
+    {
+      "default": "1",
+      "fieldname": "waiver_required",
+      "fieldtype": "Check",
+      "label": "Waiver Required"
+    },
+    {
+      "default": "0",
+      "fieldname": "waiver_signed",
+      "fieldtype": "Check",
+      "label": "Waiver Signed"
+    },
+    {
+      "depends_on": "eval:doc.waiver_signed",
+      "fieldname": "waiver_signed_date",
+      "fieldtype": "Datetime",
+      "label": "Waiver Signed Date"
+    },
+    {
+      "fieldname": "column_break_waiver",
+      "fieldtype": "Column Break"
+    },
+    {
+      "depends_on": "eval:doc.waiver_signed",
+      "fieldname": "waiver_signer_name",
+      "fieldtype": "Data",
+      "label": "Waiver Signer Name"
+    },
+    {
+      "fieldname": "waiver_document",
+      "fieldtype": "Attach",
+      "label": "Waiver Document"
+    },
+    {
+      "collapsible": 1,
+      "fieldname": "section_break_notes",
+      "fieldtype": "Section Break",
+      "label": "Notes"
+    },
+    {
+      "fieldname": "special_requests",
+      "fieldtype": "Text",
+      "label": "Special Requests"
+    },
+    {
+      "fieldname": "internal_notes",
+      "fieldtype": "Text",
+      "label": "Internal Notes"
+    },
+    {
+      "collapsible": 1,
+      "fieldname": "section_break_system",
+      "fieldtype": "Section Break",
+      "label": "System Information"
+    },
+    {
+      "default": "now",
+      "fieldname": "created_at",
+      "fieldtype": "Datetime",
+      "label": "Created At",
+      "read_only": 1
+    },
+    {
+      "fieldname": "modified_at",
+      "fieldtype": "Datetime",
+      "label": "Modified At",
+      "read_only": 1
+    },
+    {
+      "fieldname": "amended_from",
+      "fieldtype": "Link",
+      "label": "Amended From",
+      "no_copy": 1,
+      "options": "Booking",
+      "print_hide": 1,
+      "read_only": 1
+    }
+  ],
+  "index_web_pages_for_search": 1,
+  "is_submittable": 1,
+  "links": [
+    {
+      "link_doctype": "Sales Invoice",
+      "link_fieldname": "booking"
+    },
+    {
+      "link_doctype": "Game Card Transaction",
+      "link_fieldname": "booking"
+    }
+  ],
+  "modified": "2024-12-27 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Entertainment",
+  "name": "Booking",
+  "naming_rule": "Expression",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "submit": 1,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Entertainment Manager",
+      "share": 1,
+      "submit": 1,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Booking Agent",
+      "share": 1,
+      "submit": 1,
+      "write": 1
+    }
+  ],
+  "quick_entry": 0,
+  "search_fields": "customer,booking_date,status",
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": [
+    {
+      "color": "Blue",
+      "title": "Draft"
+    },
+    {
+      "color": "Green",
+      "title": "Confirmed"
+    },
+    {
+      "color": "Orange",
+      "title": "Checked In"
+    },
+    {
+      "color": "Yellow",
+      "title": "In Progress"
+    },
+    {
+      "color": "Gray",
+      "title": "Completed"
+    },
+    {
+      "color": "Red",
+      "title": "Cancelled"
+    }
+  ],
+  "title_field": "customer_name",
+  "track_changes": 1
+}
+

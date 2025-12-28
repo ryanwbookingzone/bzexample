@@ -15,6 +15,7 @@ export function LayoutClient({ children }: { children: React.ReactNode }) {
     "/cinema/seat-selection",
     "/bookings/new",
     "/bookings/new-multi",
+    "/experience-builder",
   ];
 
   const showHeader = !noHeaderPages.includes(pathname);

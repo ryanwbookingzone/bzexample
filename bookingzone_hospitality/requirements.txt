@@ -1,0 +1,2 @@
+# Frappe framework requirements are automatically included
+

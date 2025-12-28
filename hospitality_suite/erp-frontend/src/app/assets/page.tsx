@@ -142,7 +142,14 @@ export default function AssetsPage() {
     } else {
       const newAsset: Asset = {
         id: Date.now().toString(),
-        ...data,
+        assetTag: data.assetTag || '',
+        assetName: data.assetName || '',
+        category: data.category || '',
+        location: data.location || '',
+        purchaseDate: data.purchaseDate || '',
+        purchaseCost: data.purchaseCost || 0,
+        currentValue: data.currentValue || 0,
+        status: data.status || 'Operational',
       };
       setAssets([...assets, newAsset]);
       toast.success('Asset created successfully');
