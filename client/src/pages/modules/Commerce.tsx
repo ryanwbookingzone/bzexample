@@ -15,7 +15,7 @@ export default function Commerce() {
       title="Commerce"
       subtitle="Sell Anywhere, Manage Everything"
       description="Launch and scale your e-commerce operations with a powerful headless commerce engine. Manage products, orders, and customers across all channels from a single unified platform."
-      heroImage="/images/modules/commerce_hero_generated.webp"
+      heroImage="/images/modules/commerce_hero.png"
       heroImageAlt="Commerce Module Dashboard"
       features={[
         {

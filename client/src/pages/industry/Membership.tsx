@@ -15,7 +15,7 @@ export default function Membership() {
       title="Membership"
       subtitle="Loyalty That Drives Growth"
       description="Build lasting customer relationships with a powerful membership and loyalty platform. Create tiered programs, track points, and reward your best customers."
-      heroImage="/images/modules/membership_hero_generated.webp"
+      heroImage="/images/industry/membership_hero.png"
       heroImageAlt="Membership Module Dashboard"
       features={[
         {

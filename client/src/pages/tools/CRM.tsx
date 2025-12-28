@@ -15,7 +15,7 @@ export default function CRM() {
       title="CRM"
       subtitle="Close More Deals, Faster"
       description="Manage your entire sales pipeline from lead to close. Track deals, automate follow-ups, and get complete visibility into your sales performance with a CRM built for modern teams."
-      heroImage="/images/modules/crm_hero_generated.webp"
+      heroImage="/images/tools/crm_hero.png"
       heroImageAlt="CRM Module Dashboard"
       features={[
         {

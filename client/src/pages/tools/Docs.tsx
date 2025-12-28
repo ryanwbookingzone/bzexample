@@ -15,7 +15,7 @@ export default function Docs() {
       title="Docs"
       subtitle="Write Together, In Real-Time"
       description="Create, collaborate, and share documents with your team in real-time. From proposals to SOPs, build a library of living documents that keep everyone aligned."
-      heroImage="/images/modules/docs_hero_generated.webp"
+      heroImage="/images/tools/docs_hero.png"
       heroImageAlt="Docs Module Dashboard"
       features={[
         {

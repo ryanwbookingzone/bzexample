@@ -15,7 +15,7 @@ export default function Schedule() {
       title="Schedule"
       subtitle="Booking Made Beautiful"
       description="Let customers book time with you effortlessly. From consultations to demos, manage your availability and automate scheduling with a powerful booking platform."
-      heroImage="/images/modules/schedule_hero_generated.webp"
+      heroImage="/images/tools/schedule_hero.png"
       heroImageAlt="Schedule Module Dashboard"
       features={[
         {

@@ -15,7 +15,7 @@ export default function Entertainment() {
       title="Entertainment"
       subtitle="Every Attraction, One Dashboard"
       description="Manage your entire entertainment center from arcade machines to bowling lanes, laser tag arenas to VR stations. One unified platform for all your attractions."
-      heroImage="/images/modules/entertainment_hero_generated.webp"
+      heroImage="/images/industry/entertainment_hero.png"
       heroImageAlt="Entertainment Module Dashboard"
       featuresImage="/images/modules/entertainment_features_generated.webp"
       features={[

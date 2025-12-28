@@ -15,7 +15,7 @@ export default function AI() {
       title="AI Engine"
       subtitle="Intelligence That Works For You"
       description="Harness the power of AI agents to automate complex workflows, answer questions, and make intelligent decisions. Built on cutting-edge AI frameworks for enterprise-grade automation."
-      heroImage="/images/modules/ai_hero_generated.webp"
+      heroImage="/images/tools/ai_hero.png"
       heroImageAlt="AI Engine Dashboard"
       features={[
         {

@@ -15,7 +15,7 @@ export default function Support() {
       title="Support"
       subtitle="Delight Every Customer"
       description="Deliver exceptional customer support with a modern helpdesk. Manage tickets, track SLAs, and empower your team to resolve issues faster."
-      heroImage="/images/modules/support_hero_generated.webp"
+      heroImage="/images/tools/support_hero.png"
       heroImageAlt="Support Module Dashboard"
       features={[
         {

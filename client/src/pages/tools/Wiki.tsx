@@ -15,7 +15,7 @@ export default function Wiki() {
       title="Wiki"
       subtitle="Knowledge at Your Fingertips"
       description="Build a beautiful knowledge base for your team. From onboarding docs to product guides, create a single source of truth that keeps everyone informed."
-      heroImage="/images/modules/wiki_hero_generated.webp"
+      heroImage="/images/tools/wiki_hero.png"
       heroImageAlt="Wiki Module Dashboard"
       features={[
         {

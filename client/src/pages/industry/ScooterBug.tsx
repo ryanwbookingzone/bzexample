@@ -15,7 +15,7 @@ export default function ScooterBug() {
       title="ScooterBug"
       subtitle="Mobility Rentals, Simplified"
       description="Manage your equipment rental operations with ease. From scooters and wheelchairs to ECVs, track inventory, bookings, maintenance, and customer relationships in one platform."
-      heroImage="/images/modules/scooterbug_hero_generated.webp"
+      heroImage="/images/industry/scooterbug_hero.png"
       heroImageAlt="ScooterBug Module Dashboard"
       features={[
         {

@@ -15,7 +15,7 @@ export default function Finance() {
       title="Finance"
       subtitle="Complete Financial Control"
       description="Manage your entire financial operations from a single platform. From general ledger to accounts payable and receivable, get real-time visibility into your financial health with powerful reporting and analytics."
-      heroImage="/images/modules/finance_hero_generated.webp"
+      heroImage="/images/modules/finance_hero.png"
       heroImageAlt="Finance Module Dashboard"
       featuresImage="/images/modules/finance_features_generated.webp"
       features={[

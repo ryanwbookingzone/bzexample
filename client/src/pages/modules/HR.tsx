@@ -15,7 +15,7 @@ export default function HR() {
       title="Human Resources"
       subtitle="People Operations, Simplified"
       description="Streamline your entire HR operations from recruitment to retirement. Manage employee data, payroll, attendance, and performance reviews in one unified platform designed for modern workplaces."
-      heroImage="/images/modules/hr_hero_generated.webp"
+      heroImage="/images/modules/hr_hero.png"
       heroImageAlt="HR Module Dashboard"
       featuresImage="/images/modules/hr_features_generated.webp"
       features={[

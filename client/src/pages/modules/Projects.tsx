@@ -15,7 +15,7 @@ export default function Projects() {
       title="Projects"
       subtitle="Ship Projects On Time"
       description="Plan, track, and deliver projects with confidence. From Kanban boards to Gantt charts, get the visibility and collaboration tools your team needs to ship on time, every time."
-      heroImage="/images/modules/projects_hero_generated.webp"
+      heroImage="/images/modules/projects_hero.png"
       heroImageAlt="Projects Module Dashboard"
       featuresImage="/images/modules/projects_features_generated.webp"
       features={[

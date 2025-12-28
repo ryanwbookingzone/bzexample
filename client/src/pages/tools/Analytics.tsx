@@ -15,7 +15,7 @@ export default function Analytics() {
       title="Analytics"
       subtitle="Data-Driven Decisions"
       description="Understand your business like never before. From user behavior to conversion funnels, get the insights you need to make smarter decisions and grow faster."
-      heroImage="/images/modules/analytics_hero_generated.webp"
+      heroImage="/images/tools/analytics_hero.png"
       heroImageAlt="Analytics Module Dashboard"
       features={[
         {

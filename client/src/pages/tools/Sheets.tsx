@@ -15,7 +15,7 @@ export default function Sheets() {
       title="Sheets"
       subtitle="Spreadsheets, Supercharged"
       description="Powerful spreadsheets that connect to your data. Build models, analyze data, and create reports with familiar spreadsheet tools enhanced for the modern workplace."
-      heroImage="/images/modules/sheets_hero_generated.webp"
+      heroImage="/images/tools/sheets_hero.png"
       heroImageAlt="Sheets Module Dashboard"
       features={[
         {

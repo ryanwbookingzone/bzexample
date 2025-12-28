@@ -15,7 +15,7 @@ export default function Cinema() {
       title="Cinema"
       subtitle="Lights, Camera, Operations"
       description="Run your movie theater like a blockbuster. From showtimes and ticketing to concessions and box office reporting, manage every aspect of your cinema operations from one powerful platform."
-      heroImage="/images/modules/cinema_hero_generated.webp"
+      heroImage="/images/industry/cinema_hero.png"
       heroImageAlt="Cinema Module Dashboard"
       featuresImage="/images/modules/cinema_features_generated.webp"
       features={[

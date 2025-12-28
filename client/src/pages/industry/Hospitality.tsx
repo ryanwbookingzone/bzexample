@@ -15,7 +15,7 @@ export default function Hospitality() {
       title="Hospitality"
       subtitle="Elevate Every Guest Experience"
       description="Deliver exceptional guest experiences with a comprehensive hotel management system. From reservations to housekeeping, manage every touchpoint of the guest journey."
-      heroImage="/images/modules/hospitality_hero_generated.webp"
+      heroImage="/images/industry/hospitality_hero.png"
       heroImageAlt="Hospitality Module Dashboard"
       featuresImage="/images/modules/hospitality_features_generated.webp"
       features={[
