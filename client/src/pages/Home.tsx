@@ -281,18 +281,38 @@ export default function Home() {
               </motion.div>
             </motion.div>
 
-            {/* Hero Image */}
+            {/* Hero Video */}
             <motion.div
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.6 }}
               className="mt-16 max-w-5xl mx-auto"
             >
-              <img
-                src="/images/hero-network.png"
-                alt="SuperERP Network Visualization"
-                className="w-full h-auto rounded-xl shadow-lg"
-              />
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-gradient-to-br from-primary/5 to-primary/10 p-1">
+                <video
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="w-full h-auto rounded-xl"
+                  poster="/images/hero-network.png"
+                >
+                  <source src="/videos/hero-demo.mp4" type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
+                {/* Decorative overlay gradient */}
+                <div className="absolute inset-0 bg-gradient-to-t from-background/20 via-transparent to-transparent pointer-events-none rounded-xl" />
+              </div>
+              {/* Video caption */}
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1 }}
+                className="text-center text-sm text-muted-foreground mt-4 flex items-center justify-center gap-2"
+              >
+                <span className="inline-block w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
+                Live demo of the SuperERP dashboard
+              </motion.p>
             </motion.div>
           </div>
         </section>
